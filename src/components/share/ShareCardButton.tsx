@@ -5,12 +5,12 @@ import { useTranslations } from "next-intl";
 import { drawShareCard, type ShareCardParams } from "@/lib/share-card";
 import { isIOS } from "@/lib/device";
 
-type Status = "making" | "downloaded" | "saved" | "copied" | "copyFailed" | "failed" | null;
+type Status = "making" | "downloaded" | "saved" | "failed" | null;
 
 /**
  * "Share my result card" button. Opens a preview of the PNG card with
- * Download (iPhone: asks to save; Android/desktop: downloads), Copy image and,
- * where the browser can share files, Share.
+ * Download (iPhone: asks to save; Android/desktop: downloads) and, where the
+ * browser can share files, Share.
  */
 export function ShareCardButton({
   card,
@@ -81,18 +81,6 @@ export function ShareCardButton({
     downloadFile();
   }
 
-  async function copy() {
-    if (!file) return;
-    try {
-      if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) throw new Error("no clipboard");
-      // A promise keeps Safari happy (it wants the write started inside the tap).
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": Promise.resolve(file) })]);
-      setStatus("copied");
-    } catch {
-      setStatus("copyFailed");
-    }
-  }
-
   async function share() {
     if (!file) return;
     setStatus(null);
@@ -142,9 +130,6 @@ export function ShareCardButton({
           )}
           <button type="button" className={canShare ? "btn-outline" : "btn-primary"} onClick={download} disabled={!file}>
             {t("download")}
-          </button>
-          <button type="button" className="btn-outline" onClick={copy} disabled={!file}>
-            {t("copy")}
           </button>
         </div>
 

@@ -341,21 +341,16 @@
   "report": {
     "highlights": "Highlights",
     "reflect": "Questions to reflect on",
-    "savePdf": "Save PDF",
-    "openInBrowser": "Can't save? Open this page in Chrome or Safari (tap ⋯ → Open in browser).",
-    "downloadPdf": "Download PDF",
     "types": {
       "PALM": "Palm reading",
       "PALM_PLUS_ASTRO": "Palm + astrology reading",
       "BIRTH_CHART": "Birth chart reading",
       "COMPATIBILITY": "Compatibility reading"
     },
-    "downloading": "Preparing PDF…",
     "forName": "For {name}",
     "contents": "In this reading",
-    "leaveWarning": "Your reading isn't saved. Leave without downloading the PDF?",
     "previewLabel": "Preview",
-    "previewBody": "This is a preview of your PDF report. Read it here, then download it to keep a copy.",
+    "previewBody": "Your full reading. Take your time and read it here.",
     "translating": "Translating your reading into English…",
     "translateFailed": "We couldn't translate your reading right now. It is shown in its original language. Please try switching language again in a minute."
   },
@@ -433,12 +428,9 @@
     "making": "Creating your card…",
     "shareAction": "Share",
     "download": "Download image",
-    "copy": "Copy image",
     "close": "Close",
     "downloaded": "Saved to your downloads.",
-    "copied": "Image copied. Paste it into any chat or post.",
     "saved": "Saved.",
-    "copyFailed": "Your browser couldn't copy the image. Press and hold the picture above, then tap Copy.",
     "failed": "Sorry, we couldn't create your card. Please try again.",
     "chartTitle": "My birth chart",
     "compatTitle": "Our compatibility"
