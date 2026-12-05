@@ -5,6 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import type { FullReading } from "@/lib/ai-schemas";
 import type { ReadingType } from "@/lib/schemas";
 
+const isIOS = () =>
+  /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isMobile = () => isIOS() || /Android|Mobi/i.test(navigator.userAgent);
+const isInAppBrowser = () => /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Telegram|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+
 /**
  * The full written reading, shown on the page, with a "Download PDF" button.
  * The PDF is made on demand from this same reading: nothing is stored anywhere.
@@ -29,9 +34,44 @@ export function ReadingPreview({ reading, type, name }: { reading: FullReading; 
     return () => window.removeEventListener("beforeunload", warn);
   }, [downloaded, t]);
 
+  // Facebook, Messenger, Instagram, TikTok… in-app browsers often can't save files at all.
+  const [inAppBrowser, setInAppBrowser] = useState(false);
+  useEffect(() => setInAppBrowser(isInAppBrowser()), []);
+
   const sectionId = (i: number) => `reading-section-${i + 1}`;
 
+  // Ready PDF waiting for a second tap (phones): browsers there block downloads not started by a tap.
+  const [ready, setReady] = useState<File | null>(null);
+  const fileName = `palmvision-${type.toLowerCase().replace(/_/g, "-")}.pdf`;
+
+  /** Hands the file to the browser. Must run straight from a tap (no await before it). */
+  async function savePdf(file: File) {
+    // iPhone/iPad: the share sheet ("Save to Files", AirDrop, Messages…) is the reliable way to keep a file.
+    if (isIOS() && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: file.name });
+        setDownloaded(true);
+        setReady(null);
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError") return; // the user closed the sheet
+      }
+    }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    setDownloaded(true);
+    setReady(null);
+  }
+
   async function downloadPdf() {
+    if (ready) return void savePdf(ready);
     setBusy(true);
     setError(null);
     try {
@@ -42,15 +82,10 @@ export function ReadingPreview({ reading, type, name }: { reading: FullReading; 
       });
       if (!res.ok) throw new Error(`PDF request failed: ${res.status}`);
       const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `palmvision-${type.toLowerCase().replace(/_/g, "-")}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setDownloaded(true);
+      const file = new File([blob], fileName, { type: "application/pdf" });
+      // Desktop: download right away. Phones: the wait above used up the tap, so ask for one more.
+      if (isMobile()) setReady(file);
+      else await savePdf(file);
     } catch {
       setError(errors("generic"));
     } finally {
@@ -58,7 +93,7 @@ export function ReadingPreview({ reading, type, name }: { reading: FullReading; 
     }
   }
 
-  const downloadLabel = busy ? t("downloading") : t("downloadPdf");
+  const downloadLabel = busy ? t("downloading") : ready ? t("savePdf") : t("downloadPdf");
 
   return (
     <article className="overflow-clip rounded-3xl bg-white shadow-sm">
@@ -133,7 +168,7 @@ export function ReadingPreview({ reading, type, name }: { reading: FullReading; 
       <div className="sticky bottom-0 z-30 border-t border-sky bg-white/95 px-6 py-4 backdrop-blur sm:px-10">
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
           <p className="text-center text-sm text-ink/75 sm:text-left">
-            {downloaded ? t("downloaded") : t("notSaved")}
+            {ready ? t("pdfReady") : downloaded ? t("downloaded") : t("notSaved")}
           </p>
           <button type="button" className="btn-primary w-full shrink-0 sm:w-auto" onClick={downloadPdf} disabled={busy}>
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -142,6 +177,9 @@ export function ReadingPreview({ reading, type, name }: { reading: FullReading; 
             {downloadLabel}
           </button>
         </div>
+        {inAppBrowser && !downloaded && (
+          <p className="mt-2 text-center text-sm text-ink/75 sm:text-right">{t("openInBrowser")}</p>
+        )}
         {error && (
           <p role="alert" className="mt-2 text-center text-sm font-semibold text-rose-600 sm:text-right">
             {error}

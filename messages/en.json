@@ -341,6 +341,9 @@
   "report": {
     "highlights": "Highlights",
     "reflect": "Questions to reflect on",
+    "savePdf": "Save PDF",
+    "pdfReady": "Your PDF is ready. Tap “Save PDF” to keep it.",
+    "openInBrowser": "Can't save? Open this page in Chrome or Safari (tap ⋯ → Open in browser).",
     "downloadPdf": "Download PDF",
     "types": {
       "PALM": "Palm reading",
