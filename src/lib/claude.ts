@@ -30,7 +30,7 @@ import kmMessages from "../../messages/km.json";
 
 // Created on first use (reads ANTHROPIC_API_KEY), so builds don't need credentials.
 let anthropic: Anthropic | null = null;
-const client = () => (anthropic ??= new Anthropic());
+const client = () => (anthropic ??= new Anthropic({ apiKey: env.anthropicKey() }));
 
 const LANGUAGE_NAME: Record<Locale, string> = {
   en: "English",

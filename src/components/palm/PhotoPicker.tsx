@@ -31,14 +31,6 @@ const FRAME_GAP_MS = 70;
 /** Width of the copy used to compare burst frames' sharpness. */
 const BURST_ANALYSIS_WIDTH = 480;
 
-/** Bones of the MediaPipe hand model, for drawing the live skeleton. */
-const HAND_BONES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 4],
-  [0, 5], [5, 6], [6, 7], [7, 8],
-  [5, 9], [9, 10], [10, 11], [11, 12],
-  [9, 13], [13, 14], [14, 15], [15, 16],
-  [13, 17], [17, 18], [18, 19], [19, 20], [0, 17],
-];
 const SCAN_GREEN = "#3ddc84";
 
 /** Side of the copy the hand detector reads when tracing a captured photo. */
@@ -114,10 +106,27 @@ export function PhotoPicker({
   const [revealing, setRevealing] = useState(false);
   // Camera-shutter flash, bumped on every capture.
   const [flash, setFlash] = useState(0);
+  // Phone flashlight (torch): only offered when the camera supports it (mainly Android Chrome).
+  const [torchSupported, setTorchSupported] = useState(false);
+  const [torchOn, setTorchOn] = useState(false);
 
   function stopCamera() {
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
+    setTorchOn(false);
+    setTorchSupported(false);
+  }
+
+  async function toggleTorch() {
+    const [track] = streamRef.current?.getVideoTracks() ?? [];
+    if (!track) return;
+    const next = !torchOn;
+    try {
+      await track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] });
+      setTorchOn(next);
+    } catch {
+      setTorchSupported(false);
+    }
   }
 
   // Release the camera when the component goes away.
@@ -160,10 +169,12 @@ export function PhotoPicker({
       streamRef.current = stream;
       // Ask for continuous autofocus where the browser supports it (mainly Android Chrome).
       const [track] = stream.getVideoTracks();
-      const caps = (track?.getCapabilities?.() ?? {}) as { focusMode?: string[] };
+      const caps = (track?.getCapabilities?.() ?? {}) as { focusMode?: string[]; torch?: boolean };
       if (caps.focusMode?.includes("continuous")) {
         track.applyConstraints({ advanced: [{ focusMode: "continuous" } as MediaTrackConstraintSet] }).catch(() => {});
       }
+      setTorchSupported(!!caps.torch);
+      setTorchOn(false);
       onPhoto(null);
       setRevealing(false);
       setHint("loading");
@@ -390,27 +401,6 @@ export function PhotoPicker({
             className="transition-all duration-200"
           />
         </svg>
-        {live && points && (
-          // Hand skeleton tracked in real time (dots joined by bones).
-          <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-            {HAND_BONES.map(([a, b]) => (
-              <line
-                key={`${a}-${b}`}
-                x1={points[a].x}
-                y1={points[a].y}
-                x2={points[b].x}
-                y2={points[b].y}
-                stroke={locked ? SCAN_GREEN : "#ffffff"}
-                strokeOpacity="0.55"
-                strokeWidth="2"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-            {points.map((p, i) => (
-              <circle key={i} cx={p.x} cy={p.y} r="0.008" fill={locked ? SCAN_GREEN : "#ffffff"} fillOpacity="0.9" />
-            ))}
-          </svg>
-        )}
         {live && points && (() => {
           // Scan beam sweeping over the detected hand's bounding box.
           const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
@@ -454,6 +444,23 @@ export function PhotoPicker({
             </div>
             <span className="w-9 text-right text-xs font-semibold tabular-nums text-white">{Math.round(progress * 100)}%</span>
           </div>
+        )}
+        {live && torchSupported && (
+          // Flashlight toggle: lights up the palm so its lines show clearly.
+          <button
+            type="button"
+            onClick={() => void toggleTorch()}
+            aria-pressed={torchOn}
+            aria-label={torchOn ? t("lightOff") : t("lightOn")}
+            title={torchOn ? t("lightOff") : t("lightOn")}
+            className={`absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full shadow-lg backdrop-blur transition-colors ${
+              torchOn ? "bg-[#ffd54a] text-navy" : "bg-black/45 text-white"
+            }`}
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill={torchOn ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+            </svg>
+          </button>
         )}
         {flash > 0 && <div key={flash} className="pv-flash pointer-events-none absolute inset-0 bg-white" aria-hidden />}
       </div>

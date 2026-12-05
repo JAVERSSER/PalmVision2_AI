@@ -254,6 +254,8 @@
       "rescan": "Scan again",
       "capture": "Capture now",
       "cancel": "Cancel",
+      "lightOn": "Turn light on",
+      "lightOff": "Turn light off",
       "starting": "Opening camera…",
       "cameraError": "We couldn't open the live camera. Allow camera access in your browser, or use your phone's camera app instead.",
       "openCameraApp": "Use camera app",
