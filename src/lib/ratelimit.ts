@@ -8,8 +8,8 @@ import { env } from "./env";
  *  - 10 readings per IP per day
  *  - 30 PDF downloads per IP per hour
  *  - 60 city lookups per IP per minute
- * Without Upstash credentials, limits are skipped in development and
- * enforced as "closed" (rejected) in production so a misconfiguration is noticed.
+ * Upstash is optional: without its credentials, no limits are applied at all
+ * (development and production). Add the credentials to turn the limits on.
  */
 const redis =
   env.upstashUrl() && env.upstashToken()
@@ -28,13 +28,7 @@ const limiters = {
 };
 
 async function check(limiter: Ratelimit | null, key: string): Promise<boolean> {
-  if (!limiter) {
-    if (env.isProd) {
-      console.error("Rate limiting is not configured (UPSTASH_REDIS_REST_URL missing)");
-      return false;
-    }
-    return true;
-  }
+  if (!limiter) return true; // No Upstash configured: unlimited.
   const { success } = await limiter.limit(key.toLowerCase());
   return success;
 }
@@ -44,7 +38,7 @@ async function check(limiter: Ratelimit | null, key: string): Promise<boolean> {
  * photo passed the check, so a rejected photo doesn't use up a slot.
  */
 export async function canStartReading(ip: string): Promise<boolean> {
-  if (!limiters.readingIp) return !env.isProd;
+  if (!limiters.readingIp) return true; // No Upstash configured: unlimited.
   const { remaining } = await limiters.readingIp.getRemaining(ip.toLowerCase());
   return remaining > 0;
 }

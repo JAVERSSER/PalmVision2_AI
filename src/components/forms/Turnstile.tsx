@@ -46,13 +46,19 @@ export function Turnstile({ onToken, resetKey = 0 }: { onToken: (token: string |
     loadScript()
       .then(() => {
         if (cancelled || !ref.current || !window.turnstile) return;
+        // Trim stray spaces/quotes that can sneak in when pasting the key into a hosting dashboard.
+        const sitekey = (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "").trim().replace(/^["']|["']$/g, "");
+        if (!sitekey) console.error("Turnstile: NEXT_PUBLIC_TURNSTILE_SITE_KEY is empty in this build");
         widgetId = window.turnstile.render(ref.current, {
-          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+          sitekey,
           language: locale === "km" ? "auto" : "en",
           theme: "light",
           callback: (token: string) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(null),
-          "error-callback": () => onTokenRef.current(null),
+          "error-callback": (code: string) => {
+            console.error(`Turnstile error code: ${code} (sitekey starts with "${sitekey.slice(0, 6)}")`);
+            onTokenRef.current(null);
+          },
         });
       })
       .catch(console.error);
