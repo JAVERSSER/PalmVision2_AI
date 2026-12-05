@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { drawShareCard, type ShareCardParams } from "@/lib/share-card";
+import { isIOS } from "@/lib/device";
 
-type Status = "making" | "downloaded" | "copied" | "copyFailed" | "failed" | null;
+type Status = "making" | "downloaded" | "saved" | "copied" | "copyFailed" | "failed" | null;
 
 /**
  * "Share my result card" button. Opens a preview of the PNG card with
- * Download, Copy image and (where the browser can share files) Share.
+ * Download (iPhone: asks to save; Android/desktop: downloads), Copy image and,
+ * where the browser can share files, Share.
  */
 export function ShareCardButton({
   card,
@@ -26,7 +28,6 @@ export function ShareCardButton({
   const [url, setUrl] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>(null);
   const [canShare, setCanShare] = useState(false);
-  const [canCopy, setCanCopy] = useState(false);
 
   // Drop a stale card when the result or language changes.
   const cardKey = JSON.stringify(card);
@@ -38,7 +39,6 @@ export function ShareCardButton({
 
   async function open() {
     dialogRef.current?.showModal();
-    setCanCopy(typeof ClipboardItem !== "undefined" && !!navigator.clipboard?.write);
     if (file) return setStatus(null);
     setStatus("making");
     try {
@@ -53,7 +53,8 @@ export function ShareCardButton({
     }
   }
 
-  function download() {
+  /** Android and computers: straight into Downloads. */
+  function downloadFile() {
     if (!file || !url) return;
     const a = document.createElement("a");
     a.href = url;
@@ -64,10 +65,28 @@ export function ShareCardButton({
     setStatus("downloaded");
   }
 
+  /** iPhone/iPad: the system sheet asks where to save ("Save Image" puts it in Photos). */
+  async function download() {
+    if (!file) return;
+    if (isIOS() && navigator.canShare?.({ files: [file] })) {
+      setStatus(null);
+      try {
+        await navigator.share({ files: [file] });
+        setStatus("saved");
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return; // the user said no
+      }
+    }
+    downloadFile();
+  }
+
   async function copy() {
     if (!file) return;
     try {
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": file })]);
+      if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) throw new Error("no clipboard");
+      // A promise keeps Safari happy (it wants the write started inside the tap).
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": Promise.resolve(file) })]);
       setStatus("copied");
     } catch {
       setStatus("copyFailed");
@@ -81,7 +100,7 @@ export function ShareCardButton({
       // Files only: adding text makes some targets (e.g. macOS "Copy") paste a file path instead of the image.
       await navigator.share({ files: [file] });
     } catch (err) {
-      if (!(err instanceof DOMException && err.name === "AbortError")) download();
+      if (!(err instanceof DOMException && err.name === "AbortError")) downloadFile();
     }
   }
 
@@ -124,11 +143,9 @@ export function ShareCardButton({
           <button type="button" className={canShare ? "btn-outline" : "btn-primary"} onClick={download} disabled={!file}>
             {t("download")}
           </button>
-          {canCopy && (
-            <button type="button" className="btn-outline" onClick={copy} disabled={!file}>
-              {t("copy")}
-            </button>
-          )}
+          <button type="button" className="btn-outline" onClick={copy} disabled={!file}>
+            {t("copy")}
+          </button>
         </div>
 
         <p aria-live="polite" className="mt-3 min-h-[1.5em] text-center text-sm text-ink/70">

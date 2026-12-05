@@ -342,7 +342,6 @@
     "highlights": "Highlights",
     "reflect": "Questions to reflect on",
     "savePdf": "Save PDF",
-    "pdfReady": "Your PDF is ready. Tap “Save PDF” to keep it.",
     "openInBrowser": "Can't save? Open this page in Chrome or Safari (tap ⋯ → Open in browser).",
     "downloadPdf": "Download PDF",
     "types": {
@@ -354,11 +353,9 @@
     "downloading": "Preparing PDF…",
     "forName": "For {name}",
     "contents": "In this reading",
-    "notSaved": "This reading isn't saved anywhere. Download the PDF to keep it.",
     "leaveWarning": "Your reading isn't saved. Leave without downloading the PDF?",
     "previewLabel": "Preview",
     "previewBody": "This is a preview of your PDF report. Read it here, then download it to keep a copy.",
-    "downloaded": "Downloaded. Check your Downloads folder.",
     "translating": "Translating your reading into English…",
     "translateFailed": "We couldn't translate your reading right now. It is shown in its original language. Please try switching language again in a minute."
   },
@@ -440,7 +437,8 @@
     "close": "Close",
     "downloaded": "Saved to your downloads.",
     "copied": "Image copied. Paste it into any chat or post.",
-    "copyFailed": "Your browser couldn't copy the image. Use Download instead.",
+    "saved": "Saved.",
+    "copyFailed": "Your browser couldn't copy the image. Press and hold the picture above, then tap Copy.",
     "failed": "Sorry, we couldn't create your card. Please try again.",
     "chartTitle": "My birth chart",
     "compatTitle": "Our compatibility"

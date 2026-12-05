@@ -4,11 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { FullReading } from "@/lib/ai-schemas";
 import type { ReadingType } from "@/lib/schemas";
-
-const isIOS = () =>
-  /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const isMobile = () => isIOS() || /Android|Mobi/i.test(navigator.userAgent);
-const isInAppBrowser = () => /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Telegram|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+import { isIOS, isInAppBrowser, isMobile } from "@/lib/device";
 
 /**
  * The full written reading, shown on the page, with a "Download PDF" button.
@@ -166,10 +162,7 @@ export function ReadingPreview({ reading, type, name }: { reading: FullReading; 
 
       {/* Stays at the bottom of the screen while the reading is in view. */}
       <div className="sticky bottom-0 z-30 border-t border-sky bg-white/95 px-6 py-4 backdrop-blur sm:px-10">
-        <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-          <p className="text-center text-sm text-ink/75 sm:text-left">
-            {ready ? t("pdfReady") : downloaded ? t("downloaded") : t("notSaved")}
-          </p>
+        <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-end">
           <button type="button" className="btn-primary w-full shrink-0 sm:w-auto" onClick={downloadPdf} disabled={busy}>
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" />
