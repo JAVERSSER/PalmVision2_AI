@@ -1,0 +1,523 @@
+{
+  "meta": {
+    "siteName": "PalmVision AI",
+    "title": "PalmVision AI · Free palm reading and birth chart",
+    "description": "Photograph your palm, answer a few questions and get a personal palm reading and astrology report to download as a PDF. Free, no account needed.",
+    "palmTitle": "Free palm reading from a photo",
+    "palmDescription": "Upload a photo of your palm and get three instant insights, then download your full reading as a PDF.",
+    "chartTitle": "Free birth chart calculator",
+    "chartDescription": "See your Sun, Moon and Rising signs on a chart wheel, calculated with the Swiss Ephemeris. Download the full report as a PDF.",
+    "compatTitle": "Free compatibility reading",
+    "compatDescription": "Compare two birth dates or two palms and get a compatibility score with a short summary.",
+    "resendTitle": "Resend my report",
+    "horoscopeTitle": "{sign} horoscope today",
+    "horoscopeDescription": "Today's {sign} horoscope for love, work and mood, written fresh each morning."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "main": "Main navigation",
+    "palm": "Palm reading",
+    "zodiac": "Zodiac signs",
+    "birthChart": "Birth chart",
+    "compatibility": "Compatibility",
+    "faq": "FAQ",
+    "cta": "Read my palm",
+    "language": "Language",
+    "menu": "Menu",
+    "close": "Close menu",
+    "home": "PalmVision AI home"
+  },
+  "hero": {
+    "eyebrow": "Free · No account · Download as PDF",
+    "title": "The story in your hand, read with care",
+    "subtitle": "Take a photo of your palm, tell us what matters to you right now, and get a personal reading of your heart, head, life and fate lines to read online or download.",
+    "ctaPalm": "Read my palm",
+    "ctaChart": "Free birth chart",
+    "note": "Takes about two minutes. Nothing is stored: your photo is only used to write your reading."
+  },
+  "how": {
+    "title": "How it works",
+    "subtitle": "Four short steps, then your reading arrives.",
+    "steps": [
+      {
+        "title": "Photograph your palm",
+        "body": "Use your phone camera or upload a photo. Hold your hand flat in good light."
+      },
+      {
+        "title": "Answer a few questions",
+        "body": "Pick the hand, your focus, and add your birth details if you want astrology too."
+      },
+      {
+        "title": "Confirm you're human",
+        "body": "No password, no account, no email. One quick check and your reading is written."
+      },
+      {
+        "title": "Download your reading",
+        "body": "See your full reading on the page right away and download it as a PDF."
+      }
+    ]
+  },
+  "lines": {
+    "title": "What your palm reveals",
+    "subtitle": "Palmistry reads four main lines. Each one describes a different side of you.",
+    "heart": {
+      "title": "Heart line",
+      "body": "Runs under your fingers. It speaks to how you give and receive affection and what you need to feel close to someone."
+    },
+    "head": {
+      "title": "Head line",
+      "body": "Crosses the middle of your palm. It reflects how you think, decide and focus, whether you lean on logic or imagination."
+    },
+    "life": {
+      "title": "Life line",
+      "body": "Curves around the base of your thumb. It describes your energy, enthusiasm and the way you meet change."
+    },
+    "fate": {
+      "title": "Fate line",
+      "body": "Rises toward your middle finger. It traces your sense of direction, work and the paths you choose."
+    }
+  },
+  "zodiacSection": {
+    "title": "The 12 zodiac signs",
+    "subtitle": "Find your Sun sign and read today's horoscope."
+  },
+  "zodiac": {
+    "aries": "Aries",
+    "taurus": "Taurus",
+    "gemini": "Gemini",
+    "cancer": "Cancer",
+    "leo": "Leo",
+    "virgo": "Virgo",
+    "libra": "Libra",
+    "scorpio": "Scorpio",
+    "sagittarius": "Sagittarius",
+    "capricorn": "Capricorn",
+    "aquarius": "Aquarius",
+    "pisces": "Pisces"
+  },
+  "elements": {
+    "fire": "Fire",
+    "earth": "Earth",
+    "air": "Air",
+    "water": "Water"
+  },
+  "planets": {
+    "sun": "Sun",
+    "moon": "Moon",
+    "mercury": "Mercury",
+    "venus": "Venus",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptune": "Neptune",
+    "pluto": "Pluto",
+    "ascendant": "Rising"
+  },
+  "reports": {
+    "title": "Every reading is free",
+    "subtitle": "Choose what you want to explore. Each report has a private web page and a PDF you can download.",
+    "free": "Free",
+    "start": "Start",
+    "items": {
+      "palm": {
+        "title": "Palm reading",
+        "body": "Your hand shape, four main lines and mounts, focused on what you care about most."
+      },
+      "combo": {
+        "title": "Palm + astrology",
+        "body": "Add your birth details to see where your palm and your chart tell the same story."
+      },
+      "chart": {
+        "title": "Birth chart",
+        "body": "Sun, Moon, Rising and every planet, placed by sign and house."
+      },
+      "compat": {
+        "title": "Compatibility",
+        "body": "Two birth dates or two palms, a score and a reading about how you fit."
+      },
+      "daily": {
+        "title": "Daily horoscope",
+        "body": "A short horoscope for your sign, written fresh every day."
+      }
+    }
+  },
+  "chartForm": {
+    "title": "Your free birth chart",
+    "subtitle": "Enter your birth details to see your Sun, Moon and Rising signs now, then download the full report.",
+    "name": "Your first name (optional)",
+    "submit": "Show my chart",
+    "resultTitle": "Your big three",
+    "sun": "Sun",
+    "moon": "Moon",
+    "rising": "Rising",
+    "risingUnknown": "Add a birth time to see this",
+    "moonUncertain": "The Moon changed sign on your birth day, so this may differ with an exact time.",
+    "sent": "Your full birth chart report is being written. It takes a few minutes.",
+    "positions": "Planet positions",
+    "house": "House {n}",
+    "retro": "retrograde",
+    "openReport": "Open & download full report"
+  },
+  "birth": {
+    "date": "Birth date",
+    "time": "Birth time",
+    "timeUnknown": "I don't know my birth time",
+    "timeHint": "Without a time we can't calculate your Rising sign, but everything else still works.",
+    "city": "Birth city",
+    "cityPlaceholder": "Start typing a city in Cambodia",
+    "cityHint": "Used for the exact time zone and your Rising sign.",
+    "searching": "Searching…",
+    "noCities": "No cities found",
+    "clear": "Clear city"
+  },
+  "emailField": {
+    "label": "Email address",
+    "placeholder": "you@example.com",
+    "confirm": "Your readings will be saved under {email}. Is that right?",
+    "confirmYes": "Yes, that's right",
+    "edit": "Edit",
+    "optIn": "Send me a free daily horoscope",
+    "optInHint": "One short email each morning. Unsubscribe in one click.",
+    "privacy": "We use your email only to keep your readings together. See our privacy policy."
+  },
+  "captcha": {
+    "label": "Quick check that you're human",
+    "loading": "Loading check…"
+  },
+  "common": {
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip",
+    "submit": "Get my reading",
+    "sending": "Sending…",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "step": "Step {current} of {total}",
+    "required": "Required",
+    "optional": "Optional",
+    "free": "Free",
+    "startOver": "Start over",
+    "writing": "Writing your full reading… this can take a minute. Please keep this page open."
+  },
+  "errors": {
+    "generic": "Something went wrong on our side. Please try again in a moment.",
+    "invalid_input": "Some details look incomplete. Please check the form.",
+    "invalid_date": "Please enter a valid date.",
+    "time_required": "Enter your birth time or tick \"I don't know\".",
+    "captcha_failed": "The human check didn't go through. Please try it again.",
+    "rate_limited": "You've reached today's limit of free readings. Please come back tomorrow.",
+    "place_not_found": "We couldn't find that city. Please pick one from the list.",
+    "image_missing": "Please add a photo of your palm.",
+    "image_type": "Please use a JPG, PNG or WebP photo.",
+    "image_too_large": "That photo is too large. Please use one under 8 MB.",
+    "not_a_palm": "We couldn't find a palm in that photo. Please photograph the inside of your hand.",
+    "too_blurry": "The photo is a little blurry. Hold still and try again in good light.",
+    "too_dark": "The photo is too dark. Try again near a window or under a bright light.",
+    "lines_not_visible": "We couldn't make out the lines clearly. Spread your fingers, keep your hand flat and try again closer.",
+    "ai_unavailable": "Our reader is busy right now. Please try again in a minute.",
+    "invalid_email": "Please enter a valid email address."
+  },
+  "palm": {
+    "title": "Palm reading",
+    "progress": "Progress",
+    "hand": {
+      "title": "Which hand should we read?",
+      "body": "In palmistry, your dominant hand (the one you write with) shows who you are becoming, while the other hand shows the nature you were born with. Most people choose their dominant hand.",
+      "left": "Left hand",
+      "right": "Right hand",
+      "dominant": "Usually my writing hand"
+    },
+    "photo": {
+      "title": "Photograph your palm",
+      "body": "Line your hand up with the guide. Clear lines give a richer reading.",
+      "tips": [
+        "Hold your hand flat, palm facing the camera",
+        "Use bright, even light, no harsh shadows",
+        "Spread your fingers slightly",
+        "Fill most of the frame with your palm"
+      ],
+      "checking": "Checking photo quality…",
+      "good": "Looks good. Your lines are clear.",
+      "tracing": "Drawing your palm lines…",
+      "traced": "Your palm lines are traced. Looks good.",
+      "guideAlt": "Guide outline: place your open hand inside the shape",
+      "previewAlt": "Your palm photo",
+      "quality": {
+        "too_small": "This photo is quite small. Please use a sharper or closer photo (at least 600 pixels wide).",
+        "too_dark": "This photo is too dark. Try again in brighter light.",
+        "too_bright": "This photo is overexposed. Move away from direct light and try again.",
+        "blurry": "This photo looks blurry. Hold your phone steady and tap to focus on your palm.",
+        "unreadable": "We couldn't open that image. Please try a different photo."
+      },
+      "scan": "Scan my palm",
+      "rescan": "Scan again",
+      "capture": "Capture now",
+      "cancel": "Cancel",
+      "starting": "Opening camera…",
+      "cameraError": "We couldn't open the live camera. Allow camera access in your browser, or use your phone's camera app instead.",
+      "openCameraApp": "Use camera app",
+      "tryAgain": "Try again",
+      "live": {
+        "no_hand": "Show your open palm inside the outline.",
+        "too_dark": "Too dark. Move to brighter light.",
+        "too_bright": "Too bright. Move away from direct light.",
+        "hold_still": "Hold still…",
+        "blurry": "Hold steady so the camera can focus…",
+        "ready": "Palm found. Scanning, hold still…",
+        "loading": "Loading hand scanner…",
+        "whole_hand": "Keep your whole hand inside the frame, including fingertips and wrist.",
+        "move_closer": "Move your hand a little closer.",
+        "open_hand": "Open your hand and spread your fingers.",
+        "wrong_hand": "Show the palm of your {hand} hand."
+      },
+      "hands": {
+        "left": "left",
+        "right": "right"
+      }
+    },
+    "focus": {
+      "title": "What would you like to focus on?",
+      "body": "We'll give this area extra attention in your reading.",
+      "love": "Love and relationships",
+      "career": "Career and purpose",
+      "money": "Money and security",
+      "personality": "Personality and strengths",
+      "year": "The year ahead"
+    },
+    "birth": {
+      "title": "Add astrology? (optional)",
+      "body": "Share your birth details and we'll combine your palm with your birth chart in one Palm + Astrology report.",
+      "add": "Add my birth details",
+      "skip": "Skip, palm only"
+    },
+    "email": {
+      "title": "Where should we send your reading?",
+      "body": "You'll download your full reading as a PDF. No account needed."
+    },
+    "captcha": {
+      "title": "Almost there",
+      "body": "One quick check, then we read your palm.",
+      "summary": "Your reading",
+      "summaryHand": "{hand} hand",
+      "summaryFocus": "Focus: {focus}",
+      "summaryAstro": "With birth chart",
+      "reading": "Reading your palm and writing your full reading… this can take a minute. Please keep this page open."
+    },
+    "result": {
+      "title": "Your palm at a glance",
+      "heart": "Heart line",
+      "head": "Head line",
+      "life": "Life line",
+      "another": "Read another palm",
+      "lineOnPalm": "Your palm photo with your {line} drawn on it"
+    }
+  },
+  "compat": {
+    "title": "Compatibility",
+    "subtitle": "Compare two people by birth details or by palms. You'll see a score now, then download the full reading.",
+    "modeDates": "Birth details",
+    "modePalms": "Two palm photos",
+    "personA": "Person one",
+    "personB": "Person two",
+    "name": "First name (optional)",
+    "photo": "Palm photo",
+    "submit": "See our compatibility",
+    "score": "Compatibility score",
+    "outlook": "Outlook",
+    "emotion": "Emotional ease",
+    "chemistry": "Chemistry",
+    "sent": "The full compatibility reading is being written. It takes a few minutes.",
+    "openReport": "Open & download full report"
+  },
+  "resend": {
+    "title": "Resend my report",
+    "body": "Enter the email you used. If we have readings for it, we'll send you every report link again.",
+    "submit": "Email my report links",
+    "done": "If there are readings for {email}, the links are on their way. Please check your inbox and spam folder."
+  },
+  "report": {
+    "highlights": "Highlights",
+    "reflect": "Questions to reflect on",
+    "downloadPdf": "Download PDF",
+    "types": {
+      "PALM": "Palm reading",
+      "PALM_PLUS_ASTRO": "Palm + astrology reading",
+      "BIRTH_CHART": "Birth chart reading",
+      "COMPATIBILITY": "Compatibility reading"
+    },
+    "downloading": "Preparing PDF…",
+    "forName": "For {name}",
+    "contents": "In this reading",
+    "notSaved": "This reading isn't saved anywhere. Download the PDF to keep it.",
+    "leaveWarning": "Your reading isn't saved. Leave without downloading the PDF?",
+    "previewLabel": "Preview",
+    "previewBody": "This is a preview of your PDF report. Read it here, then download it to keep a copy.",
+    "downloaded": "Downloaded. Check your Downloads folder.",
+    "translating": "Translating your reading into English…",
+    "translateFailed": "We couldn't translate your reading right now. It is shown in its original language. Please try switching language again in a minute."
+  },
+  "horoscope": {
+    "today": "Today",
+    "general": "Your day",
+    "love": "Love",
+    "work": "Work",
+    "mood": "Mood",
+    "lucky": "Lucky number",
+    "notReady": "Today's horoscope is being written. Please check back shortly.",
+    "dates": "{start} – {end}",
+    "element": "Element: {element}",
+    "otherSigns": "Other signs",
+    "subscribe": "Want a reading made just for you? Photograph your palm and get it in minutes.",
+    "subscribeCta": "Get a free palm reading"
+  },
+  "faq": {
+    "title": "Questions, answered",
+    "items": [
+      {
+        "q": "Is it really free?",
+        "a": "Yes. Every reading is free. There is no payment, no trial and no account."
+      },
+      {
+        "q": "What happens to my palm photo?",
+        "a": "It is used only while your reading is written and is never saved. Your reading isn't saved either: download the PDF to keep it."
+      },
+      {
+        "q": "Do you save my reading?",
+        "a": "No. We don't ask for your email and we don't store anything. Your reading appears on the page: download the PDF if you want to keep it."
+      },
+      {
+        "q": "Which hand should I use?",
+        "a": "Most people use their dominant hand, the one they write with. It's said to reflect who you are becoming."
+      },
+      {
+        "q": "Do I need my exact birth time?",
+        "a": "No. Without it we still calculate your Sun, Moon and planets. The time adds your Rising sign and houses."
+      },
+      {
+        "q": "Can I read in Khmer?",
+        "a": "Yes. Switch the language to ខ្មែរ at the top of the page and your reading and PDF will be written in Khmer."
+      },
+      {
+        "q": "Is a reading a prediction?",
+        "a": "No. Readings are for reflection and entertainment. They are not financial, medical or legal advice."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Your palm has been waiting",
+    "body": "Two minutes, one photo, and a reading written just for you.",
+    "cta": "Read my palm"
+  },
+  "footer": {
+    "tagline": "Palm reading and astrology, written for reflection.",
+    "explore": "Explore",
+    "help": "Help",
+    "legal": "Legal",
+    "contact": "Contact",
+    "resend": "Resend my report",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "disclaimer": "Disclaimer",
+    "disclaimerText": "For reflection and entertainment. Not financial, medical or legal advice.",
+    "rights": "© {year} PalmVision AI"
+  },
+  "share": {
+    "cardTitle": "My palm reading",
+    "cardFooter": "Read yours free at palmvision",
+    "button": "Share my result card",
+    "previewTitle": "Your result card",
+    "previewAlt": "Preview of your shareable result card",
+    "making": "Creating your card…",
+    "shareAction": "Share",
+    "download": "Download image",
+    "copy": "Copy image",
+    "close": "Close",
+    "downloaded": "Saved to your downloads.",
+    "copied": "Image copied. Paste it into any chat or post.",
+    "copyFailed": "Your browser couldn't copy the image. Use Download instead.",
+    "failed": "Sorry, we couldn't create your card. Please try again.",
+    "chartTitle": "My birth chart",
+    "compatTitle": "Our compatibility"
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "Your language, the answers you give (hand, focus, names, birth date and time) and, for palm readings, one photo of your palm. We also process your IP address briefly to prevent abuse. We don't ask for your email."
+        },
+        {
+          "h": "Your palm photo",
+          "p": "Your palm photo is sent to our AI provider only to write your reading, inside a single request. It is never saved to a database or file storage, and is gone as soon as the request ends."
+        },
+        {
+          "h": "How we use your data",
+          "p": "To create your reading with the help of an AI model (Anthropic's Claude) and to let you read and download it. We do not sell or rent your data."
+        },
+        {
+          "h": "Service providers",
+          "p": "We use Vercel (hosting), Anthropic (AI analysis), Cloudflare Turnstile (spam protection) and Upstash (rate limiting by IP address). Each processes data only to provide their service."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "We don't keep your readings, photos or answers. Once you leave the page, your reading is gone unless you downloaded the PDF."
+        },
+        {
+          "h": "Your rights",
+          "p": "Because we don't store your data, there is nothing to look up or delete. If you have questions, contact us using the contact page."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "sections": [
+        {
+          "h": "The service",
+          "p": "PalmVision AI provides free palm readings, birth charts, compatibility readings and horoscopes generated with the help of AI. The service is provided as is."
+        },
+        {
+          "h": "Entertainment only",
+          "p": "Readings are for reflection and entertainment. They are not financial, medical, psychological or legal advice and should not be used to make important decisions."
+        },
+        {
+          "h": "Fair use",
+          "p": "You may request up to ten readings per day. Do not upload photos of other people's hands without their permission, or images that are not palms."
+        },
+        {
+          "h": "Your content",
+          "p": "You confirm you have the right to upload the photo you submit. We use it only to create your reading and never save it."
+        },
+        {
+          "h": "Changes",
+          "p": "We may update these terms. The date at the top shows the latest version."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "sections": [
+        {
+          "h": "For reflection and entertainment",
+          "p": "Palmistry and astrology are traditions of symbolic interpretation, not science. Our readings are written by an AI model guided by these traditions and are meant for reflection and enjoyment."
+        },
+        {
+          "h": "Not professional advice",
+          "p": "Nothing on this site is financial, medical or legal advice. For questions about your health, money or legal matters, please speak with a qualified professional."
+        },
+        {
+          "h": "No predictions about health or safety",
+          "p": "We deliberately never comment on health, illness, lifespan or danger. If a reading ever seems to, please disregard it and let us know."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "body": "Questions, feedback or a data request? Write to us and we'll reply within two working days.",
+      "email": "Email",
+      "resendHint": "Looking for a reading you already received?"
+    }
+  }
+}

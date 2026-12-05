@@ -1,0 +1,99 @@
+import { z } from "zod";
+import { SIGNS } from "./zodiac";
+
+/**
+ * JSON shapes Claude must return (enforced with structured outputs).
+ * Kept free of min/max constraints, which structured outputs does not support;
+ * ranges are clamped in code where needed.
+ */
+
+const lineObservation = z.object({
+  visible: z.boolean(),
+  length: z.enum(["short", "medium", "long"]),
+  depth: z.enum(["faint", "moderate", "deep"]),
+  shape: z.string().describe("Short description of the path, e.g. 'curves up toward the index finger'"),
+  notes: z.string().describe("One sentence of what is visible, in English"),
+});
+
+export const palmAnalysisSchema = z.object({
+  isPalm: z.boolean().describe("True only if the image shows the inner side of a human hand"),
+  clearEnough: z.boolean().describe("True if the main lines can be read"),
+  problem: z.enum(["none", "not_a_palm", "too_blurry", "too_dark", "lines_not_visible"]),
+  handShape: z.object({
+    type: z.enum(["earth", "air", "fire", "water"]),
+    notes: z.string(),
+  }),
+  lines: z.object({
+    heart: lineObservation,
+    head: lineObservation,
+    life: lineObservation,
+    fate: lineObservation,
+  }),
+  mounts: z.array(
+    z.object({
+      name: z.enum(["venus", "jupiter", "saturn", "apollo", "mercury", "moon", "mars"]),
+      prominence: z.enum(["low", "medium", "high"]),
+      notes: z.string(),
+    }),
+  ),
+  insights: z
+    .object({
+      heart: z.string(),
+      head: z.string(),
+      life: z.string(),
+    })
+    .describe("One or two warm sentences each, written in the user's language"),
+});
+export type PalmAnalysis = z.infer<typeof palmAnalysisSchema>;
+
+export const fullReadingSchema = z.object({
+  title: z.string(),
+  intro: z.string().describe("Two or three sentences that speak directly to the reader"),
+  highlights: z.array(z.string()).describe("Three to five short key takeaways"),
+  sections: z.array(
+    z.object({
+      heading: z.string(),
+      paragraphs: z.array(z.string()),
+    }),
+  ),
+  reflectionQuestions: z.array(z.string()).describe("Three gentle questions for the reader"),
+  closing: z.string(),
+});
+export type FullReading = z.infer<typeof fullReadingSchema>;
+
+export const dailyHoroscopeSchema = z.object({
+  signs: z.array(
+    z.object({
+      sign: z.enum(SIGNS),
+      general: z.string(),
+      love: z.string(),
+      work: z.string(),
+      mood: z.string().describe("One or two words"),
+      luckyNumber: z.number().int(),
+    }),
+  ),
+});
+export type DailyHoroscopeSet = z.infer<typeof dailyHoroscopeSchema>;
+export type HoroscopeContent = Omit<DailyHoroscopeSet["signs"][number], "sign">;
+
+export const compatibilitySummarySchema = z.object({
+  headline: z.string(),
+  summary: z.string().describe("Two or three sentences"),
+});
+
+// ─── Palm line tracing (pixel coordinates of each crease on the photo) ─────────
+
+const tracedLine = z.object({
+  visible: z.boolean().describe("True only if this crease can actually be seen on the photo"),
+  points: z
+    .array(z.object({ x: z.number().describe("Pixels from the left edge"), y: z.number().describe("Pixels from the top edge") }))
+    .describe("6 to 10 points placed exactly on the dark groove of the crease, in drawing order; empty if not visible"),
+});
+
+export const palmLineTraceSchema = z.object({
+  heart: tracedLine,
+  head: tracedLine,
+  life: tracedLine,
+  fate: tracedLine,
+});
+export type PalmLineTrace = z.infer<typeof palmLineTraceSchema>;

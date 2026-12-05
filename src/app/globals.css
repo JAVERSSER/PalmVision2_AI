@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────────── */
+@theme {
+  --color-navy: #0e2f6b; /* main brand */
+  --color-navy-700: #0a2350;
+  --color-sky: #cfe0ff; /* pale sky */
+  --color-mist: #e4edff; /* pale blue */
+  --color-blush: #ffe1e9; /* pale pink */
+  --color-rose: #ff6f91; /* accent / buttons */
+  --color-rose-600: #f2567b;
+  --color-ink: #0b1a33; /* text, footer */
+
+  /* Font variables are provided by next/font in the root layout. */
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-khmer: var(--font-kantumruy), "Noto Sans Khmer", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Khmer: Instrument Serif and Figtree have no Khmer glyphs. Use Kantumruy Pro
+     everywhere and give the script a little more line height. */
+  html:lang(km) body,
+  html:lang(km) h1,
+  html:lang(km) h2,
+  html:lang(km) h3,
+  html:lang(km) .font-display {
+    font-family: var(--font-khmer);
+    letter-spacing: 0;
+  }
+  html:lang(km) body { line-height: 1.75; }
+  html:lang(km) h1, html:lang(km) h2, html:lang(km) h3 { line-height: 1.45; font-weight: 600; }
+
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 3px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ── Reusable components (declared with @utility so they can be composed) ── */
+  /* Pill buttons; minimum 44px tap target. Ink text on rose keeps 6.5:1 contrast. */
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+@utility btn-primary { @apply btn bg-rose text-ink hover:bg-rose-600; }
+@utility btn-navy { @apply btn bg-navy text-white hover:bg-navy-700; }
+@utility btn-outline { @apply btn border-2 border-navy bg-white text-navy hover:bg-mist; }
+@utility btn-outline-light { @apply btn border-2 border-white/80 text-white hover:bg-white/10; }
+@utility btn-ghost { @apply btn px-4 text-navy hover:bg-mist; }
+
+@utility container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility eyebrow { @apply text-sm font-semibold tracking-wide text-navy uppercase; }
+@utility card { @apply rounded-3xl border border-sky bg-white p-6 shadow-[0_1px_0_rgba(14,47,107,0.04)]; }
+
+@utility field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+@utility field-input {
+    @apply block min-h-11 w-full rounded-2xl border border-sky bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink/40 focus:border-navy focus:outline-none focus-visible:outline-2;
+  }
+@utility field-hint { @apply mt-1.5 text-sm text-ink/70; }
+@utility field-error { @apply mt-1.5 text-sm font-medium text-[#b3123d]; }
+
+  /* Large selectable option tiles used in the step-by-step flows. */
+@utility choice {
+    @apply flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border-2 border-sky bg-white px-5 py-3 text-left text-base font-semibold text-ink transition-colors hover:border-navy has-[:checked]:border-navy has-[:checked]:bg-mist has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-rose;
+  }
+
+/* Soft glow for the line-art illustrations. */
+.glow { filter: drop-shadow(0 0 6px currentColor); }
+
+/* Live palm scanner: beam sweeping down and back over the detected hand. */
+@keyframes pv-scan-sweep {
+  0%, 100% { top: 0%; }
+  50% { top: 100%; }
+}
+.pv-scan-beam { animation: pv-scan-sweep 1.8s ease-in-out infinite; }
+@keyframes pv-flash { from { opacity: 0.9; } to { opacity: 0; } }
+.pv-flash { animation: pv-flash 350ms ease-out forwards; }

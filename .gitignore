@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+.env*.local
+*.tsbuildinfo
+.vercel
+.DS_Store
+.local-storage
+/public/mediapipe/wasm
