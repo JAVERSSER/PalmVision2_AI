@@ -3,6 +3,9 @@ import { Link } from "@/i18n/navigation";
 import { SIGNS, SIGN_INFO } from "@/lib/zodiac";
 import { ZodiacGlyph } from "@/components/art/ZodiacGlyph";
 import { SectionHeading } from "./SectionHeading";
+import { MySignShortcut } from "./MySignShortcut";
+import { FindSign } from "@/components/horoscope/FindSign";
+import { findSignProps } from "@/components/horoscope/find-sign-props";
 
 /** Formats [month, day] as a short localized date, e.g. "Mar 21". */
 export async function signDateRange(sign: (typeof SIGNS)[number]) {
@@ -17,12 +20,22 @@ export async function ZodiacGrid() {
   const z = await getTranslations("zodiac");
   const h = await getTranslations("horoscope");
   const ranges = await Promise.all(SIGNS.map(signDateRange));
+  const sp = await getTranslations("signPage");
+  const find = await findSignProps();
+  const names = Object.fromEntries(SIGNS.map((s) => [s, z(s)])) as Record<(typeof SIGNS)[number], string>;
 
   return (
     <section id="zodiac" aria-labelledby="zodiac-title" className="scroll-mt-20 bg-white py-20">
       <div className="container-page">
         <SectionHeading id="zodiac-title" title={t("title")} subtitle={t("subtitle")} />
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <MySignShortcut
+          names={names}
+          labels={{ title: sp.raw("mySignHome.title") as string, read: sp("mySignHome.read"), change: sp("mySignHome.change") }}
+        />
+        <div className="mx-auto mt-8 max-w-2xl rounded-3xl border border-sky bg-white p-5 sm:p-6">
+          <FindSign names={find.names} ranges={find.ranges} months={find.months} labels={find.labels} />
+        </div>
+        <ul id="zodiac-grid" className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {SIGNS.map((sign, i) => (
             <li key={sign}>
               <Link

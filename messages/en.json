@@ -514,5 +514,204 @@
       "email": "Email",
       "resendHint": "Looking for a reading you already received?"
     }
+  },
+  "signPage": {
+    "title": "{sign} zodiac sign",
+    "subtitle": "Personality, ruling planet and today's horoscope for {sign}",
+    "todayBar": "Today's reading · {date}",
+    "pastBar": "Reading for {date}",
+    "futureBar": "Forecast for {date}",
+    "datePicker": {
+      "pick": "Choose a date",
+      "today": "Today"
+    },
+    "ratings": {
+      "title": "Ratings",
+      "love": "Love",
+      "career": "Career",
+      "health": "Health",
+      "money": "Money",
+      "outOf": "{n} out of 5"
+    },
+    "luckyExtra": {
+      "color": "Lucky colour",
+      "time": "Lucky time",
+      "compatible": "Most compatible"
+    },
+    "doAvoid": {
+      "do": "Do today",
+      "avoid": "Avoid today"
+    },
+    "sky": {
+      "day": "The sky today",
+      "dayOther": "The sky on this day",
+      "subtitle": "Worked out from real planet positions (Cambodia time).",
+      "moonIn": "Moon in {sign}",
+      "lit": "{n}% lit",
+      "ingress": "Moon enters {sign} at {time}",
+      "retro": "Retrograde planets",
+      "noRetro": "No planets are retrograde.",
+      "phases": {
+        "new": "New Moon",
+        "waxingCrescent": "Waxing crescent",
+        "firstQuarter": "First quarter",
+        "waxingGibbous": "Waxing gibbous",
+        "full": "Full Moon",
+        "waningGibbous": "Waning gibbous",
+        "lastQuarter": "Last quarter",
+        "waningCrescent": "Waning crescent"
+      }
+    },
+    "details": "Sign profile",
+    "name": "Sign",
+    "dates": "Date range",
+    "element": "Element",
+    "ruler": "Ruling planet",
+    "modality": "Quality",
+    "polarity": "Polarity",
+    "luckyDay": "Lucky day",
+    "bestMatch": "Best matches",
+    "keywords": "Key traits",
+    "modalities": {
+      "cardinal": "Cardinal",
+      "fixed": "Fixed",
+      "mutable": "Mutable"
+    },
+    "polarities": {
+      "yang": "Masculine (active)",
+      "yin": "Feminine (receptive)"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "love": "Love",
+      "work": "Work",
+      "lucky": "Lucky"
+    },
+    "overviewTitle": "{sign} / Today",
+    "overviewSub": "Personality strengths and today's energy",
+    "traits": {
+      "leadership": "Leadership",
+      "intellect": "Intellect & thinking",
+      "wealth": "Money & fortune",
+      "love": "Relationships & love"
+    },
+    "wheelLabel": "Zodiac wheel with {sign} highlighted",
+    "center": "Your sign",
+    "kw": {
+      "aries": [
+        "Courageous",
+        "Energetic",
+        "Pioneering"
+      ],
+      "taurus": [
+        "Patient",
+        "Reliable",
+        "Loves beauty"
+      ],
+      "gemini": [
+        "Curious",
+        "Witty",
+        "Adaptable"
+      ],
+      "cancer": [
+        "Caring",
+        "Intuitive",
+        "Loyal"
+      ],
+      "leo": [
+        "Confident",
+        "Generous",
+        "Creative"
+      ],
+      "virgo": [
+        "Precise",
+        "Practical",
+        "Helpful"
+      ],
+      "libra": [
+        "Diplomatic",
+        "Fair",
+        "Charming"
+      ],
+      "scorpio": [
+        "Passionate",
+        "Determined",
+        "Perceptive"
+      ],
+      "sagittarius": [
+        "Adventurous",
+        "Optimistic",
+        "Honest"
+      ],
+      "capricorn": [
+        "Disciplined",
+        "Ambitious",
+        "Responsible"
+      ],
+      "aquarius": [
+        "Original",
+        "Independent",
+        "Humanitarian"
+      ],
+      "pisces": [
+        "Compassionate",
+        "Imaginative",
+        "Gentle"
+      ]
+    },
+    "mySign": {
+      "set": "Set as my sign",
+      "saved": "My sign",
+      "remove": "Remove"
+    },
+    "share": {
+      "share": "Share",
+      "facebook": "Facebook",
+      "telegram": "Telegram",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "download": "Download image",
+      "text": "{sign} horoscope for {date}"
+    },
+    "deeper": {
+      "title": "Go deeper than your {sign} Sun sign",
+      "subtitle": "Your daily horoscope is written for everyone born under the same sign. These readings are made for you alone, and they are free.",
+      "chart": {
+        "title": "Your full birth chart",
+        "body": "Your Sun and Moon signs, every planet by house and your Khmer animal year, worked out from just your birth date.",
+        "cta": "See my chart"
+      },
+      "palm": {
+        "title": "Palm reading",
+        "body": "Photograph your hand and get a reading of your own lines, shape and mounts in minutes.",
+        "cta": "Read my palm"
+      },
+      "compat": {
+        "title": "Compatibility",
+        "body": "Compare two birth dates or two palms and see how you really fit.",
+        "bodySign": "Today's best match is {sign}. Compare two birth dates or two palms to see how you really fit.",
+        "cta": "Check compatibility"
+      }
+    },
+    "mySignHome": {
+      "title": "Your sign: {sign}",
+      "read": "Read today's horoscope",
+      "change": "Change"
+    }
+  },
+  "findSign": {
+    "title": "Find your sign",
+    "subtitle": "Pick the day and month you were born. The year doesn't change your sign.",
+    "day": "Day",
+    "month": "Month",
+    "result": "Your sign is {sign}",
+    "read": "Read my horoscope",
+    "thisIsYours": "That's this page: you're in the right place.",
+    "save": "Set as my sign",
+    "saved": "Saved as my sign",
+    "remember": "We'll remember your sign on this device so you can come straight back to it.",
+    "cusp": "You were born on the edge of two signs, {a} and {b}. Your birth year and time decide which one is yours.",
+    "cuspCta": "Check with your free birth chart",
+    "notYours": "Not your sign? Find yours"
   }
 }

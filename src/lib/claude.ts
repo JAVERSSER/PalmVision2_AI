@@ -327,6 +327,8 @@ export async function writeDailyHoroscopes(params: {
     system: `You write daily horoscopes for all 12 zodiac signs, in ${LANGUAGE_NAME[params.locale]}.
 Base each one on today's real planetary positions given in the data (e.g. which sign the Moon is in and how it relates to the reader's sign).
 For each sign: "general" is 2-3 sentences, "love" and "work" are 1-2 sentences each, "mood" is one or two words, "luckyNumber" is 1-99.
+"ratings" scores love, career, health and money from 1 to 5 for the day; they must agree with the text, and use the whole scale across the 12 signs rather than giving everyone 3 or 4.
+"luckyTime" is a 2-hour window in Cambodia time written like 14:00–16:00. "luckyColor" is a colour with its name and #RRGGBB hex. "compatibleSign" is the sign they get on best with, chosen from the sky, not always the same element. "dos" and "donts" are 2-3 short, concrete actions each (under 8 words), matching the text.
 Return exactly 12 entries, one per sign, each clearly distinct.
 
 ${rules(params.locale)}`,

@@ -61,6 +61,8 @@ export const fullReadingSchema = z.object({
 });
 export type FullReading = z.infer<typeof fullReadingSchema>;
 
+const rating = z.number().int().describe("1 (challenging) to 5 (excellent)");
+
 export const dailyHoroscopeSchema = z.object({
   signs: z.array(
     z.object({
@@ -70,10 +72,20 @@ export const dailyHoroscopeSchema = z.object({
       work: z.string(),
       mood: z.string().describe("One or two words"),
       luckyNumber: z.number().int(),
+      ratings: z.object({ love: rating, career: rating, health: rating, money: rating }),
+      luckyColor: z.object({
+        name: z.string().describe("Colour name in the output language, one or two words"),
+        hex: z.string().describe("The colour as #RRGGBB"),
+      }),
+      luckyTime: z.string().describe("Day: a time window like 14:00–16:00. Week or month: the best day or dates"),
+      compatibleSign: z.enum(SIGNS).describe("The sign this reader gets on best with in this period"),
+      dos: z.array(z.string()).describe("2 or 3 short things to do, each under 8 words"),
+      donts: z.array(z.string()).describe("2 or 3 short things to avoid, each under 8 words"),
     }),
   ),
 });
 export type DailyHoroscopeSet = z.infer<typeof dailyHoroscopeSchema>;
+export type HoroscopeRatings = DailyHoroscopeSet["signs"][number]["ratings"];
 export type HoroscopeContent = Omit<DailyHoroscopeSet["signs"][number], "sign">;
 
 export const compatibilitySummarySchema = z.object({

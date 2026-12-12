@@ -126,11 +126,22 @@ export function mockHoroscopes(locale: Locale): DailyHoroscopeSet {
   return {
     signs: SIGNS.map((sign, i) => ({
       sign,
-      general: km(locale, `A calm day for ${sign}. Small steps count.`, "ថ្ងៃនេះជាថ្ងៃស្ងប់ស្ងាត់។ សូម្បីតែជំហានតូចៗក៏មានតម្លៃដែរ។"),
+      ratings: { love: (i % 5) + 1, career: ((i + 2) % 5) + 1, health: ((i + 4) % 5) + 1, money: ((i + 1) % 5) + 1 },
+      general: km(locale, `A calm day for ${sign}. Small steps count.`, `ថ្ងៃនេះជាពេលស្ងប់ស្ងាត់។ សូម្បីតែជំហានតូចៗក៏មានតម្លៃដែរ។`),
       love: km(locale, "Listen a little longer than usual.", "ស្ដាប់ឲ្យបានយូរជាងធម្មតាបន្តិច។"),
       work: km(locale, "Finish one thing before starting another.", "បញ្ចប់កិច្ចការមួយមុននឹងចាប់ផ្ដើមមួយទៀត។"),
       mood: km(locale, "Hopeful", "មានក្ដីសង្ឃឹម"),
       luckyNumber: i * 7 + 3,
+      luckyColor: [
+        { name: km(locale, "Gold", "មាស"), hex: "#e8b96a" },
+        { name: km(locale, "Sky blue", "ខៀវផ្ទៃមេឃ"), hex: "#7cc6ff" },
+        { name: km(locale, "Rose", "ផ្កាឈូក"), hex: "#ff6f91" },
+        { name: km(locale, "Jade", "បៃតងត្បូង"), hex: "#2dd4a8" },
+      ][i % 4],
+      luckyTime: `${String(8 + (i % 10)).padStart(2, "0")}:00–${String(10 + (i % 10)).padStart(2, "0")}:00`,
+      compatibleSign: SIGNS[(i + 4) % 12],
+      dos: [km(locale, "Write down one clear goal", "សរសេរគោលដៅច្បាស់លាស់មួយ"), km(locale, "Call someone you miss", "ទូរស័ព្ទទៅអ្នកដែលអ្នកនឹក")],
+      donts: [km(locale, "Rush big money decisions", "កុំប្រញាប់សម្រេចរឿងលុយធំៗ"), km(locale, "Argue over small things", "កុំឈ្លោះគ្នារឿងតូចតាច")],
     })),
   };
 }

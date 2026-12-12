@@ -129,3 +129,14 @@ export function computeChart(input: BirthInput): ChartData {
     moonUncertain,
   };
 }
+
+export const PLANET_KEYS = PLANETS.map(([key]) => key) as PlanetKey[];
+
+/** Geocentric ecliptic longitude (degrees) and daily speed of one planet at a UTC instant. */
+export function planetAt(utc: DateTime, key: PlanetKey): { lon: number; speed: number } {
+  const u = utc.toUTC();
+  const hour = u.hour + u.minute / 60 + u.second / 3600;
+  const jd = sweph.julday(u.year, u.month, u.day, hour, sweph.constants.SE_GREG_CAL);
+  const id = PLANETS.find(([k]) => k === key)![1];
+  return planetLongitude(jd, id);
+}

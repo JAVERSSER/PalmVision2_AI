@@ -55,3 +55,68 @@ export function signFromDate(isoDate: string): Sign {
   }
   return "capricorn";
 }
+
+/** Sun sign from a birth day and month (1-based month); the year doesn't matter. */
+export function signFromDayMonth(day: number, month: number): Sign {
+  return signFromDate(`2000-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+}
+
+/**
+ * For a birth date on the first or last day of a sign, the neighbouring sign it may
+ * really belong to (the Sun's change of sign shifts by about a day between years).
+ * Null when the date is safely inside one sign.
+ */
+export function cuspNeighbour(day: number, month: number): Sign | null {
+  const sign = signFromDayMonth(day, month);
+  const { start, end } = SIGN_INFO[sign];
+  const i = SIGNS.indexOf(sign);
+  if (start[0] === month && start[1] === day) return SIGNS[(i + 11) % 12];
+  if (end[0] === month && end[1] === day) return SIGNS[(i + 1) % 12];
+  return null;
+}
+
+/** Days in a month, allowing 29 February (birthdays only, no year). */
+export function daysInMonth(month: number): number {
+  return [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] ?? 31;
+}
+
+export type Modality = "cardinal" | "fixed" | "mutable";
+export type Polarity = "yang" | "yin";
+export type TraitKey = "leadership" | "intellect" | "wealth" | "love";
+export type RulerKey = "sun" | "moon" | "mercury" | "venus" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune" | "pluto";
+
+/** Weekday (0 = Sunday) traditionally tied to each ruling planet. */
+const RULER_DAY: Record<RulerKey, number> = {
+  sun: 0, moon: 1, mars: 2, mercury: 3, jupiter: 4, venus: 5, saturn: 6, uranus: 6, neptune: 4, pluto: 2,
+};
+
+const PROFILE: Record<Sign, { ruler: RulerKey; matches: [Sign, Sign, Sign]; traits: [number, number, number, number] }> = {
+  aries: { ruler: "mars", matches: ["leo", "sagittarius", "gemini"], traits: [92, 70, 65, 72] },
+  taurus: { ruler: "venus", matches: ["virgo", "capricorn", "cancer"], traits: [60, 68, 90, 80] },
+  gemini: { ruler: "mercury", matches: ["libra", "aquarius", "aries"], traits: [62, 92, 66, 70] },
+  cancer: { ruler: "moon", matches: ["scorpio", "pisces", "taurus"], traits: [55, 72, 70, 92] },
+  leo: { ruler: "sun", matches: ["aries", "sagittarius", "libra"], traits: [95, 72, 78, 82] },
+  virgo: { ruler: "mercury", matches: ["taurus", "capricorn", "cancer"], traits: [58, 90, 80, 64] },
+  libra: { ruler: "venus", matches: ["gemini", "aquarius", "leo"], traits: [66, 80, 70, 90] },
+  scorpio: { ruler: "pluto", matches: ["cancer", "pisces", "capricorn"], traits: [80, 84, 78, 86] },
+  sagittarius: { ruler: "jupiter", matches: ["aries", "leo", "aquarius"], traits: [76, 86, 64, 70] },
+  capricorn: { ruler: "saturn", matches: ["taurus", "virgo", "scorpio"], traits: [88, 82, 92, 60] },
+  aquarius: { ruler: "uranus", matches: ["gemini", "libra", "sagittarius"], traits: [70, 94, 68, 62] },
+  pisces: { ruler: "neptune", matches: ["cancer", "scorpio", "taurus"], traits: [50, 78, 60, 94] },
+};
+
+export const TRAIT_KEYS: TraitKey[] = ["leadership", "intellect", "wealth", "love"];
+
+/** Static profile of a sign: quality, polarity, ruler, lucky weekday, best matches and trait scores (0–100). */
+export function signProfile(sign: Sign) {
+  const i = SIGNS.indexOf(sign);
+  const p = PROFILE[sign];
+  return {
+    modality: (["cardinal", "fixed", "mutable"] as const)[i % 3] as Modality,
+    polarity: (i % 2 === 0 ? "yang" : "yin") as Polarity,
+    ruler: p.ruler,
+    luckyDay: RULER_DAY[p.ruler],
+    matches: p.matches,
+    traits: Object.fromEntries(TRAIT_KEYS.map((k, j) => [k, p.traits[j]])) as Record<TraitKey, number>,
+  };
+}
