@@ -1,0 +1,985 @@
+{
+ "lessons": {
+  "basics": {
+   "intro": {
+    "title": "What is the zodiac?",
+    "body": [
+     "Over a year the Sun appears to travel once around the sky against the background stars. That path is called the ecliptic. Ancient astronomers in Babylon divided the band around it into twelve equal parts of 30° each, and named each part after a constellation that once sat there. Those twelve parts are the signs of the zodiac.",
+     "The word comes from the Greek zōidiakos kyklos, the “circle of little animals”, because most of the signs are animals: a ram, a bull, a crab, a lion, a scorpion, a goat and two fish.",
+     "Western astrology uses the tropical zodiac: Aries always starts on the day of the March equinox, so the dates of each sign stay the same every year."
+    ]
+   },
+   "sunSign": {
+    "title": "Your Sun sign",
+    "body": [
+     "When people ask “what is your sign?”, they mean your Sun sign: the sign the Sun was passing through on the day you were born. Astrologers read it as your core self: what drives you, what makes you feel alive and how you shine.",
+     "A full birth chart also places the Moon, the planets and your rising sign, so two people with the same Sun sign can still be very different. Think of the Sun sign as the first lesson, not the whole book."
+    ]
+   },
+   "elements": {
+    "fire": "Fire signs (Aries, Leo, Sagittarius) are warm, bold and full of energy. They act first, inspire others and need room to be themselves.",
+    "earth": "Earth signs (Taurus, Virgo, Capricorn) are practical, patient and dependable. They build things that last and trust what they can see and touch.",
+    "air": "Air signs (Gemini, Libra, Aquarius) live in ideas and conversation. They are curious, social and see situations from many sides.",
+    "water": "Water signs (Cancer, Scorpio, Pisces) feel deeply. They are intuitive, caring and loyal, and they read moods that others miss."
+   },
+   "modalities": {
+    "cardinal": "Cardinal signs (Aries, Cancer, Libra, Capricorn) start each season. They are starters and leaders who like to get things moving.",
+    "fixed": "Fixed signs (Taurus, Leo, Scorpio, Aquarius) sit in the middle of each season. They are steady, determined and finish what they begin.",
+    "mutable": "Mutable signs (Gemini, Virgo, Sagittarius, Pisces) end each season. They are flexible, adaptable and good at change."
+   },
+   "planets": {
+    "sun": "The Sun: identity, pride and vitality.",
+    "moon": "The Moon: feelings, home and the need for safety.",
+    "mercury": "Mercury: thinking, speaking, learning and trade.",
+    "venus": "Venus: love, beauty, pleasure and values.",
+    "mars": "Mars: drive, courage, action and desire.",
+    "jupiter": "Jupiter: growth, luck, wisdom and faith.",
+    "saturn": "Saturn: discipline, time, limits and mastery.",
+    "uranus": "Uranus: change, freedom and sudden insight.",
+    "neptune": "Neptune: dreams, imagination and compassion.",
+    "pluto": "Pluto: transformation, power and rebirth."
+   }
+  },
+  "signs": {
+   "aries": {
+    "symbol": "The Ram",
+    "motto": "I am",
+    "summary": "The first sign of the zodiac: brave, direct and always ready to begin.",
+    "overview": [
+     "Aries opens the zodiac at the start of spring, and it carries that energy of new beginnings. Ruled by Mars, the planet of action, Aries people are quick, competitive and honest. They would rather try and fail than never try at all.",
+     "An Aries says what they think and moves fast. Their enthusiasm is contagious, and they are often the first to volunteer, the first to speak up and the first to defend a friend. Anger comes quickly, but it also passes quickly; they rarely hold grudges."
+    ],
+    "strengths": [
+     "Courageous and willing to take the lead",
+     "Honest and direct",
+     "Energetic and enthusiastic",
+     "Quick to act in a crisis"
+    ],
+    "challenges": [
+     "Impatient with slow people and plans",
+     "Can act before thinking",
+     "Short temper",
+     "Loses interest once the challenge is gone"
+    ],
+    "love": "In love Aries is passionate and openly affectionate. They enjoy the chase and want a partner who can keep up, laugh with them and stand up to them. Boredom is the biggest danger, so shared adventures keep the spark alive.",
+    "work": "Aries does best where there is challenge, competition and freedom to act. They are natural starters of projects and good in emergencies, but they can leave the slow finishing work to others.",
+    "careers": [
+     "Entrepreneur",
+     "Athlete or coach",
+     "Firefighter or soldier",
+     "Surgeon",
+     "Sales leader"
+    ],
+    "friends": "A loyal, protective friend who will drag you out on an adventure. Aries friendships are lively and honest; if something bothers them, you will hear it straight away.",
+    "lesson": "Aries is learning patience: that waiting, listening and thinking about others are also forms of strength.",
+    "tips": [
+     "Be direct; they dislike hints and games",
+     "Give them a challenge or a friendly competition",
+     "Let them cool off after an argument",
+     "Admire their courage"
+    ],
+    "myth": "In Greek myth the Ram was Chrysomallos, a flying ram with a golden fleece who rescued the children Phrixus and Helle. Its fleece later became the Golden Fleece sought by Jason and the Argonauts. The constellation Aries is small, marked by its bright stars Hamal and Sheratan.",
+    "body": "Head and face",
+    "colors": "Red",
+    "stone": "Diamond"
+   },
+   "taurus": {
+    "symbol": "The Bull",
+    "motto": "I have",
+    "summary": "Steady, sensual and loyal: the sign that builds a calm and beautiful life.",
+    "overview": [
+     "Taurus is the fixed earth sign, ruled by Venus. It is the most grounded sign of the zodiac. Taureans love comfort, good food, nature, music and beautiful things, and they will work patiently for years to have them.",
+     "Calm on the outside, Taurus is very determined inside. Once they decide, it is hard to change their mind. They are reliable people who keep promises, and others feel safe around them."
+    ],
+    "strengths": [
+     "Patient and persistent",
+     "Reliable and loyal",
+     "Practical with money",
+     "Calm under pressure"
+    ],
+    "challenges": [
+     "Stubborn",
+     "Resists change",
+     "Can be possessive",
+     "Overindulges in comfort"
+    ],
+    "love": "Taurus loves slowly and deeply. They show affection through touch, gifts, cooking and simply being there. They need a partner who is faithful and patient; once they trust you, they are devoted for life.",
+    "work": "Taurus is a steady, hard worker who prefers clear goals and security over risky shortcuts. They are good with money, materials and anything that needs care and patience.",
+    "careers": [
+     "Banker or accountant",
+     "Chef",
+     "Gardener or farmer",
+     "Architect",
+     "Designer or musician"
+    ],
+    "friends": "The friend who always remembers your birthday and invites you for dinner. Taurus friends are few but long-lasting.",
+    "lesson": "Taurus is learning that change is not a threat: letting go can make room for something better.",
+    "tips": [
+     "Be patient and don't rush them",
+     "Keep your promises",
+     "Share good food and simple pleasures",
+     "Give them time to adjust to change"
+    ],
+    "myth": "In Greek myth Zeus turned himself into a beautiful white bull to win the heart of the princess Europa and carried her across the sea to Crete. The Taurus constellation holds the red star Aldebaran, the bull's eye, and the Pleiades star cluster.",
+    "body": "Neck and throat",
+    "colors": "Green and pink",
+    "stone": "Emerald"
+   },
+   "gemini": {
+    "symbol": "The Twins",
+    "motto": "I think",
+    "summary": "Curious, clever and talkative: the sign that wants to know a little about everything.",
+    "overview": [
+     "Gemini is the mutable air sign, ruled by Mercury, the messenger planet. Geminis have quick minds and love information, conversation, books and new people. They often do several things at once.",
+     "The Twins show two sides: Gemini can be playful one moment and serious the next. This makes them adaptable and fun, but sometimes hard to pin down."
+    ],
+    "strengths": [
+     "Quick learner",
+     "Witty and good with words",
+     "Adaptable",
+     "Sociable and youthful"
+    ],
+    "challenges": [
+     "Gets bored easily",
+     "Can seem inconsistent",
+     "Nervous energy",
+     "Spreads attention too thin"
+    ],
+    "love": "Gemini falls for minds first. They want a partner who talks with them, makes them laugh and gives them freedom. Variety and new experiences keep a Gemini relationship happy.",
+    "work": "Gemini shines in jobs with communication, variety and movement. Repetitive routines drain them; changing tasks and new people energise them.",
+    "careers": [
+     "Journalist or writer",
+     "Teacher",
+     "Marketing or media",
+     "Translator",
+     "Salesperson"
+    ],
+    "friends": "The friend who knows everyone and always has news to share. Gemini brings energy to any group and connects people with each other.",
+    "lesson": "Gemini is learning depth: to stay with one idea, one person or one task long enough to truly know it.",
+    "tips": [
+     "Keep conversation interesting",
+     "Don't take their changing moods personally",
+     "Give them space for many interests",
+     "Laugh at their jokes"
+    ],
+    "myth": "The twins Castor and Pollux were brothers in Greek myth. Pollux was immortal and Castor was not; when Castor died, Pollux asked Zeus to let them share his immortality, so they were placed together in the sky. The constellation's two brightest stars carry their names.",
+    "body": "Shoulders, arms, hands and lungs",
+    "colors": "Yellow",
+    "stone": "Agate"
+   },
+   "cancer": {
+    "symbol": "The Crab",
+    "motto": "I feel",
+    "summary": "Caring, protective and intuitive: the sign of home and family.",
+    "overview": [
+     "Cancer is the cardinal water sign, ruled by the Moon. Like the crab, Cancer has a hard shell outside and a soft heart inside. They protect themselves at first, but once they trust you they are warm and devoted.",
+     "Home, family and memories matter deeply to Cancer. Their moods change like the Moon's phases, and they have strong intuition about what other people feel."
+    ],
+    "strengths": [
+     "Caring and nurturing",
+     "Loyal to family and friends",
+     "Intuitive",
+     "Good memory"
+    ],
+    "challenges": [
+     "Moody",
+     "Easily hurt",
+     "Can hold on to the past",
+     "Avoids conflict by withdrawing"
+    ],
+    "love": "Cancer wants a safe, lasting love. They show love by looking after you: cooking, listening, remembering what matters to you. They need reassurance and a partner who values home life.",
+    "work": "Cancer works well where they can care for people or create a family-like team. They are good at reading clients' needs and loyal to a workplace that treats them well.",
+    "careers": [
+     "Nurse or doctor",
+     "Teacher",
+     "Chef or hotel manager",
+     "Social worker",
+     "Real estate"
+    ],
+    "friends": "The friend who checks how you are and remembers your hard days. Cancer friendships feel like family.",
+    "lesson": "Cancer is learning to feel safe in themselves, so they can open their shell without fear of being hurt.",
+    "tips": [
+     "Be gentle with their feelings",
+     "Show that you are reliable",
+     "Respect their family",
+     "Give them time to open up"
+    ],
+    "myth": "In Greek myth the goddess Hera sent a giant crab to distract Heracles while he fought the many-headed Hydra. The crab was crushed, and Hera placed it among the stars for its loyalty. The constellation Cancer is faint but holds the Beehive star cluster.",
+    "body": "Chest and stomach",
+    "colors": "Silver and white",
+    "stone": "Pearl and moonstone"
+   },
+   "leo": {
+    "symbol": "The Lion",
+    "motto": "I will",
+    "summary": "Warm, proud and creative: the sign that lights up every room.",
+    "overview": [
+     "Leo is the fixed fire sign, ruled by the Sun itself. Leos are generous, warm-hearted and confident. They love to create, perform and be recognised for what they do.",
+     "Behind the big personality is a loyal and kind heart. Leos protect the people they love like a lion protects its pride, and they make others feel special."
+    ],
+    "strengths": [
+     "Generous and warm",
+     "Confident leader",
+     "Creative",
+     "Loyal and protective"
+    ],
+    "challenges": [
+     "Needs attention and praise",
+     "Proud, can be arrogant",
+     "Stubborn",
+     "Hurt when ignored"
+    ],
+    "love": "Leo loves in a big, romantic way. They want to admire their partner and be admired back. Loyalty, compliments and fun dates keep a Leo happy.",
+    "work": "Leo needs to shine at work. They lead with energy and inspire teams, and they do their best when their efforts are seen and appreciated.",
+    "careers": [
+     "Actor or performer",
+     "Manager or CEO",
+     "Event planner",
+     "Designer",
+     "Politician"
+    ],
+    "friends": "The friend who throws the party and remembers to include everyone. Leo is generous with time, gifts and encouragement.",
+    "lesson": "Leo is learning that their worth does not depend on applause: real confidence shines even when nobody is watching.",
+    "tips": [
+     "Give honest compliments",
+     "Show loyalty",
+     "Let them lead sometimes",
+     "Never embarrass them in public"
+    ],
+    "myth": "The Nemean Lion was a lion with golden fur that no weapon could pierce. Defeating it was the first of the twelve labours of Heracles, and the lion was then set among the stars. Its brightest star, Regulus, means “little king”.",
+    "body": "Heart, spine and back",
+    "colors": "Gold and orange",
+    "stone": "Ruby"
+   },
+   "virgo": {
+    "symbol": "The Maiden",
+    "motto": "I analyse",
+    "summary": "Careful, helpful and practical: the sign that makes things work better.",
+    "overview": [
+     "Virgo is the mutable earth sign, ruled by Mercury. Virgos notice details others miss. They like order, useful knowledge and doing a job properly.",
+     "Virgo shows love through service: fixing, organising and helping. They are modest and often more sensitive than they appear, and they are hardest on themselves."
+    ],
+    "strengths": [
+     "Attention to detail",
+     "Hard-working and reliable",
+     "Helpful",
+     "Analytical and practical"
+    ],
+    "challenges": [
+     "Perfectionist",
+     "Worries too much",
+     "Can be overly critical",
+     "Finds it hard to relax"
+    ],
+    "love": "Virgo takes love seriously and shows it in small, careful actions. They need a partner who is kind, honest and patient while they slowly lower their guard.",
+    "work": "Virgo is the most dependable worker in any team. They excel at planning, checking, improving systems and any work that needs accuracy.",
+    "careers": [
+     "Doctor or pharmacist",
+     "Editor",
+     "Data analyst",
+     "Accountant",
+     "Nutritionist"
+    ],
+    "friends": "The friend who gives practical advice and actually helps you move house. Virgo is thoughtful and remembers the little things.",
+    "lesson": "Virgo is learning that “good enough” is often perfect, and that they deserve the same kindness they give others.",
+    "tips": [
+     "Be on time and keep things tidy",
+     "Thank them for their help",
+     "Give feedback gently",
+     "Help them relax"
+    ],
+    "myth": "Virgo is often linked to Astraea, the star-maiden of justice who was the last immortal to leave Earth, or to Demeter, goddess of the harvest, holding a sheaf of wheat. Its brightest star, Spica, means “ear of grain”.",
+    "body": "Digestive system",
+    "colors": "Navy and earth tones",
+    "stone": "Sapphire"
+   },
+   "libra": {
+    "symbol": "The Scales",
+    "motto": "I balance",
+    "summary": "Fair, charming and peaceful: the sign of harmony and partnership.",
+    "overview": [
+     "Libra is the cardinal air sign, ruled by Venus. Librans love beauty, fairness and harmony. They are natural diplomats who can see every side of a story.",
+     "Libra is happiest in partnership and in pleasant surroundings. Because they weigh every option, decisions can take time, but their judgement is usually fair."
+    ],
+    "strengths": [
+     "Diplomatic",
+     "Fair-minded",
+     "Charming and social",
+     "Good taste"
+    ],
+    "challenges": [
+     "Indecisive",
+     "Avoids conflict",
+     "People-pleasing",
+     "Can depend on others' approval"
+    ],
+    "love": "Libra is a romantic who believes in true partnership. They want an equal, respectful relationship with kindness, beauty and good conversation.",
+    "work": "Libra works best in teams and in roles that need negotiation, design or customer care. They create a pleasant atmosphere and bring people to agreement.",
+    "careers": [
+     "Lawyer or judge",
+     "Diplomat",
+     "Designer or stylist",
+     "Human resources",
+     "Counsellor"
+    ],
+    "friends": "The friend who keeps the peace and makes everyone feel welcome. Libra is a great listener and gives balanced advice.",
+    "lesson": "Libra is learning to choose and to speak their truth, even when it might upset someone.",
+    "tips": [
+     "Be polite and fair",
+     "Help them decide without pressure",
+     "Enjoy art, music or nice places together",
+     "Avoid harsh arguments"
+    ],
+    "myth": "The Scales are linked to Astraea and Themis, goddesses of justice, who weighed the deeds of people. Libra is the only sign symbolised by an object rather than a living being. Its stars were once seen as the claws of the Scorpion.",
+    "body": "Lower back and kidneys",
+    "colors": "Pastel blue and pink",
+    "stone": "Opal"
+   },
+   "scorpio": {
+    "symbol": "The Scorpion",
+    "motto": "I desire",
+    "summary": "Intense, loyal and perceptive: the sign of depth and transformation.",
+    "overview": [
+     "Scorpio is the fixed water sign, ruled by Pluto (and traditionally Mars). Scorpios feel everything intensely, though they rarely show it. They are perceptive and can sense hidden motives.",
+     "Scorpio is all or nothing. Once committed, they are fiercely loyal and determined. They value privacy and trust, and betrayal is hard for them to forgive."
+    ],
+    "strengths": [
+     "Determined and brave",
+     "Loyal",
+     "Perceptive",
+     "Resourceful"
+    ],
+    "challenges": [
+     "Jealous or possessive",
+     "Secretive",
+     "Holds grudges",
+     "Can be controlling"
+    ],
+    "love": "Scorpio loves deeply and wants a soul-level connection. They need honesty and complete trust; in return they give total devotion.",
+    "work": "Scorpio is a focused, strategic worker who loves solving mysteries and getting to the bottom of things. They work well alone and under pressure.",
+    "careers": [
+     "Detective or investigator",
+     "Psychologist",
+     "Surgeon",
+     "Researcher",
+     "Financial analyst"
+    ],
+    "friends": "A small circle of friends for life. Scorpio keeps your secrets and stands by you in the hardest times.",
+    "lesson": "Scorpio is learning to let go and to trust, knowing that vulnerability is not weakness.",
+    "tips": [
+     "Be honest, always",
+     "Respect their privacy",
+     "Don't play mind games",
+     "Earn trust slowly"
+    ],
+    "myth": "In Greek myth the goddess Gaia sent a scorpion to stop the boastful hunter Orion. Both were placed in the sky on opposite sides, so Orion sets as Scorpius rises. The red star Antares marks the scorpion's heart.",
+    "body": "Reproductive system",
+    "colors": "Deep red and black",
+    "stone": "Topaz"
+   },
+   "sagittarius": {
+    "symbol": "The Archer",
+    "motto": "I see",
+    "summary": "Adventurous, optimistic and honest: the sign of travel and big ideas.",
+    "overview": [
+     "Sagittarius is the mutable fire sign, ruled by Jupiter, the planet of growth. Sagittarians love freedom, travel, philosophy and learning. They aim their arrows at faraway goals.",
+     "Optimistic and funny, Sagittarius sees life as an adventure. They are honest, sometimes too blunt, and they hate feeling trapped."
+    ],
+    "strengths": [
+     "Optimistic",
+     "Adventurous",
+     "Honest",
+     "Open-minded and wise"
+    ],
+    "challenges": [
+     "Restless",
+     "Too blunt",
+     "Promises more than they can do",
+     "Fears commitment"
+    ],
+    "love": "Sagittarius needs a partner who is also a best friend and travel companion. Freedom, humour and shared growth keep their love strong.",
+    "work": "Sagittarius thrives where there is variety, learning and big vision. Travel, teaching and international work suit them; strict routine does not.",
+    "careers": [
+     "Travel guide or pilot",
+     "Professor",
+     "Publisher",
+     "Philosopher or religious teacher",
+     "Foreign trade"
+    ],
+    "friends": "The fun friend who plans the road trip. Sagittarius is generous, cheerful and makes friends everywhere.",
+    "lesson": "Sagittarius is learning commitment: that true freedom can be found in going deep, not only going far.",
+    "tips": [
+     "Give them freedom",
+     "Share adventures and ideas",
+     "Don't take their bluntness too hard",
+     "Keep a sense of humour"
+    ],
+    "myth": "The Archer is the wise centaur Chiron, teacher of heroes such as Achilles and Heracles. Wounded by a poisoned arrow, he gave up his immortality and Zeus placed him in the stars. The constellation points its arrow toward the centre of our galaxy.",
+    "body": "Hips and thighs",
+    "colors": "Purple",
+    "stone": "Turquoise"
+   },
+   "capricorn": {
+    "symbol": "The Sea-Goat",
+    "motto": "I use",
+    "summary": "Ambitious, disciplined and responsible: the sign that climbs to the top.",
+    "overview": [
+     "Capricorn is the cardinal earth sign, ruled by Saturn, the planet of time and discipline. Capricorns are serious, patient and goal-oriented. Like the mountain goat, they climb step by step.",
+     "Capricorn often seems mature from a young age, and many grow lighter and more playful as they age. They have a dry sense of humour and great respect for tradition."
+    ],
+    "strengths": [
+     "Ambitious",
+     "Disciplined",
+     "Responsible",
+     "Patient and practical"
+    ],
+    "challenges": [
+     "Too serious",
+     "Workaholic",
+     "Pessimistic at times",
+     "Hides feelings"
+    ],
+    "love": "Capricorn takes love slowly and seriously. They show love by building a secure future and keeping their commitments. Loyalty and respect matter most.",
+    "work": "Capricorn is a natural manager. They plan long-term, take responsibility and keep going until the goal is reached.",
+    "careers": [
+     "Executive or manager",
+     "Engineer",
+     "Banker",
+     "Government official",
+     "Architect"
+    ],
+    "friends": "The friend who gives wise, realistic advice. Capricorn is loyal and becomes closer over the years.",
+    "lesson": "Capricorn is learning that success means little without joy, rest and the people they love.",
+    "tips": [
+     "Respect their goals and time",
+     "Be reliable",
+     "Appreciate their dry humour",
+     "Remind them to relax"
+    ],
+    "myth": "The Sea-Goat is often linked to the god Pan, who turned his lower half into a fish to escape the monster Typhon, or to Amalthea, the goat who nursed baby Zeus. Capricornus is one of the oldest constellations ever recorded.",
+    "body": "Knees, bones and teeth",
+    "colors": "Brown and dark grey",
+    "stone": "Garnet"
+   },
+   "aquarius": {
+    "symbol": "The Water-Bearer",
+    "motto": "I know",
+    "summary": "Original, independent and humane: the sign of the future and of friendship.",
+    "overview": [
+     "Aquarius is the fixed air sign, ruled by Uranus (and traditionally Saturn). Aquarians are original thinkers who care about humanity, fairness and new ideas.",
+     "Independent and sometimes unusual, Aquarius values freedom and friendship. They can seem cool or detached, but they care deeply about making the world better."
+    ],
+    "strengths": [
+     "Original and inventive",
+     "Humanitarian",
+     "Independent",
+     "Loyal friend"
+    ],
+    "challenges": [
+     "Emotionally distant",
+     "Stubborn about ideas",
+     "Rebellious",
+     "Unpredictable"
+    ],
+    "love": "Aquarius needs a partner who is first a friend. They want equality, freedom and interesting conversation, and they show love by being truly loyal.",
+    "work": "Aquarius loves innovation, technology and causes that help people. They work best with independence and room to experiment.",
+    "careers": [
+     "Scientist or engineer",
+     "Software developer",
+     "Activist or NGO worker",
+     "Inventor",
+     "Astronomer"
+    ],
+    "friends": "Friendship is Aquarius's gift. They accept people as they are and have friends from every background.",
+    "lesson": "Aquarius is learning to connect heart and mind, letting people close enough to see their feelings.",
+    "tips": [
+     "Respect their independence",
+     "Talk about ideas and the future",
+     "Accept their uniqueness",
+     "Don't demand too much emotion too fast"
+    ],
+    "myth": "The Water-Bearer is Ganymede, a beautiful youth taken by Zeus to Mount Olympus to pour water for the gods. The water he pours was imagined as the rain that brings life. Aquarius sits in a part of the sky ancient people called “the Sea”.",
+    "body": "Ankles and circulation",
+    "colors": "Electric blue",
+    "stone": "Amethyst"
+   },
+   "pisces": {
+    "symbol": "The Fishes",
+    "motto": "I believe",
+    "summary": "Compassionate, dreamy and artistic: the last and most sensitive sign.",
+    "overview": [
+     "Pisces is the mutable water sign, ruled by Neptune (and traditionally Jupiter). As the last sign, Pisces carries a little of all the others. They are gentle, imaginative and deeply empathetic.",
+     "Pisces feels other people's emotions as their own. This makes them kind and artistic, but they need time alone to recharge and to separate their feelings from others'."
+    ],
+    "strengths": [
+     "Compassionate",
+     "Imaginative and artistic",
+     "Intuitive",
+     "Gentle and accepting"
+    ],
+    "challenges": [
+     "Escapist",
+     "Too trusting",
+     "Easily overwhelmed",
+     "Indecisive"
+    ],
+    "love": "Pisces is a true romantic who loves with their whole heart. They need a gentle, understanding partner who also helps keep their feet on the ground.",
+    "work": "Pisces does well in creative and caring work. They need meaningful jobs and a kind atmosphere, and they suffer in harsh, competitive places.",
+    "careers": [
+     "Artist or musician",
+     "Nurse or therapist",
+     "Photographer or filmmaker",
+     "Social worker",
+     "Spiritual teacher"
+    ],
+    "friends": "The friend who listens without judging. Pisces is kind, forgiving and makes people feel understood.",
+    "lesson": "Pisces is learning boundaries: to care for others without losing themselves.",
+    "tips": [
+     "Be gentle and kind",
+     "Support their dreams",
+     "Help them with practical matters",
+     "Never mock their feelings"
+    ],
+    "myth": "In Greek myth Aphrodite and her son Eros turned into fish to escape the monster Typhon, tying themselves together with a cord so they would not lose each other. That is why the symbol shows two fish swimming in opposite directions, joined by a line.",
+    "body": "Feet",
+    "colors": "Sea green and lavender",
+    "stone": "Aquamarine"
+   }
+  }
+ },
+ "text": {
+  "nav": {
+   "zodiac": "Zodiac signs",
+   "compatibility": "Compatibility",
+   "birthChart": "Birth chart"
+  },
+  "zodiac": {
+   "aries": "Aries",
+   "taurus": "Taurus",
+   "gemini": "Gemini",
+   "cancer": "Cancer",
+   "leo": "Leo",
+   "virgo": "Virgo",
+   "libra": "Libra",
+   "scorpio": "Scorpio",
+   "sagittarius": "Sagittarius",
+   "capricorn": "Capricorn",
+   "aquarius": "Aquarius",
+   "pisces": "Pisces"
+  },
+  "elements": {
+   "fire": "Fire",
+   "earth": "Earth",
+   "air": "Air",
+   "water": "Water"
+  },
+  "planets": {
+   "sun": "Sun",
+   "moon": "Moon",
+   "mercury": "Mercury",
+   "venus": "Venus",
+   "mars": "Mars",
+   "jupiter": "Jupiter",
+   "saturn": "Saturn",
+   "uranus": "Uranus",
+   "neptune": "Neptune",
+   "pluto": "Pluto",
+   "ascendant": "Rising"
+  },
+  "lessons": {
+   "hubTitle": "Learn the zodiac",
+   "hubSubtitle": "Free lessons on the 12 zodiac signs: what they mean, how they work together, and what each sign is like.",
+   "breadcrumb": "Zodiac lessons",
+   "lessonN": "Lesson {n}",
+   "basicsTitle": "The basics",
+   "basicsSubtitle": "Start here: four short lessons that explain how the zodiac works.",
+   "elementsTitle": "The four elements",
+   "elementsIntro": "Every sign belongs to one of four elements. The element describes a sign's basic temperament.",
+   "modalitiesTitle": "The three qualities",
+   "modalitiesIntro": "Each element has one sign of each quality. The quality describes how a sign acts and handles change.",
+   "planetsTitle": "The ruling planets",
+   "planetsIntro": "Every sign has a ruling planet that colours its personality.",
+   "rules": "Rules {signs}",
+   "signsTitle": "The 12 sign lessons",
+   "signsSubtitle": "Choose a sign to read its full lesson: personality, love, work, its myth and a short quiz.",
+   "readLesson": "Read the lesson",
+   "findTitle": "Don't know your sign?",
+   "lessonOf": "Lesson {n} of 12",
+   "contents": "In this lesson",
+   "keyFacts": "Key facts",
+   "sections": {
+    "overview": "Personality",
+    "strengths": "Strengths and challenges",
+    "love": "In love",
+    "work": "Work and money",
+    "friends": "Friends and family",
+    "lesson": "Life lesson",
+    "tips": "Getting along",
+    "myth": "Myth and stars",
+    "matches": "Compatibility",
+    "quiz": "Test yourself"
+   },
+   "strengths": "Strengths",
+   "challenges": "Challenges",
+   "careers": "Careers that suit {sign}",
+   "lessonIntro": "Every sign has something to learn. For {sign}:",
+   "tipsIntro": "Have a {sign} friend, partner or colleague? Try this:",
+   "facts": {
+    "symbol": "Symbol",
+    "motto": "Motto",
+    "dates": "Dates",
+    "element": "Element",
+    "quality": "Quality",
+    "ruler": "Ruling planet",
+    "polarity": "Polarity",
+    "opposite": "Opposite sign",
+    "body": "Body",
+    "colors": "Colours",
+    "stone": "Birthstone",
+    "luckyDay": "Lucky day"
+   },
+   "matchesIntro": "Signs that usually get along well with {sign}:",
+   "matchWhy": {
+    "same": "Same element: you understand each other easily.",
+    "support": "{a} and {b} support each other.",
+    "other": "Different energies that can teach each other."
+   },
+   "oppositeNote": "{opposite} sits across the wheel from {sign}. Opposite signs share the same theme from two sides, so they often attract and balance each other.",
+   "quizIntro": "Check what you learned in this lesson.",
+   "quiz": {
+    "element": "Which element is {sign}?",
+    "ruler": "Which planet rules {sign}?",
+    "symbol": "What is the symbol of {sign}?",
+    "quality": "What is the quality of {sign}?",
+    "opposite": "Which sign is opposite {sign}?",
+    "check": "Check my answers",
+    "correct": "Correct!",
+    "wrong": "Not quite. The answer is",
+    "score": "{n} / {total} correct",
+    "retry": "Try again",
+    "pickAll": "Answer every question first."
+   },
+   "prev": "Previous lesson",
+   "next": "Next lesson",
+   "allLessons": "All zodiac lessons",
+   "otherSigns": "Other signs",
+   "disclaimer": "Astrology is a cultural tradition, not a science. Use these lessons for reflection and fun."
+  },
+  "signPage": {
+   "title": "{sign} zodiac sign",
+   "center": "Your sign",
+   "wheelLabel": "Zodiac wheel with {sign} highlighted",
+   "modalities": {
+    "cardinal": "Cardinal",
+    "fixed": "Fixed",
+    "mutable": "Mutable"
+   },
+   "polarities": {
+    "yang": "Masculine (active)",
+    "yin": "Feminine (receptive)"
+   },
+   "mySign": {
+    "set": "Set as my sign",
+    "saved": "My sign",
+    "remove": "Remove"
+   },
+   "mySignHome": {
+    "title": "Your sign: {sign}",
+    "read": "Read today's horoscope",
+    "change": "Change"
+   },
+   "kw": {
+    "aries": [
+     "Courageous",
+     "Energetic",
+     "Pioneering"
+    ],
+    "taurus": [
+     "Patient",
+     "Reliable",
+     "Loves beauty"
+    ],
+    "gemini": [
+     "Curious",
+     "Witty",
+     "Adaptable"
+    ],
+    "cancer": [
+     "Caring",
+     "Intuitive",
+     "Loyal"
+    ],
+    "leo": [
+     "Confident",
+     "Generous",
+     "Creative"
+    ],
+    "virgo": [
+     "Precise",
+     "Practical",
+     "Helpful"
+    ],
+    "libra": [
+     "Diplomatic",
+     "Fair",
+     "Charming"
+    ],
+    "scorpio": [
+     "Passionate",
+     "Determined",
+     "Perceptive"
+    ],
+    "sagittarius": [
+     "Adventurous",
+     "Optimistic",
+     "Honest"
+    ],
+    "capricorn": [
+     "Disciplined",
+     "Ambitious",
+     "Responsible"
+    ],
+    "aquarius": [
+     "Original",
+     "Independent",
+     "Humanitarian"
+    ],
+    "pisces": [
+     "Compassionate",
+     "Imaginative",
+     "Gentle"
+    ]
+   }
+  },
+  "findSign": {
+   "title": "Find your sign",
+   "subtitle": "Pick the day and month you were born. The year doesn't change your sign.",
+   "day": "Day",
+   "month": "Month",
+   "result": "Your sign is {sign}",
+   "read": "Read my horoscope",
+   "thisIsYours": "That's this page: you're in the right place.",
+   "save": "Set as my sign",
+   "saved": "Saved as my sign",
+   "remember": "We'll remember your sign on this device so you can come straight back to it.",
+   "cusp": "You were born on the edge of two signs, {a} and {b}. Your birth year and time decide which one is yours.",
+   "cuspCta": "Check with your free birth chart"
+  },
+  "compat": {
+   "title": "Compatibility",
+   "subtitle": "Partner, crush, best friend, family or teammate: compare two people by birth details or by palms.",
+   "modeDates": "Birth details",
+   "modePalms": "Two palm photos",
+   "personA": "Person one",
+   "personB": "Person two",
+   "name": "First name (optional)",
+   "photo": "Palm photo",
+   "submit": "See our compatibility",
+   "score": "Compatibility score",
+   "outlook": "Outlook",
+   "emotion": "Emotional ease",
+   "chemistry": "Chemistry",
+   "sent": "The full compatibility reading is being written. It takes a few minutes.",
+   "openReport": "Open & download full report",
+   "relationQ": "Who are you two?",
+   "methodQ": "How should we compare you?",
+   "stepRelation": "Step 1",
+   "stepMethod": "Step 2",
+   "stepPeople": "Step 3",
+   "peopleQ": "Tell us about you both",
+   "you": "You",
+   "rel": {
+    "love": {
+     "label": "Partner",
+     "hint": "Girlfriend, boyfriend or spouse",
+     "other": "Your partner",
+     "submit": "Check our love match",
+     "outlook": "Shared future",
+     "emotion": "Emotional bond",
+     "chemistry": "Romance",
+     "tiers": [
+      "Soulmate match",
+      "Sweet match",
+      "Growing love",
+      "Opposites attract"
+     ]
+    },
+    "crush": {
+     "label": "Crush",
+     "hint": "Someone you like",
+     "other": "Your crush",
+     "submit": "Check our spark",
+     "outlook": "Common ground",
+     "emotion": "Easy talk",
+     "chemistry": "Spark",
+     "tiers": [
+      "Strong spark",
+      "Promising spark",
+      "Slow burn",
+      "Unexpected pair"
+     ]
+    },
+    "friends": {
+     "label": "Friends",
+     "hint": "Best friend or close friend",
+     "other": "Your friend",
+     "submit": "Check our friendship",
+     "outlook": "Shared interests",
+     "emotion": "Trust",
+     "chemistry": "Fun together",
+     "tiers": [
+      "Best friends",
+      "Great friends",
+      "Good buddies",
+      "Different worlds"
+     ]
+    },
+    "family": {
+     "label": "Family",
+     "hint": "Parent, sibling or relative",
+     "other": "Your family member",
+     "submit": "Check our family bond",
+     "outlook": "Shared values",
+     "emotion": "Understanding",
+     "chemistry": "Warmth",
+     "tiers": [
+      "Deep bond",
+      "Close bond",
+      "Learning together",
+      "Different rhythms"
+     ]
+    },
+    "work": {
+     "label": "Work",
+     "hint": "Colleague or business partner",
+     "other": "Your colleague",
+     "submit": "Check our teamwork",
+     "outlook": "Shared goals",
+     "emotion": "Communication",
+     "chemistry": "Team synergy",
+     "tiers": [
+      "Dream team",
+      "Strong team",
+      "Solid partners",
+      "Complementary pair"
+     ]
+    }
+   },
+   "modeDatesHint": "Sun & Moon signs from birth dates",
+   "modePalmsHint": "Hand shape & heart lines from photos",
+   "readyHint": "Fill in both sides to see your score.",
+   "breakdown": "Score breakdown"
+  },
+  "chartForm": {
+   "title": "Your free birth chart",
+   "subtitle": "Pick your birth date to see your Sun and Moon signs, your 12 houses and your Khmer animal year.",
+   "name": "Your first name (optional)",
+   "submit": "Show my chart",
+   "resultTitle": "Your big three",
+   "sun": "Sun",
+   "moon": "Moon",
+   "rising": "Rising",
+   "risingUnknown": "Add a birth time to see this",
+   "moonUncertain": "The Moon changed sign on your birth day, so this may differ with an exact time.",
+   "sent": "Your full birth chart report is being written. It takes a few minutes.",
+   "positions": "Planet positions",
+   "house": "House {n}",
+   "retro": "retrograde",
+   "openReport": "Open & download full report",
+   "brand": "PALMVISION AI",
+   "heroTitle": "Birth Chart & Khmer Zodiac",
+   "heroSub": "Western Astrology · Khmer Lunar Calendar · Animal Year",
+   "birthInfo": "Birth information",
+   "yourReading": "Your reading",
+   "sunSign": "Sun sign",
+   "moonSign": "Moon sign",
+   "khmerTitle": "Khmer Birth Calendar",
+   "animalYear": "Year of the {animal}",
+   "bornOn": "Born on",
+   "khmerUnavailable": "Could not convert this date to the Khmer calendar.",
+   "disclaimer": "Astrology readings are for reflection and entertainment, not scientific prediction.",
+   "animals": {
+    "rat": "Rat",
+    "ox": "Ox",
+    "tiger": "Tiger",
+    "rabbit": "Rabbit",
+    "dragon": "Dragon",
+    "snake": "Snake",
+    "horse": "Horse",
+    "goat": "Goat",
+    "monkey": "Monkey",
+    "rooster": "Rooster",
+    "dog": "Dog",
+    "pig": "Pig"
+   },
+   "traits": {
+    "aries": "Courage and new beginnings",
+    "taurus": "Stability and patience",
+    "gemini": "Communication and curiosity",
+    "cancer": "Care and deep feeling",
+    "leo": "Creativity and confidence",
+    "virgo": "Order and careful analysis",
+    "libra": "Balance and cooperation",
+    "scorpio": "Depth and transformation",
+    "sagittarius": "Adventure and discovery",
+    "capricorn": "Discipline and responsibility",
+    "aquarius": "New ideas and independence",
+    "pisces": "Imagination and compassion"
+   },
+   "openPage": "Open my birth chart",
+   "housesTitle": "12 Houses Overview",
+   "houseTopics": {
+    "h1": "Self",
+    "h2": "Money & possessions",
+    "h3": "Learning",
+    "h4": "Home & family",
+    "h5": "Love & creativity",
+    "h6": "Daily work & health",
+    "h7": "Partnership",
+    "h8": "Shared resources",
+    "h9": "Travel & beliefs",
+    "h10": "Career",
+    "h11": "Friends",
+    "h12": "Inner world"
+   },
+   "housesSolar": "Solar houses: your Sun sign is House 1, then the signs follow in order.",
+   "stale": "You changed your details. Press the button again to update your reading.",
+   "elementsLegend": "Element colours",
+   "housesWithPlanets": "Has planets",
+   "risingSign": "Rising / Ascendant",
+   "housesExact": "Houses from your birth time (Placidus, Phnom Penh time zone).",
+   "timeOptional": "Optional. Add your birth time to see your Rising sign and exact houses.",
+   "dateOnlyHint": "Just pick your birth date. Your Sun and Moon signs, houses and Khmer animal year are worked out from it."
+  },
+  "horoscope": {
+   "today": "Today",
+   "general": "Your day",
+   "love": "Love",
+   "work": "Work",
+   "mood": "Mood",
+   "lucky": "Lucky number",
+   "notReady": "Today's horoscope is being written. Please check back shortly.",
+   "dates": "{start} – {end}",
+   "element": "Element: {element}",
+   "otherSigns": "Other signs",
+   "subscribe": "Want a reading made just for you? Photograph your palm and get it in minutes.",
+   "subscribeCta": "Get a free palm reading"
+  },
+  "birth": {
+   "date": "Date of birth",
+   "time": "Birth time"
+  },
+  "common": {
+   "startOver": "Start over",
+   "sending": "Sending…",
+   "writing": "Writing your full reading… this can take a minute. Please keep this page open.",
+   "loading": "Loading…",
+   "retry": "Try again"
+  },
+  "errors": {
+   "place_not_found": "We couldn't find that city. Please pick one from the list.",
+   "invalid_date": "Please enter a valid date."
+  },
+  "dates": "{start} – {end}"
+ }
+}

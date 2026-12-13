@@ -20,9 +20,11 @@ function required(name: string): string {
 export const env = {
   siteUrl: () => (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   isProd: process.env.NODE_ENV === "production",
-  mockAi: read("MOCK_AI") === "1",
+  /** A getter, so flipping MOCK_AI in .env.local takes effect without restarting the dev server. */
+  get mockAi() {
+    return read("MOCK_AI") === "1";
+  },
   claudeModel: () => read("CLAUDE_MODEL") || "claude-opus-5-5",
-  turnstileSecret: () => required("TURNSTILE_SECRET_KEY"),
   anthropicKey: () => required("ANTHROPIC_API_KEY"),
   upstashUrl: () => read("UPSTASH_REDIS_REST_URL"),
   upstashToken: () => read("UPSTASH_REDIS_REST_TOKEN"),

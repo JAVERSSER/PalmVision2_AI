@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark night-sky window, so the app doesn't flash white while it starts. -->
+    <style name="Theme.PalmVision" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+    </style>
+    <color name="navy">#0E2F6B</color>
+    <color name="night">#0B1530</color>
+</resources>

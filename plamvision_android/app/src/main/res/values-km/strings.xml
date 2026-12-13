@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">PalmVision AI</string>
+
+    <!-- Home and settings -->
+    <string name="home_title">រឿងរ៉ាវរបស់អ្នកស្ថិតក្នុងបាតដៃរបស់អ្នក</string>
+    <string name="home_body">ស្កេនបាតដៃរបស់អ្នក ដើម្បីទទួលការអានអំពីខ្សែបេះដូង ខ្សែក្បាល ខ្សែជីវិត និងខ្សែវាសនា។</string>
+    <string name="home">ទំព័រដើម</string>
+    <string name="disclaimer">សម្រាប់ការពិចារណា និងការកម្សាន្ត។ មិនមែនជាដំបូន្មានហិរញ្ញវត្ថុ វេជ្ជសាស្ត្រ ឬច្បាប់ទេ។</string>
+    <string name="settings">ការកំណត់</string>
+    <string name="server_label">អាសយដ្ឋានម៉ាស៊ីនមេ</string>
+    <string name="server_hint">កម្មវិធីត្រាប់៖ http://10.0.2.2:3000។ ទូរស័ព្ទពិត៖ ប្រើអាសយដ្ឋាន Wi-Fi របស់កុំព្យូទ័រ ដូចជា http://192.168.1.5:3000។</string>
+    <string name="server_invalid">សូមបញ្ចូលអាសយដ្ឋានត្រឹមត្រូវ។</string>
+    <string name="server_test">សាកល្បងការតភ្ជាប់</string>
+    <string name="server_ok">បានតភ្ជាប់។</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="back">ត្រឡប់ក្រោយ</string>
+    <string name="try_again">សាកម្ដងទៀត</string>
+
+    <!-- Scanner -->
+    <string name="scan_eyebrow">ម៉ាស៊ីនស្កេនដៃ</string>
+    <string name="scan_title">ស្កេនបាតដៃរបស់អ្នក</string>
+    <string name="scan_body">ប្រើកាមេរ៉ា ឬផ្ទុករូបថតឡើង។ យើងពិនិត្យរូបភាពមុនពេលអាន។</string>
+    <string name="photo_scan">ស្កេនបាតដៃ</string>
+    <string name="steps_label">វឌ្ឍនភាពនៃការស្កេន</string>
+    <string name="step_waiting">កំពុងរង់ចាំដៃ</string>
+    <string name="step_detecting">កំពុងរកដៃ</string>
+    <string name="step_detected">រកឃើញដៃ</string>
+    <string name="step_quality">កំពុងពិនិត្យគុណភាព</string>
+    <string name="step_processing">កំពុងដំណើរការរូបភាព</string>
+    <string name="step_complete">ស្កេនរួចរាល់</string>
+    <string name="mode_camera">កាមេរ៉ា</string>
+    <string name="mode_upload">ផ្ទុករូបថត</string>
+    <string name="upload_title">ជ្រើសរើសរូបថតបាតដៃ</string>
+    <string name="upload_hint">ចុចដើម្បីជ្រើសរើសពីរូបថតរបស់អ្នក។</string>
+    <string name="upload_instead">ផ្ទុករូបថតជំនួសវិញ</string>
+    <string name="privacy">ការរកដៃដំណើរការលើទូរស័ព្ទរបស់អ្នក។ រូបថតបាតដៃត្រូវបានផ្ញើទៅម៉ាស៊ីនមេ PalmVision តែដើម្បីគូរខ្សែ និងសរសេរការអានរបស់អ្នកប៉ុណ្ណោះ។</string>
+
+    <!-- Camera -->
+    <string name="camera_preview">ការមើលកាមេរ៉ាផ្ទាល់</string>
+    <string name="camera_requesting">កំពុងស្នើសុំប្រើកាមេរ៉ា…</string>
+    <string name="camera_error_title">មិនអាចប្រើកាមេរ៉ាបាន</string>
+    <string name="camera_denied">ការអនុញ្ញាតកាមេរ៉ាត្រូវបានបដិសេធ។ សូមអនុញ្ញាតកាមេរ៉ាក្នុងការកំណត់ទូរស័ព្ទ ឬផ្ទុករូបថតជំនួសវិញ។</string>
+    <string name="camera_error">មិនអាចបើកកាមេរ៉ាបានទេ។ សូមសាកម្ដងទៀត ឬផ្ទុករូបថត។</string>
+    <string name="camera_loading_model">កំពុងផ្ទុកម៉ូដែលដៃ…</string>
+    <string name="camera_auto_capturing">កាន់ឲ្យនឹង កំពុងថតដោយស្វ័យប្រវត្តិ…</string>
+    <string name="camera_capture">ថត</string>
+    <string name="camera_switch">ប្ដូរកាមេរ៉ា</string>
+    <string name="camera_rotate">បង្វិលកាមេរ៉ា</string>
+    <string name="camera_flip">ត្រឡប់រូបកាមេរ៉ា</string>
+    <string name="photo_light_on">បើកភ្លើង</string>
+    <string name="photo_light_off">បិទភ្លើង</string>
+    <string name="live_no_hand">បង្ហាញបាតដៃដែលលាត ឲ្យនៅក្នុងគំរូ។</string>
+    <string name="live_too_dark">ងងឹតពេក។ សូមទៅកន្លែងភ្លឺជាងនេះ។</string>
+    <string name="live_too_bright">ភ្លឺពេក។ សូមចេញឆ្ងាយពីពន្លឺផ្ទាល់។</string>
+    <string name="live_hold_still">កាន់ឲ្យនឹង…</string>
+    <string name="live_blurry">កាន់ឲ្យនឹង ដើម្បីឲ្យកាមេរ៉ាផ្ដោត…</string>
+    <string name="live_ready">រកឃើញបាតដៃ។ កំពុងស្កេន សូមកាន់ឲ្យនឹង…</string>
+    <string name="live_loading">កំពុងផ្ទុកកម្មវិធីស្កេនដៃ…</string>
+    <string name="live_whole_hand">ទុកដៃទាំងមូលក្នុងស៊ុម រួមទាំងចុងម្រាមដៃ និងកដៃ។</string>
+    <string name="live_move_closer">សូមដាក់ដៃឲ្យជិតបន្តិចទៀត។</string>
+    <string name="live_open_hand">លាតដៃ ហើយញែកម្រាមដៃបន្តិច។</string>
+    <string name="live_wrong_hand">សូមបង្ហាញបាតដៃ%1$sរបស់អ្នក។</string>
+    <string name="side_left">ឆ្វេង</string>
+    <string name="side_right">ស្ដាំ</string>
+
+    <!-- Which hand -->
+    <string name="hand_title">ដៃមួយណា?</string>
+    <string name="hand_subtitle">រកឃើញដោយស្វ័យប្រវត្តិពីបាតដៃរបស់អ្នក។ ចុចដើម្បីប្ដូរ។</string>
+    <string name="hand_left">ដៃឆ្វេង</string>
+    <string name="hand_right">ដៃស្ដាំ</string>
+    <string name="hand_note">គ្រូមើលបាតដៃជាច្រើនអានដៃដែលអ្នកប្រើញឹកញាប់សម្រាប់ខ្លួនអ្នកបច្ចុប្បន្ន និងដៃម្ខាងទៀតសម្រាប់លក្ខណៈពីកំណើត។</string>
+    <string name="hand_pick">យើងមិនអាចដឹងថានេះជាដៃមួយណាទេ។ សូមជ្រើសរើស ឆ្វេង ឬ ស្ដាំ នៅក្រោម «ដៃមួយណា?» ដើម្បីបញ្ជាក់ការស្កេន។</string>
+    <string name="hand_auto">ស្វ័យប្រវត្តិ</string>
+    <string name="hand_detected">រកឃើញ</string>
+    <string name="hand_auto_on">ការរកដោយស្វ័យប្រវត្តិបានបើក៖ បង្ហាញបាតដៃ ហើយយើងនឹងជ្រើសដៃឲ្យ។</string>
+    <string name="hand_auto_waiting">បង្ហាញបាតដៃដែលលាតទៅកាមេរ៉ា យើងនឹងរកថាជាដៃមួយណា។</string>
+    <string name="hand_manual_on">អ្នកបានជ្រើសដៃនេះដោយខ្លួនឯង។</string>
+    <string name="hand_use_auto">រកដោយស្វ័យប្រវត្តិ</string>
+
+    <!-- Positioning guide -->
+    <string name="guide_title">ការណែនាំអំពីទីតាំង</string>
+    <string-array name="guide_tips">
+        <item>ប្រើពន្លឺភ្លឺស្មើ។ ពន្លឺថ្ងៃក្បែរបង្អួចល្អបំផុត។</item>
+        <item>លាតដៃឲ្យរាបស្មើ ហើយញែកម្រាមដៃបន្តិច។</item>
+        <item>ឲ្យបាតដៃគ្របដណ្ដប់ស៊ុមភាគច្រើន ហើយមើលឃើញដៃទាំងមូល។</item>
+        <item>កាន់ឲ្យនឹង រហូតដល់គំរូប្រែជាពណ៌បៃតង។</item>
+        <item>ផ្ទៃខាងក្រោយសាមញ្ញ និងផ្ទុយពណ៌ ជួយឲ្យរកដៃបានងាយ។</item>
+        <item>បង្ហាញបាតដៃ (មិនមែនខ្នងដៃ) ម្រាមដៃចង្អុលឡើងលើ។</item>
+    </string-array>
+
+    <!-- Review -->
+    <string name="review_title">ពិនិត្យរូបភាពរបស់អ្នក</string>
+    <string name="review_subtitle">លទ្ធផលពិតដែលវាស់លើរូបថតរបស់អ្នក។</string>
+    <string name="review_image">រូបថតបាតដៃរបស់អ្នកជាមួយដៃដែលបានរកឃើញ</string>
+    <string name="review_checking">កំពុងរកចំណុចសម្គាល់ដៃ…</string>
+    <string name="photo_tracing">កំពុងគូរខ្សែបាតដៃរបស់អ្នក…</string>
+    <string name="review_reading">កំពុងអានបាតដៃរបស់អ្នក…</string>
+    <string name="review_reading_hint">កំពុងសរសេរការអានពេញលេញរបស់អ្នក។ វាអាចចំណាយពេលប៉ុន្មាននាទី សូមកុំបិទកម្មវិធី។</string>
+    <string name="review_no_hand">រកមិនឃើញដៃ។ សូមប្រាកដថាមើលឃើញដៃលាតទាំងមូល ហើយច្បាស់។</string>
+    <string name="review_no_hand_help">សូមប្រាកដថាមើលឃើញដៃលាតទាំងមូល មានពន្លឺល្អ និងច្បាស់ ហើយសាកម្ដងទៀត។</string>
+    <string name="review_detected_hand">ដៃដែលរកឃើញ</string>
+    <string name="review_orientation">ទិសដៅ</string>
+    <string name="review_palm_side">ផ្នែកបាតដៃ</string>
+    <string name="review_back_side">ខ្នងដៃ?</string>
+    <string name="review_landmarks">ចំណុចសម្គាល់</string>
+    <string name="review_quality">គុណភាពរូបភាព</string>
+    <string name="review_rejected">បដិសេធ</string>
+    <string name="review_retake">ថតម្ដងទៀត</string>
+    <string name="review_confirm">បញ្ជាក់ការស្កេន</string>
+    <string name="review_confirm_anyway">បន្តទោះយ៉ាងណា</string>
+    <string name="tone_ok">ឆ្លងកាត់</string>
+    <string name="tone_warn">ការព្រមាន</string>
+    <string name="tone_fail">បញ្ហា</string>
+    <string name="check_hand">រកឃើញដៃ</string>
+    <string name="check_no_hand">រកមិនឃើញដៃ។ សូមប្រាកដថាមើលឃើញដៃលាតទាំងមូល ហើយច្បាស់។</string>
+    <string name="check_in_frame">ដៃទាំងមូលនៅក្នុងស៊ុម</string>
+    <string name="check_cut_off">ផ្នែកខ្លះនៃដៃនៅក្រៅស៊ុម</string>
+    <string name="check_size_ok">ទំហំដៃល្អ</string>
+    <string name="check_small">ដៃតូចបន្តិច។ សូមដាក់ឲ្យជិតជាងនេះ ដើម្បីឃើញលម្អិត។</string>
+    <string name="check_open">ដៃលាតហើយ</string>
+    <string name="check_not_open">សូមលាតដៃ ហើយលាតម្រាមដៃ</string>
+    <string name="check_palm_facing">បាតដៃបែរទៅកាមេរ៉ា</string>
+    <string name="check_back_or_wrong_hand">នេះហាក់ជាខ្នងដៃ ឬជាដៃម្ខាងទៀត</string>
+    <string name="check_back_of_hand">នេះជាខ្នងដៃ៖ សូមបង្ហាញបាតដៃជំនួសវិញ</string>
+    <string name="check_palm_unclear">មិនអាចបញ្ជាក់ថាជាបាតដៃ៖ សូមថតម្ដងទៀត ដោយបែរបាតដៃមករកកាមេរ៉ា</string>
+    <string name="check_low_res">គុណភាពបង្ហាញរូបថតទាប</string>
+    <string name="check_light_ok">ពន្លឺល្អ</string>
+    <string name="check_too_dark">រូបភាពងងឹតពេក។ សូមបន្ថែមពន្លឺ។</string>
+    <string name="check_too_bright">រូបភាពភ្លឺពេក។ សូមកាត់បន្ថយពន្លឺចាំង។</string>
+    <string name="check_sharp">រូបភាពច្បាស់</string>
+    <string name="check_blurry">រូបភាពព្រិលបន្តិច។ សូមកាន់ឲ្យនឹងជាងនេះ។</string>
+    <string name="photo_traced">បានគូរខ្សែបាតដៃរបស់អ្នករួចហើយ។ ល្អណាស់។</string>
+    <string name="photo_estimated">បានគូរខ្សែបាតដៃរបស់អ្នករួចហើយ។ ខ្សែដាច់ៗមិនសូវច្បាស់ទេ ដូច្នេះវាគ្រាន់តែជាការប៉ាន់ស្មាន។ សូមស្កេនម្ដងទៀតក្នុងពន្លឺភ្លឺជាងនេះ ដើម្បីបានការអានកាន់តែច្បាស់។</string>
+    <string name="photo_unclear">ខ្សែសំខាន់ៗខ្លះមើលមិនឃើញក្នុងរូបថតនេះទេ។ សូមស្កេនម្ដងទៀតក្នុងពន្លឺភ្លឺស្មើ។</string>
+    <string name="quality_too_small">រូបថតនេះតូចពេក។ សូមប្រើរូបដែលច្បាស់ ឬជិតជាងនេះ (យ៉ាងហោចណាស់ទទឹង 600 ភីកសែល)។</string>
+    <string name="quality_too_dark">រូបថតនេះងងឹតពេក។ សូមថតម្ដងទៀតក្នុងពន្លឺភ្លឺជាងនេះ។</string>
+    <string name="quality_too_bright">រូបថតនេះភ្លឺពេក។ សូមចេញឆ្ងាយពីពន្លឺផ្ទាល់ ហើយថតម្ដងទៀត។</string>
+    <string name="quality_blurry">រូបថតនេះហាក់ព្រិល។ សូមកាន់ទូរស័ព្ទឲ្យនឹង ហើយចុចផ្ដោតលើបាតដៃ។</string>
+    <string name="quality_unreadable">យើងមិនអាចបើករូបភាពនោះបានទេ។ សូមសាកល្បងរូបថតផ្សេង។</string>
+    <string name="quality_no_hand">យើងរកមិនឃើញដៃក្នុងរូបថតនេះទេ។ សូមថតម្ដងទៀត ដោយដាក់បាតដៃបើកចំហទាំងមូលក្នុងស៊ុម និងក្នុងពន្លឺល្អ។</string>
+    <string name="quality_back_of_hand">នេះជាខ្នងដៃ។ សូមថតរូបបាតដៃ (ផ្នែកខាងក្នុង) របស់អ្នក។</string>
+    <string name="quality_palm_unclear">យើងមិនអាចបញ្ជាក់ថានេះជាបាតដៃរបស់អ្នកទេ។ សូមថតម្ដងទៀត ដោយបែរបាតដៃបើកចំហមករកកាមេរ៉ា ក្នុងពន្លឺល្អ។</string>
+
+    <!-- Result -->
+    <string name="result_eyebrow">ការអានបាតដៃរបស់អ្នក</string>
+    <string name="result_title">បាតដៃរបស់អ្នកដោយសង្ខេប</string>
+    <string name="result_another">មើលបាតដៃមួយទៀត</string>
+    <string name="result_line_estimated">មិនសូវច្បាស់ក្នុងរូបថតនេះទេ ដូច្នេះវាគ្រាន់តែជាការប៉ាន់ស្មាន។</string>
+    <string name="result_line_not_visible">មើលមិនឃើញច្បាស់ក្នុងរូបថតនេះទេ។</string>
+    <string name="line_fate">ខ្សែវាសនា</string>
+    <string name="line_heart">ខ្សែបេះដូង</string>
+    <string name="line_head">ខ្សែក្បាល</string>
+    <string name="line_life">ខ្សែជីវិត</string>
+    <string name="report_label">មើលជាមុន</string>
+    <string name="report_body">ការអានពេញលេញរបស់អ្នក។ សូមអានវានៅទីនេះ។</string>
+    <string name="report_highlights">ចំណុចសំខាន់ៗ</string>
+    <string name="report_contents">ក្នុងការអាននេះ</string>
+    <string name="report_reflect">សំណួរសម្រាប់ពិចារណា</string>
+    <string name="report_seen">អ្វីដែលយើងឃើញ</string>
+    <string name="report_meaning">អត្ថន័យ</string>
+    <string name="pdf_save">រក្សាទុកជា PDF</string>
+    <string name="pdf_saving">កំពុងបង្កើត PDF…</string>
+    <string name="pdf_saved">បានរក្សាទុក PDF។</string>
+
+    <!-- History -->
+    <string name="history_eyebrow">រក្សាទុកលើឧបករណ៍នេះ</string>
+    <string name="history_page_title">ប្រវត្តិការអានបាតដៃរបស់អ្នក</string>
+    <string name="history_page_subtitle">បើកការអានពីមុនម្ដងទៀត លុបវា ឬសម្អាតទាំងអស់។ ការអានត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ នៅពេលអ្នកបញ្ចប់ការស្កេន។</string>
+    <string name="history_new_scan">ស្កេនបាតដៃថ្មី</string>
+    <string name="history_title">ប្រវត្តិរបស់អ្នក</string>
+    <string name="history_subtitle">ការអាននីមួយៗត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិនៅលើទូរស័ព្ទនេះប៉ុណ្ណោះ។ គ្មានអ្វីត្រូវបានផ្ទុកឡើងទេ។</string>
+    <string name="history_keep">រក្សាប្រវត្តិ</string>
+    <string name="history_off">ប្រវត្តិត្រូវបានបិទ៖ ការអានថ្មីនឹងមិនត្រូវរក្សាទុកទេ។ ការអានដែលបានរក្សាទុកនៅដដែល រហូតដល់អ្នកសម្អាត។</string>
+    <string name="history_clear">សម្អាតប្រវត្តិ</string>
+    <string name="history_clear_confirm">បាទ/ចាស លុបទាំងអស់</string>
+    <string name="history_empty">មិនទាន់មានការអាននៅឡើយទេ។ បញ្ចប់ការស្កេន ហើយវានឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="history_palm">បាតដៃ</string>
+    <string name="history_open">បើក</string>
+    <string name="history_delete">លុប</string>
+    <string name="history_delete_label">លុបការអានពី %1$s</string>
+    <string name="history_back">ត្រឡប់ទៅប្រវត្តិ</string>
+
+    <!-- Errors -->
+    <string name="error_no_connection">យើងមិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមពិនិត្យថាគេហទំព័រកំពុងដំណើរការ ហើយអាសយដ្ឋានក្នុងការកំណត់ត្រឹមត្រូវ។</string>
+    <string name="error_generic">មានបញ្ហាមួយកើតឡើងនៅខាងយើង។ សូមព្យាយាមម្ដងទៀតក្នុងពេលបន្តិចទៀត។</string>
+    <string name="error_invalid_input">ព័ត៌មានខ្លះហាក់ដូចជាមិនទាន់គ្រប់។ សូមពិនិត្យទម្រង់ម្ដងទៀត។</string>
+    <string name="error_rate_limited">អ្នកបានប្រើការអានឥតគិតថ្លៃគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ។ សូមត្រឡប់មកវិញថ្ងៃស្អែក។</string>
+    <string name="error_image_missing">សូមបន្ថែមរូបថតបាតដៃរបស់អ្នក។</string>
+    <string name="error_image_type">សូមប្រើរូបថតប្រភេទ JPG, PNG ឬ WebP។</string>
+    <string name="error_image_too_large">រូបថតនោះធំពេក។ សូមប្រើរូបដែលតូចជាង 8 MB។</string>
+    <string name="error_not_a_palm">យើងរកមិនឃើញបាតដៃក្នុងរូបនោះទេ។ សូមថតផ្នែកខាងក្នុងនៃដៃរបស់អ្នក។</string>
+    <string name="error_too_blurry">រូបថតព្រិលបន្តិច។ សូមកាន់ឲ្យនឹង ហើយថតម្ដងទៀតក្នុងពន្លឺល្អ។</string>
+    <string name="error_too_dark">រូបថតងងឹតពេក។ សូមថតម្ដងទៀតក្បែរបង្អួច ឬក្រោមពន្លឺភ្លឺ។</string>
+    <string name="error_lines_not_visible">យើងមើលខ្សែមិនច្បាស់ទេ។ សូមលាតម្រាមដៃ ដាក់ដៃឲ្យរាបស្មើ ហើយថតឲ្យជិតជាងមុន។</string>
+    <string name="error_ai_unavailable">ប្រព័ន្ធអានរបស់យើងកំពុងរវល់។ សូមព្យាយាមម្ដងទៀតក្នុងរយៈពេលមួយនាទី។</string>
+
+    <!-- Daily horoscope and birth chart (the website's earlier sign page labels). -->
+    <string name="horo_title">ហោរាសាស្ត្រប្រចាំថ្ងៃ</string>
+    <string name="horo_today_bar">ការទស្សន៍ទាយថ្ងៃនេះ · %1$s</string>
+    <string name="horo_past_bar">ការទស្សន៍ទាយសម្រាប់ · %1$s</string>
+    <string name="horo_future_bar">ការព្យាករសម្រាប់ · %1$s</string>
+    <string name="horo_today">ថ្ងៃនេះ</string>
+    <string name="horo_ratings">ការវាយតម្លៃ</string>
+    <string name="horo_rating_love">ស្នេហា</string>
+    <string name="horo_rating_career">ការងារ</string>
+    <string name="horo_rating_health">សុខភាព</string>
+    <string name="horo_rating_money">ហិរញ្ញវត្ថុ</string>
+    <string name="horo_out_of" tools:ignore="PluralsCandidate">%1$d លើ 5</string>
+    <string name="horo_lucky_color">ពណ៌សំណាង</string>
+    <string name="horo_lucky_time">ម៉ោងសំណាង</string>
+    <string name="horo_compatible">ត្រូវគ្នាបំផុត</string>
+    <string name="horo_do">គួរធ្វើថ្ងៃនេះ</string>
+    <string name="horo_avoid">គួរជៀសវាងថ្ងៃនេះ</string>
+    <string name="sky_today">មេឃថ្ងៃនេះ</string>
+    <string name="sky_other">មេឃនៅថ្ងៃនេះ</string>
+    <string name="sky_subtitle">គណនាពីទីតាំងពិតរបស់ភព (ម៉ោងកម្ពុជា)។</string>
+    <string name="sky_moon_in">ព្រះចន្ទនៅរាសី%1$s</string>
+    <string name="sky_lit">ភ្លឺ %1$d%%</string>
+    <string name="sky_ingress">ព្រះចន្ទចូលរាសី%1$s ម៉ោង %2$s</string>
+    <string name="sky_retro">ភពដើរថយក្រោយ</string>
+    <string name="sky_no_retro">គ្មានភពណាដើរថយក្រោយទេ។</string>
+    <string name="moon_new">ព្រះចន្ទថ្មី</string>
+    <string name="moon_waxing_crescent">ខ្នើតចុងក្រចក</string>
+    <string name="moon_first_quarter">ខ្នើតពាក់កណ្ដាល</string>
+    <string name="moon_waxing_gibbous">ខ្នើតជិតពេញ</string>
+    <string name="moon_full">ព្រះចន្ទពេញវង់</string>
+    <string name="moon_waning_gibbous">រនោចដើម</string>
+    <string name="moon_last_quarter">រនោចពាក់កណ្ដាល</string>
+    <string name="moon_waning_crescent">រនោចចុងក្រចក</string>
+    <string name="horo_read">អានហោរាសាស្ត្រថ្ងៃនេះ</string>
+    <string name="chart_time_clear">លុបម៉ោង</string>
+</resources>

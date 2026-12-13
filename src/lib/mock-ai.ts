@@ -45,8 +45,9 @@ export function mockPalmAnalysis(locale: Locale): PalmAnalysis {
 
 export function mockFullReading(kind: string, locale: Locale): FullReading {
   const t = (en: string, kmText: string) => km(locale, en, kmText);
-  const section = (heading: [string, string], p1: [string, string], p2: [string, string]) => ({
+  const section = (heading: [string, string], basis: FullReading["sections"][number]["basis"], p1: [string, string], p2: [string, string]) => ({
     heading: t(...heading),
+    basis,
     paragraphs: [t(...p1), t(...p2)],
   });
   return {
@@ -64,26 +65,31 @@ export function mockFullReading(kind: string, locale: Locale): FullReading {
     sections: [
       section(
         ["Heart line: how you love", "ខ្សែបេះដូង៖ របៀបដែលអ្នកស្រឡាញ់"],
+        { seen: t("Your heart line is long and deep.", "ខ្សែបេះដូងរបស់អ្នកវែង និងជ្រៅ។"), meaning: t("You love wholeheartedly, and your feelings stay steady.", "អ្នកស្រឡាញ់អស់ពីចិត្ត ហើយអារម្មណ៍របស់អ្នកមិនងាយប្រែប្រួលទេ។") },
         ["Your heart line is long and clear. You give warmth freely and remember the small things that matter to people.", "ខ្សែបេះដូងរបស់អ្នកវែង និងច្បាស់។ អ្នកផ្ដល់ភាពកក់ក្ដៅដោយសេរី ហើយចងចាំរឿងតូចៗដែលសំខាន់ចំពោះអ្នកដទៃ។"],
         ["Try saying what you need as openly as you offer care to others.", "សាកល្បងប្រាប់ពីអ្វីដែលអ្នកត្រូវការដោយបើកចំហ ដូចដែលអ្នកតែងតែយកចិត្តទុកដាក់អ្នកដទៃដែរ។"],
       ),
       section(
         ["Head line: how you think", "ខ្សែក្បាល៖ របៀបដែលអ្នកគិត"],
+        { seen: t("Your head line is medium length and slopes gently.", "ខ្សែក្បាលរបស់អ្នកមានប្រវែងមធ្យម ហើយទេរចុះបន្តិច។"), meaning: t("You mix imagination with common sense.", "អ្នកចេះស្រមើស្រមៃ ហើយក៏គិតបែបជាក់ស្ដែងដែរ។") },
         ["A gently sloping head line points to imagination balanced by practical sense.", "ខ្សែក្បាលដែលទេរចុះបន្តិចៗ បង្ហាញថាអ្នកមានការស្រមើស្រមៃ ដែលមានតុល្យភាពល្អជាមួយការគិតបែបជាក់ស្ដែង។"],
         ["You do your best work when you have time to plan before you act.", "អ្នកធ្វើការបានល្អបំផុត ពេលដែលមានពេលគិតគូរ និងរៀបចំផែនការជាមុនសិន។"],
       ),
       section(
         ["Life line: your energy", "ខ្សែជីវិត៖ ថាមពលរបស់អ្នក"],
+        { seen: t("Your life line curves wide around the thumb.", "ខ្សែជីវិតរបស់អ្នកកោងធំជុំវិញគល់មេដៃ។"), meaning: t("You go looking for new experiences.", "អ្នកចូលចិត្តស្វែងរកបទពិសោធន៍ថ្មីៗ។") },
         ["Your life line sweeps wide around the thumb, a classic sign of generous energy and curiosity.", "ខ្សែជីវិតរបស់អ្នកកោងធំទូលាយជុំវិញគល់មេដៃ ដែលជាសញ្ញាបុរាណនៃថាមពលដ៏ពោរពេញ និងចិត្តចង់ដឹងចង់ឃើញ។"],
         ["Rest is part of that energy: plan quiet time the way you plan adventures.", "ការសម្រាកក៏ជាផ្នែកមួយនៃថាមពលនោះដែរ៖ រៀបចំពេលស្ងប់ស្ងាត់ ដូចដែលអ្នករៀបចំដំណើរផ្សងព្រេង។"],
       ),
       section(
         ["Fate line: your path", "ខ្សែវាសនា៖ ផ្លូវរបស់អ្នក"],
+        { seen: t("Your fate line is faint.", "ខ្សែវាសនារបស់អ្នកមើលឃើញស្រាលៗ។"), meaning: t("You choose your own path and change course easily.", "អ្នកជ្រើសរើសផ្លូវដោយខ្លួនឯង ហើយងាយប្ដូរទិសដៅ។") },
         ["A faint fate line suggests a path you shape yourself rather than one set for you.", "ខ្សែវាសនាដែលមើលឃើញស្រាលៗ បង្ហាញថាផ្លូវជីវិតរបស់អ្នក គឺអ្នកជាអ្នកកំណត់ដោយខ្លួនឯង មិនមែនជាផ្លូវដែលគេកំណត់ឱ្យនោះទេ។"],
         ["Changes of direction are a strength for you, not a setback.", "ការប្ដូរទិសដៅគឺជាចំណុចខ្លាំងរបស់អ្នក មិនមែនជាឧបសគ្គនោះទេ។"],
       ),
       {
         heading: t("Money and career: how you earn", "លុយ និងការងារ៖ របៀបដែលអ្នករកប្រាក់"),
+        basis: { seen: t("A faint fate line, a medium head line and a full Venus mount.", "ខ្សែវាសនាស្រាលៗ ខ្សែក្បាលប្រវែងមធ្យម និងភ្នំព្រះសុក្រពេញ។"), meaning: t("You earn best from work you shape yourself, with people who trust you.", "អ្នករកប្រាក់បានល្អបំផុតពីការងារដែលអ្នករៀបចំដោយខ្លួនឯង ជាមួយមនុស្សដែលទុកចិត្តអ្នក។") },
         paragraphs: [
           t(
             "Your self-made fate line and balanced head line point to someone who earns best by building something of their own: a side project, a skill people come back for, or a role where you can shape how the work is done.",

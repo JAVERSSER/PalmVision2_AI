@@ -15,7 +15,7 @@ export function LanguageSwitch({ label }: { label: string }) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={label} className="flex rounded-full border border-white/30 p-0.5">
+    <div role="group" aria-label={label} className="flex rounded-full border border-[#e8b96a]/35 p-0.5">
       {routing.locales.map((l) => (
         <button
           key={l}
@@ -25,7 +25,7 @@ export function LanguageSwitch({ label }: { label: string }) {
           disabled={pending}
           onClick={() => startTransition(() => router.replace(pathname, { locale: l }))}
           className={`min-h-10 min-w-11 rounded-full px-3 text-sm font-semibold transition-colors ${
-            l === locale ? "bg-white text-navy" : "text-white hover:bg-white/10"
+            l === locale ? "bg-[#e8b96a] text-[#0b1530]" : "text-white/80 hover:bg-white/[0.06] hover:text-[#f6e7c8]"
           }`}
         >
           {LABELS[l]}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { useNav } from "./NavLinks";
 
 /** Accessible disclosure menu for small screens. Closes on navigation and Escape. */
 export function MobileMenu({
@@ -13,6 +14,7 @@ export function MobileMenu({
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const items = useNav(links);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -37,17 +39,22 @@ export function MobileMenu({
         </svg>
       </button>
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-16 border-b border-white/10 bg-navy px-5 pb-6 shadow-xl">
+        <div id="mobile-menu" className="absolute inset-x-0 top-16 border-b border-[#e8b96a]/20 bg-[#0b1530] px-5 pb-6 shadow-xl">
           <ul className="flex flex-col py-2">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-xl px-3 text-lg text-white hover:bg-white/10">
+            {items.map((l) => (
+              <li key={l.key}>
+                <Link
+                  href={l.href}
+                  aria-current={l.active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-12 items-center rounded-xl px-3 text-lg hover:bg-white/[0.06] ${l.active ? "bg-[#e8b96a]/15 text-[#f6e7c8]" : "text-white"}`}
+                >
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/palm" onClick={() => setOpen(false)} className="btn-primary w-full">
+          <Link href="/palm" onClick={() => setOpen(false)} className="w-full inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(110deg,#f6e7c8,#e8b96a)] px-6 py-2.5 text-[15px] font-extrabold text-[#0b1530] shadow-[0_6px_20px_-8px_#e8b96a99] transition hover:brightness-105">
             {labels.cta}
           </Link>
         </div>

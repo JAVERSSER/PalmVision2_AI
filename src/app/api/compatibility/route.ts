@@ -2,13 +2,12 @@ import { computeChart } from "@/lib/astro";
 import { chartForPrompt } from "@/lib/chart-summary";
 import { analyzePalm, summarizeCompatibility, writeFullReading } from "@/lib/claude";
 import { palmProblem } from "@/lib/ai-errors";
-import { compatibilityScore } from "@/lib/compat";
+import { compatibilityScore, RELATION_PROMPT } from "@/lib/compat";
 import { palmCompatibility } from "@/lib/compat-palms";
 import { PlaceNotFoundError, resolveBirth } from "@/lib/reading";
 import { canStartReading, consumeReading } from "@/lib/ratelimit";
 import { getClientIp, jsonError } from "@/lib/request";
 import { compatibilityRequestSchema } from "@/lib/schemas";
-import { verifyCaptcha } from "@/lib/turnstile";
 import { readImage } from "@/lib/upload";
 import { SIGN_INFO } from "@/lib/zodiac";
 
@@ -36,10 +35,12 @@ export async function POST(req: Request) {
   if (!parsed.success) return jsonError("invalid_input");
   const input = parsed.data;
   const ip = await getClientIp();
-  if (!(await verifyCaptcha(input.captchaToken, ip))) return jsonError("captcha_failed", 403);
   if (!(await canStartReading(ip))) return jsonError("rate_limited", 429);
 
   const names = { a: input.a.name || null, b: input.b.name || null };
+  const relation = input.relation;
+  const relationship = RELATION_PROMPT[relation];
+  const palmFocus = relation === "love" || relation === "crush" ? "love" : relation === "work" ? "career" : "relationships";
 
   try {
     if (input.mode === "dates") {
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
       }
       const chartA = computeChart(birthA);
       const chartB = computeChart(birthB);
-      const score = compatibilityScore(chartA, chartB);
+      const score = compatibilityScore(chartA, chartB, relation);
       const people = {
         a: { name: names.a, sun: chartA.sun, moon: chartA.moon, element: SIGN_INFO[chartA.sun].element },
         b: { name: names.b, sun: chartB.sun, moon: chartB.moon, element: SIGN_INFO[chartB.sun].element },
@@ -59,14 +60,14 @@ export async function POST(req: Request) {
       if (!(await consumeReading(ip))) return jsonError("rate_limited", 429);
 
       const [summary, reading] = await Promise.all([
-        summarizeCompatibility({ locale: input.locale, data: { ...people, score } }),
+        summarizeCompatibility({ locale: input.locale, data: { relationship, ...people, score } }),
         writeFullReading({
           kind: "COMPATIBILITY",
           locale: input.locale,
-          data: { method: "two birth charts", names, score, personA: chartForPrompt(chartA), personB: chartForPrompt(chartB) },
+          data: { method: "two birth charts", relationship, names, score, personA: chartForPrompt(chartA), personB: chartForPrompt(chartB) },
         }),
       ]);
-      return Response.json({ ok: true, type: "COMPATIBILITY", mode: "dates", score, summary, ...people, reading });
+      return Response.json({ ok: true, type: "COMPATIBILITY", mode: "dates", relation, score, summary, ...people, reading });
     }
 
     // mode === "palms": photos only live in memory for this request.
@@ -74,13 +75,20 @@ export async function POST(req: Request) {
     if ("error" in imgA) return jsonError(imgA.error);
     if ("error" in imgB) return jsonError(imgB.error);
 
-    const analyze = (img: typeof imgA & { base64: string }) =>
-      analyzePalm({ imageBase64: img.base64, mediaType: img.mediaType, hand: "right", focus: "love", locale: input.locale });
-    const [palmA, palmB] = await Promise.all([analyze(imgA), analyze(imgB)]);
+    const optional = async (name: string) => {
+      const img = await readImage(form?.get(name) ?? null);
+      return "error" in img ? null : img;
+    };
+    const analyze = async (img: typeof imgA & { base64: string }, name: "photoA" | "photoB", lines: typeof input.a.lines) =>
+      analyzePalm({
+        crop: await optional(`${name}Crop`),
+        enhanced: await optional(`${name}Enhanced`),
+        lines, imageBase64: img.base64, mediaType: img.mediaType, hand: "right", focus: palmFocus, locale: input.locale });
+    const [palmA, palmB] = await Promise.all([analyze(imgA, "photoA", input.a.lines), analyze(imgB, "photoB", input.b.lines)]);
     const problem = palmProblem(palmA) ?? palmProblem(palmB);
     if (problem) return jsonError(problem, 422);
 
-    const score = palmCompatibility(palmA, palmB);
+    const score = palmCompatibility(palmA, palmB, relation);
     const people = {
       a: { name: names.a, handShape: palmA.handShape.type },
       b: { name: names.b, handShape: palmB.handShape.type },
@@ -90,14 +98,15 @@ export async function POST(req: Request) {
     const [summary, reading] = await Promise.all([
       summarizeCompatibility({
         locale: input.locale,
-        data: { ...people, heartLines: [palmA.lines.heart, palmB.lines.heart], score },
+        data: { relationship, ...people, heartLines: [palmA.lines.heart, palmB.lines.heart], score },
       }),
       writeFullReading({
         kind: "COMPATIBILITY",
         locale: input.locale,
-        focus: "love",
+        focus: palmFocus,
         data: {
           method: "two palms",
+          relationship,
           names,
           score,
           personA: { handShape: palmA.handShape, lines: palmA.lines },
@@ -105,7 +114,7 @@ export async function POST(req: Request) {
         },
       }),
     ]);
-    return Response.json({ ok: true, type: "COMPATIBILITY", mode: "palms", score, summary, ...people, reading });
+    return Response.json({ ok: true, type: "COMPATIBILITY", mode: "palms", relation, score, summary, ...people, reading });
   } catch (err) {
     console.error("Compatibility request failed", err);
     return jsonError("ai_unavailable", 503);

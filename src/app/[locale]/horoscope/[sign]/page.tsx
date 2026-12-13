@@ -1,272 +1,175 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
-import { horoscopeFor } from "@/lib/horoscopes";
-import { HOROSCOPE_RANGE, horoscopeWindow, pickDay, shiftDay } from "@/lib/dates";
-import { skyForDay } from "@/lib/sky";
-import { HoroscopeDatePicker } from "@/components/horoscope/HoroscopeDatePicker";
-import { HoroscopeRatings } from "@/components/horoscope/HoroscopeRatings";
-import { SkyCard, type SkyCardData } from "@/components/horoscope/SkyCard";
-import { DoAvoid } from "@/components/horoscope/DoAvoid";
-import { ShareButtons } from "@/components/horoscope/ShareButtons";
 import { MySignButton } from "@/components/horoscope/MySignButton";
-import { DeeperReadingCta } from "@/components/horoscope/DeeperReadingCta";
-import { FindSign } from "@/components/horoscope/FindSign";
-import { findSignProps } from "@/components/horoscope/find-sign-props";
-import { alternates, localePath, siteUrl } from "@/lib/seo";
-import { isSign, SIGN_INFO, SIGNS, signProfile, TRAIT_KEYS, type Sign } from "@/lib/zodiac";
+import { LessonToc } from "@/components/lessons/LessonToc";
+import { SignQuiz } from "@/components/lessons/SignQuiz";
 import { ZodiacGlyph } from "@/components/art/ZodiacGlyph";
 import { Constellations, SignWheel } from "@/components/art/SignWheel";
-import { SignTabs } from "@/components/home/SignTabs";
 import { signDateRange } from "@/components/home/ZodiacGrid";
+import { lessonBook, quizQuestion } from "@/lib/lessons";
+import { alternates, localePath, siteUrl } from "@/lib/seo";
+import { isSign, SIGN_INFO, SIGNS, signProfile, type Element, type Sign } from "@/lib/zodiac";
+import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
+import { DARK } from "@/components/compat/relations";
 
-// Rendered per request (it reads ?date); the horoscope text itself is cached per day (see lib/horoscopes).
-
-// No pages at build time (no AI call during the build); each sign is rendered on first visit, then cached.
+// Lessons are static text, so every sign page is built ahead of time.
 export function generateStaticParams() {
-  return [];
+  return routing.locales.flatMap((locale) => SIGNS.map((sign) => ({ locale, sign })));
 }
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string; sign: string }>;
-  searchParams: Promise<{ date?: string | string[] }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; sign: string }> }): Promise<Metadata> {
   const { locale, sign } = await params;
   if (!isSign(sign)) return {};
-  const { date } = await searchParams;
-  const card = `${siteUrl()}/api/horoscope-card?sign=${sign}&date=${pickDay(typeof date === "string" ? date : undefined)}`;
   const t = await getTranslations({ locale, namespace: "meta" });
   const z = await getTranslations({ locale, namespace: "zodiac" });
-  const name = z(sign);
+  const title = t("lessonTitle", { sign: z(sign) });
+  const description = t("lessonDescription", { sign: z(sign) });
   return {
-    title: t("horoscopeTitle", { sign: name }),
-    description: t("horoscopeDescription", { sign: name }),
+    title,
+    description,
     alternates: alternates(locale, `/horoscope/${sign}`),
-    openGraph: {
-      title: t("horoscopeTitle", { sign: name }),
-      description: t("horoscopeDescription", { sign: name }),
-      type: "article",
-      images: [{ url: card, width: 1200, height: 630, alt: t("horoscopeTitle", { sign: name }) }],
-    },
-    twitter: { card: "summary_large_image", images: [card] },
+    openGraph: { title, description, type: "article" },
   };
 }
 
-export default async function HoroscopePage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string; sign: string }>;
-  searchParams: Promise<{ date?: string | string[] }>;
-}) {
+const ELEMENT_COLOR: Record<Element, string> = { fire: "#ff7a59", earth: "#8bc34a", air: "#7cc6ff", water: "#4f8dff" };
+/** Fire feeds on air, earth holds water. */
+const SUPPORTS: Record<Element, Element> = { fire: "air", air: "fire", earth: "water", water: "earth" };
+
+function Section({ id, n, title, children }: { id: string; n: number; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-24 ${DARK.panel} sm:p-8`}>
+      <p className="text-[11px] tracking-[1px] text-[#e8b96a] uppercase">{String(n).padStart(2, "0")}</p>
+      <h2 id={`${id}-title`} className="mt-1 text-3xl text-white">
+        {title}
+      </h2>
+      <div className="mt-4 space-y-4 text-[17px] leading-[1.8] text-white/80">{children}</div>
+    </section>
+  );
+}
+
+export default async function SignLessonPage({ params }: { params: Promise<{ locale: string; sign: string }> }) {
   const { locale, sign } = await params;
-  const query = await searchParams;
-  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   if (!isSign(sign)) notFound();
   setRequestLocale(locale);
 
-  const t = await getTranslations("horoscope");
+  const t = await getTranslations("lessons");
   const z = await getTranslations("zodiac");
   const el = await getTranslations("elements");
+  const planets = await getTranslations("planets");
+  const sp = await getTranslations("signPage");
+  const h = await getTranslations("horoscope");
   const meta = await getTranslations("meta");
   const format = await getFormatter();
-  const range = await signDateRange(sign);
-  const win = horoscopeWindow();
-  const day = pickDay(one(query.date));
-  const row = await horoscopeFor(sign, (locale === "km" ? "km" : "en") as Locale, day);
-  const content = row?.content;
-  const name = z(sign);
 
-  const jsonLd = row && content && {
+  const book = lessonBook(locale);
+  const lesson = book.signs[sign];
+  const profile = signProfile(sign);
+  const info = SIGN_INFO[sign];
+  const index = SIGNS.indexOf(sign);
+  const name = z(sign);
+  const names = Object.fromEntries(SIGNS.map((s) => [s, z(s)])) as Record<Sign, string>;
+  const dates = h("dates", await signDateRange(sign));
+  const opposite = SIGNS[(index + 6) % 12];
+  const prev = SIGNS[(index + 11) % 12];
+  const next = SIGNS[(index + 1) % 12];
+  const quality = sp(`modalities.${profile.modality}`);
+  const weekday = format.dateTime(new Date(Date.UTC(2023, 0, 1 + profile.luckyDay)), { weekday: "long", timeZone: "UTC" });
+
+  const facts = [
+    { label: t("facts.symbol"), value: lesson.symbol },
+    { label: t("facts.dates"), value: dates },
+    { label: t("facts.element"), value: el(info.element), dot: ELEMENT_COLOR[info.element] },
+    { label: t("facts.quality"), value: quality },
+    { label: t("facts.ruler"), value: planets(profile.ruler) },
+    { label: t("facts.polarity"), value: sp(`polarities.${profile.polarity}`) },
+    { label: t("facts.opposite"), value: z(opposite), href: `/horoscope/${opposite}` },
+    { label: t("facts.motto"), value: `“${lesson.motto}”` },
+    { label: t("facts.body"), value: lesson.body },
+    { label: t("facts.colors"), value: lesson.colors },
+    { label: t("facts.stone"), value: lesson.stone },
+    { label: t("facts.luckyDay"), value: weekday },
+  ];
+
+  const sections = (["overview", "strengths", "love", "work", "friends", "lesson", "tips", "myth", "matches", "quiz"] as const).map((id) => ({
+    id,
+    label: t(`sections.${id}`),
+  }));
+  const num = (id: (typeof sections)[number]["id"]) => sections.findIndex((s) => s.id === id) + 1;
+
+  const matchReason = (m: Sign) => {
+    const a = info.element;
+    const b = SIGN_INFO[m].element;
+    if (a === b) return t("matchWhy.same");
+    if (SUPPORTS[a] === b) return t("matchWhy.support", { a: el(a), b: el(b) });
+    return t("matchWhy.other");
+  };
+
+  // Quiz: wrong answers come from the other signs' facts.
+  const symbols = SIGNS.map((s) => book.signs[s].symbol);
+  const quiz = [
+    quizQuestion(t("quiz.element", { sign: name }), el(info.element), (["fire", "earth", "air", "water"] as const).map((e) => el(e)), index),
+    quizQuestion(t("quiz.ruler", { sign: name }), planets(profile.ruler), SIGNS.map((s) => planets(signProfile(s).ruler)), index + 1),
+    quizQuestion(t("quiz.symbol", { sign: name }), lesson.symbol, symbols, index + 2),
+    quizQuestion(t("quiz.quality", { sign: name }), quality, (["cardinal", "fixed", "mutable"] as const).map((m) => sp(`modalities.${m}`)), index),
+    quizQuestion(t("quiz.opposite", { sign: name }), z(opposite), SIGNS.filter((s) => s !== sign).map((s) => z(s)), index + 4),
+  ];
+
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: meta("horoscopeTitle", { sign: name }),
-    datePublished: row.date,
+    headline: meta("lessonTitle", { sign: name }),
+    description: lesson.summary,
     inLanguage: locale,
-    articleBody: content.general,
+    articleSection: t("breadcrumb"),
     author: { "@type": "Organization", name: "PalmVision AI" },
     mainEntityOfPage: `${siteUrl()}${localePath(locale, `/horoscope/${sign}`)}`,
   };
 
-  const sp = await getTranslations("signPage");
-  const find = await findSignProps();
-  const planets = await getTranslations("planets");
-  const profile = signProfile(sign);
-  const info = SIGN_INFO[sign];
-  const names = Object.fromEntries(SIGNS.map((s) => [s, z(s)])) as Record<Sign, string>;
-  const utcDay = (d: string) => new Date(`${d}T00:00:00Z`);
-
-  // ── date bar ──
-  const base = `/horoscope/${sign}`;
-  const href = (d: string) => (d === win.current ? base : `${base}?date=${d}`);
-  const isToday = day === win.current;
-  const dayLabel = format.dateTime(utcDay(day), { dateStyle: "full", timeZone: "UTC" });
-  const barHeading = isToday ? sp("todayBar", { date: dayLabel }) : sp(day < win.current ? "pastBar" : "futureBar", { date: dayLabel });
-  // Every readable day, a week back to a week ahead, for the date strip.
-  const stripDays = Array.from({ length: HOROSCOPE_RANGE.back + HOROSCOPE_RANGE.ahead + 1 }, (_, i) => {
-    const d = shiftDay(win.min, i);
-    const at = utcDay(d);
-    return {
-      value: d,
-      href: href(d),
-      weekday: format.dateTime(at, { weekday: "short", timeZone: "UTC" }),
-      day: format.dateTime(at, { day: "numeric", timeZone: "UTC" }),
-      month: format.dateTime(at, { month: "short", timeZone: "UTC" }),
-      isToday: d === win.current,
-    };
-  });
-
-  // ── ratings ──
-  const ratingColors = { love: "#ff6f91", career: "#4aa3ff", health: "#2dd4a8", money: "#f0b44c" };
-  const ratings = content?.ratings
-    ? (Object.keys(ratingColors) as (keyof typeof ratingColors)[]).map((k) => ({
-        key: k,
-        label: sp(`ratings.${k}`),
-        value: content.ratings[k],
-        color: ratingColors[k],
-      }))
-    : null;
-
-  // ── sky ──
-  const daySky = skyForDay(day);
-  const sky: SkyCardData = {
-    title: sp(isToday ? "sky.day" : "sky.dayOther"),
-    subtitle: sp("sky.subtitle"),
-    moon: {
-      elongation: daySky.elongation,
-      headline: sp("sky.moonIn", { sign: z(daySky.moonSign) }),
-      phase: sp(`sky.phases.${daySky.phase}`),
-      lit: sp("sky.lit", { n: daySky.illumination }),
-      ingress: daySky.moonIngress ? sp("sky.ingress", { sign: z(daySky.moonIngress.sign), time: daySky.moonIngress.time }) : null,
-    },
-    retroTitle: sp("sky.retro"),
-    retrogrades: daySky.retrogrades.map((p) => planets(p)),
-    noRetro: sp("sky.noRetro"),
-  };
-  const weekday = format.dateTime(new Date(Date.UTC(2023, 0, 1 + profile.luckyDay)), { weekday: "long", timeZone: "UTC" });
-  const keywords = sp.raw(`kw.${sign}`) as string[];
-  const elementColor = { fire: "#ff7a59", earth: "#8bc34a", air: "#7cc6ff", water: "#4f8dff" }[info.element];
-  const traitColors = { leadership: "#4aa3ff", intellect: "#2dd4a8", wealth: "#f0b44c", love: "#ff6f91" };
-
-  const details = [
-    { label: sp("name"), value: name },
-    { label: sp("dates"), value: t("dates", range) },
-    { label: sp("element"), value: el(info.element), dot: elementColor },
-    { label: sp("ruler"), value: planets(profile.ruler) },
-    { label: sp("modality"), value: sp(`modalities.${profile.modality}`) },
-    { label: sp("polarity"), value: sp(`polarities.${profile.polarity}`) },
-  ];
-
   return (
     <>
-      <div className="bg-[#0b1530] bg-[radial-gradient(ellipse_at_top,#16275a_0%,#0b1530_55%,#070e22_100%)] pb-16 text-white">
+      <div className={`pb-16 ${DARK.page}`}>
         <div className="container-page max-w-7xl pt-10">
-          <h1 className="text-4xl text-white sm:text-5xl">{sp("title", { sign: name })}</h1>
-          <p className="mt-2 text-white/65">{sp("subtitle", { sign: name })}</p>
+          <nav aria-label="Breadcrumb" className="text-sm text-white/55">
+            <Link href="/horoscope" className="hover:text-[#f6e7c8]">
+              {t("breadcrumb")}
+            </Link>
+            <span className="mx-2" aria-hidden="true">
+              ›
+            </span>
+            <span className="text-white/85">{name}</span>
+          </nav>
+          <header className="mt-4 mb-6">
+            <p className="text-[11px] tracking-[1px] text-[#e8b96a] uppercase">{t("lessonOf", { n: index + 1 })}</p>
+            <h1 className="mt-1 text-4xl text-white sm:text-5xl">{sp("title", { sign: name })}</h1>
+            <p className="mt-2 max-w-2xl text-white/65">{lesson.summary}</p>
+          </header>
 
-          <details className="group mt-4 rounded-2xl border border-white/10 bg-white/[0.03] open:bg-white/[0.05]">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-sm font-semibold text-[#f6e7c8] [&::-webkit-details-marker]:hidden">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="6.5" />
-                <path d="M16 16l4.5 4.5" strokeLinecap="round" />
-              </svg>
-              {find.notYours}
-              <svg viewBox="0 0 24 24" className="ml-auto h-4 w-4 text-white/55 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </summary>
-            <div className="px-4 pb-4">
-              <FindSign
-                tone="dark"
-                currentSign={sign}
-                names={find.names}
-                ranges={find.ranges}
-                months={find.months}
-                labels={{ ...find.labels, title: "" }}
-              />
-            </div>
-          </details>
-
-          <HoroscopeDatePicker
-            heading={barHeading}
-            days={stripDays}
-            selected={day}
-            labels={{ pick: sp("datePicker.pick"), today: sp("datePicker.today") }}
-          />
-
-          {ratings && <HoroscopeRatings title={sp("ratings.title")} items={ratings} outOf={(n) => sp("ratings.outOf", { n })} />}
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <MySignButton sign={sign} labels={{ set: sp("mySign.set"), saved: sp("mySign.saved"), remove: sp("mySign.remove") }} />
-            <ShareButtons
-              url={`${siteUrl()}${localePath(locale, base)}?date=${day}`}
-              title={meta("horoscopeTitle", { sign: name })}
-              text={sp("share.text", { sign: name, date: dayLabel })}
-              imageUrl={`/api/horoscope-card?sign=${sign}&date=${day}`}
-              fileName={`${sign}-horoscope-${day}.png`}
-              labels={{
-                share: sp("share.share"),
-                facebook: sp("share.facebook"),
-                telegram: sp("share.telegram"),
-                copy: sp("share.copy"),
-                copied: sp("share.copied"),
-                download: sp("share.download"),
-              }}
-            />
-          </div>
-
-          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2.4fr)]">
-            {/* left: sign profile */}
-            <aside className="rounded-3xl border border-white/10 bg-[#0f1c3d]/80 p-6">
-              <h2 className="text-2xl text-white">{sp("details")}</h2>
-              <dl className="mt-4 space-y-3">
-                {details.map((d) => (
-                  <div key={d.label}>
-                    <dt className="text-xs text-white/55">{d.label}</dt>
+          {/* ── profile + wheel ── */}
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2.4fr)]">
+            <aside className={DARK.panel}>
+              <h2 className="text-2xl text-white">{t("keyFacts")}</h2>
+              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1">
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className="text-xs text-white/55">{f.label}</dt>
                     <dd className="flex items-center gap-2 text-[15px] font-medium text-white">
-                      {d.dot && <span className="h-2.5 w-2.5 rounded-full" style={{ background: d.dot }} />}
-                      {d.value}
+                      {f.dot && <span className="h-2.5 w-2.5 rounded-full" style={{ background: f.dot }} />}
+                      {f.href ? (
+                        <Link href={f.href} className="underline decoration-white/30 underline-offset-4 hover:text-[#f6e7c8] hover:decoration-[#e8b96a]">
+                          {f.value}
+                        </Link>
+                      ) : (
+                        f.value
+                      )}
                     </dd>
                   </div>
                 ))}
               </dl>
-
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <h3 className="text-lg font-semibold text-white">{sp("keywords")}</h3>
-                <ul className="mt-3 space-y-2">
-                  {keywords.map((k) => (
-                    <li key={k} className="flex items-center gap-2.5 text-sm text-white/85">
-                      <span className="h-1.5 w-1.5 rotate-45 bg-[#e8b96a]" />
-                      {k}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <h3 className="text-lg font-semibold text-white">{sp("bestMatch")}</h3>
-                <ul className="mt-3 space-y-2">
-                  {profile.matches.map((m) => (
-                    <li key={m}>
-                      <Link href={`/horoscope/${m}`} className="flex min-h-9 items-center justify-between rounded-lg px-1 text-sm text-white/85 hover:text-[#f6e7c8]">
-                        <span className="flex items-center gap-2.5">
-                          <ZodiacGlyph sign={m} className="h-4 w-4 text-[#e8b96a]" />
-                          {z(m)}
-                        </span>
-                        <span className="text-white/45">{el(SIGN_INFO[m].element)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </aside>
 
-            {/* centre + right */}
             <div className="grid overflow-hidden rounded-3xl border border-white/10 bg-[#0d1838]/80 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
               <div className="relative flex items-center justify-center p-4 sm:p-6">
                 <Constellations className="pointer-events-none absolute inset-0 h-full w-full" />
@@ -279,58 +182,217 @@ export default async function HoroscopePage({
                   className="relative h-auto w-full max-w-[460px]"
                 />
               </div>
-              <div className="border-t border-white/10 bg-[#0b1430]/70 p-5 sm:p-6 md:border-t-0 md:border-l">
-                <SignTabs
-                  tabs={{ overview: sp("tabs.overview"), love: sp("tabs.love"), work: sp("tabs.work"), lucky: sp("tabs.lucky") }}
-                  title={sp("overviewTitle", { sign: name })}
-                  subtitle={sp("overviewSub")}
-                  traits={TRAIT_KEYS.map((k) => ({ label: sp(`traits.${k}`), value: profile.traits[k], color: traitColors[k] }))}
-                  general={content?.general ?? t("notReady")}
-                  love={content?.love ?? t("notReady")}
-                  work={content?.work ?? t("notReady")}
-                  lucky={[
-                    ...(content
-                      ? [
-                          { label: t("lucky"), value: String(content.luckyNumber) },
-                          { label: sp("luckyExtra.color"), value: content.luckyColor.name, swatch: content.luckyColor.hex },
-                          { label: sp("luckyExtra.time"), value: content.luckyTime },
-                          { label: sp("luckyExtra.compatible"), value: z(content.compatibleSign), href: `/horoscope/${content.compatibleSign}` },
-                          { label: t("mood"), value: content.mood },
-                        ]
-                      : []),
-                    { label: sp("luckyDay"), value: weekday },
-                    { label: sp("ruler"), value: planets(profile.ruler) },
-                    { label: sp("bestMatch"), value: profile.matches.map((m) => z(m)).join(" · ") },
-                  ]}
-                />
+              <div className="flex flex-col border-t border-white/10 bg-[#0b1430]/70 p-5 sm:p-6 md:border-t-0 md:border-l">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e8b96a]/15 text-[#e8b96a]">
+                  <ZodiacGlyph sign={sign} className="h-9 w-9" />
+                </span>
+                <p className="mt-4 font-serif text-3xl text-[#e8b96a]">{name}</p>
+                <p className="mt-1 text-[15px] text-white/65">
+                  {lesson.symbol} · {dates}
+                </p>
+                <p className="mt-4 font-serif text-2xl text-[#f6e7c8]">“{lesson.motto}”</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {[
+                    { label: el(info.element), dot: ELEMENT_COLOR[info.element] },
+                    { label: quality },
+                    { label: planets(profile.ruler) },
+                  ].map((chip) => (
+                    <li key={chip.label} className="flex min-h-9 items-center gap-2 rounded-full border border-white/10 bg-[#0b1530] px-3.5 text-sm text-white/85">
+                      {chip.dot && <span className="h-2.5 w-2.5 rounded-full" style={{ background: chip.dot }} />}
+                      {chip.label}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-6">
+                  <MySignButton sign={sign} labels={{ set: sp("mySign.set"), saved: sp("mySign.saved"), remove: sp("mySign.remove") }} />
+                </div>
               </div>
             </div>
           </div>
 
-          {content && (content.dos.length > 0 || content.donts.length > 0) && (
-            <DoAvoid doTitle={sp("doAvoid.do")} avoidTitle={sp("doAvoid.avoid")} dos={content.dos} donts={content.donts} />
-          )}
+          {/* ── lesson ── */}
+          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2.4fr)]">
+            <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
+              <LessonToc title={t("contents")} items={sections} />
+            </aside>
 
-          <SkyCard data={sky} />
+            <article className="space-y-6">
+              <Section id="overview" n={num("overview")} title={t("sections.overview")}>
+                {lesson.overview.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </Section>
 
-          <DeeperReadingCta
-            title={sp("deeper.title", { sign: name })}
-            subtitle={sp("deeper.subtitle")}
-            items={[
-              { href: "/birth-chart", icon: "chart", title: sp("deeper.chart.title"), body: sp("deeper.chart.body"), cta: sp("deeper.chart.cta") },
-              { href: "/palm", icon: "palm", title: sp("deeper.palm.title"), body: sp("deeper.palm.body"), cta: sp("deeper.palm.cta") },
-              {
-                href: "/compatibility",
-                icon: "heart",
-                title: sp("deeper.compat.title"),
-                body: content ? sp("deeper.compat.bodySign", { sign: z(content.compatibleSign) }) : sp("deeper.compat.body"),
-                cta: sp("deeper.compat.cta"),
-              },
-            ]}
-          />
+              <Section id="strengths" n={num("strengths")} title={t("sections.strengths")}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    { title: t("strengths"), items: lesson.strengths, mark: "+", color: "#2dd4a8" },
+                    { title: t("challenges"), items: lesson.challenges, mark: "!", color: "#ff6f91" },
+                  ].map((col) => (
+                    <div key={col.title} className="rounded-2xl border border-white/10 bg-[#0b1530] p-5">
+                      <h3 className="text-base font-semibold" style={{ color: col.color }}>
+                        {col.title}
+                      </h3>
+                      <ul className="mt-3 space-y-2.5">
+                        {col.items.map((item) => (
+                          <li key={item} className="flex gap-3 text-[15px] text-white/85">
+                            <span
+                              className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#0b1530]"
+                              style={{ background: col.color }}
+                            >
+                              {col.mark}
+                            </span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Section>
+
+              <Section id="love" n={num("love")} title={t("sections.love")}>
+                <p>{lesson.love}</p>
+              </Section>
+
+              <Section id="work" n={num("work")} title={t("sections.work")}>
+                <p>{lesson.work}</p>
+                <h3 className="pt-2 text-base font-semibold text-[#e8b96a]">{t("careers", { sign: name })}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {lesson.careers.map((c) => (
+                    <li key={c} className="rounded-full border border-white/10 bg-[#0b1530] px-4 py-1.5 text-[15px] text-white/85">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+
+              <Section id="friends" n={num("friends")} title={t("sections.friends")}>
+                <p>{lesson.friends}</p>
+              </Section>
+
+              <Section id="lesson" n={num("lesson")} title={t("sections.lesson")}>
+                <figure className="rounded-xl border border-[#e8b96a]/40 bg-[#e8b96a]/10 p-5 sm:p-6">
+                  <figcaption className="text-sm text-white/60">{t("lessonIntro", { sign: name })}</figcaption>
+                  <blockquote className="mt-2 font-serif text-2xl leading-snug text-[#f6e7c8]">{lesson.lesson}</blockquote>
+                </figure>
+              </Section>
+
+              <Section id="tips" n={num("tips")} title={t("sections.tips")}>
+                <p>{t("tipsIntro", { sign: name })}</p>
+                <ol className="grid gap-3 sm:grid-cols-2">
+                  {lesson.tips.map((tip, i) => (
+                    <li key={tip} className="flex gap-3 rounded-2xl border border-white/10 bg-[#0b1530] p-4 text-[15px] text-white/85">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e8b96a]/15 text-sm font-semibold text-[#e8b96a]">
+                        {i + 1}
+                      </span>
+                      {tip}
+                    </li>
+                  ))}
+                </ol>
+              </Section>
+
+              <Section id="myth" n={num("myth")} title={t("sections.myth")}>
+                <p>{lesson.myth}</p>
+              </Section>
+
+              <Section id="matches" n={num("matches")} title={t("sections.matches")}>
+                <p>{t("matchesIntro", { sign: name })}</p>
+                <ul className="grid gap-3 sm:grid-cols-3">
+                  {profile.matches.map((m) => (
+                    <li key={m}>
+                      <Link
+                        href={`/horoscope/${m}`}
+                        className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#0b1530] p-4 transition-colors hover:border-[#e8b96a]/60"
+                      >
+                        <span className="flex items-center gap-3">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8b96a]/15 text-[#e8b96a]">
+                            <ZodiacGlyph sign={m} className="h-6 w-6" />
+                          </span>
+                          <span className="text-lg font-semibold text-[#f6e7c8]">{z(m)}</span>
+                        </span>
+                        <span className="mt-2 text-sm text-white/65">{matchReason(m)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="rounded-xl border border-white/10 bg-[#0b1530] p-4 text-[15px] text-white/75">
+                  {t("oppositeNote", { sign: name, opposite: z(opposite) })}
+                </p>
+              </Section>
+
+              <Section id="quiz" n={num("quiz")} title={t("sections.quiz")}>
+                <p>{t("quizIntro")}</p>
+                <SignQuiz
+                  questions={quiz}
+                  labels={{
+                    check: t("quiz.check"),
+                    correct: t("quiz.correct"),
+                    wrong: t("quiz.wrong"),
+                    score: t.raw("quiz.score") as string,
+                    retry: t("quiz.retry"),
+                    pickAll: t("quiz.pickAll"),
+                  }}
+                />
+              </Section>
+
+              <p className="text-[11px] leading-relaxed text-white/55">{t("disclaimer")}</p>
+            </article>
+          </div>
+
+          {/* ── prev / next ── */}
+          <nav aria-label={t("allLessons")} className="mt-10">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                { s: prev, label: t("prev"), align: "" },
+                { s: next, label: t("next"), align: "sm:flex-row-reverse sm:text-right" },
+              ].map(({ s, label, align }) => (
+                <Link
+                  key={label}
+                  href={`/horoscope/${s}`}
+                  className={`flex items-center gap-4 ${DARK.panel} transition-colors hover:border-[#e8b96a]/60 ${align}`}
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8b96a]/15 text-[#e8b96a]">
+                    <ZodiacGlyph sign={s} className="h-7 w-7" />
+                  </span>
+                  <span>
+                    <span className="block text-[11px] tracking-[1px] text-white/55 uppercase">{label}</span>
+                    <span className="block text-lg font-semibold text-[#f6e7c8]">{z(s)}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className={`mt-6 ${DARK.panel}`}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl text-white">{t("otherSigns")}</h2>
+                <Link href="/horoscope" className="text-sm font-semibold text-[#f6e7c8] underline underline-offset-4">
+                  {t("allLessons")}
+                </Link>
+              </div>
+              <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-12">
+                {SIGNS.map((s) => (
+                  <li key={s}>
+                    <Link
+                      href={`/horoscope/${s}`}
+                      aria-current={s === sign ? "page" : undefined}
+                      className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center text-xs transition-colors ${
+                        s === sign
+                          ? "border-[#e8b96a]/60 bg-[#e8b96a]/10 text-[#f6e7c8]"
+                          : "border-transparent text-white/75 hover:border-white/10 hover:text-[#f6e7c8]"
+                      }`}
+                    >
+                      <ZodiacGlyph sign={s} className="h-6 w-6 text-[#e8b96a]" />
+                      {z(s)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
         </div>
       </div>
-      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

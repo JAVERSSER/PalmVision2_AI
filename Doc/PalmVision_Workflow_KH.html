@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PalmVision AI: បច្ចេកវិទ្យា និងដំណើរការ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b1a; --panel:#16132a; --panel2:#1d1936; --line:#2e2852;
+    --text:#ece9f7; --muted:#a39fc0; --gold:#e8c27a; --violet:#a78bfa;
+    --teal:#5eead4; --rose:#f9a8d4; --blue:#7dd3fc; --green:#86efac;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--gold)}
+  header{padding:64px 24px 40px;text-align:center;background:radial-gradient(ellipse at top,#2a2156 0%,var(--bg) 70%)}
+  header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);color:var(--gold)}
+  header p{max-width:720px;margin:12px auto 0;color:var(--muted)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,11,26,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+  nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.9rem}
+  nav a:hover{background:var(--panel2);color:var(--text)}
+  main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+  section{padding-top:56px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:1.9rem;margin:0 0 6px;color:var(--gold)}
+  h2+p.lead{margin-top:0;color:var(--muted)}
+  h3{margin:0 0 6px;font-size:1.05rem}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+  .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin:6px 6px 0 0}
+  .c-web{color:var(--blue)} .c-ai{color:var(--violet)} .c-astro{color:var(--gold)} .c-infra{color:var(--teal)} .c-and{color:var(--green)} .c-ui{color:var(--rose)}
+  .layer-title{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:28px 0 10px}
+
+  /* Architecture diagram */
+  .arch{display:grid;grid-template-columns:1fr 60px 1.25fr 60px 1fr;align-items:stretch;gap:0;margin-top:20px}
+  .zone{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .zone h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .box{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--c,var(--violet));border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .box b{display:block;font-size:.95rem}
+  .box span{color:var(--muted);font-size:.82rem}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.6rem}
+  .arrow small{display:block;font-size:.65rem;color:var(--muted);text-align:center}
+  @media (max-width:860px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:50px}}
+
+  /* Step flow */
+  .flow{counter-reset:step;position:relative;margin-top:20px}
+  .step{position:relative;display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:22px}
+  .step:before{counter-increment:step;content:counter(step);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--s,var(--gold));color:var(--s,var(--gold));font-weight:700;z-index:1}
+  .step:not(:last-child):after{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
+  .step .card{padding:14px 16px}
+  .where{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:#0b0918;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#d8d2ff}
+
+  table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+  td:first-child{white-space:nowrap}
+  .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 8px}
+
+  .seq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem}
+  .seq .to{color:var(--gold)}
+  .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+  ul.clean li{margin:4px 0}
+  /* Workflow diagram */
+  .big4{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:18px;align-items:stretch}
+  .big4 .card{text-align:center;position:relative;margin-right:28px}
+  .big4 .card:not(:last-child):after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.4rem}
+  .big4 .emoji{font-size:2rem;display:block}
+  @media (max-width:760px){.big4{grid-template-columns:1fr 1fr;gap:12px}.big4 .card:after{display:none}}
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:20px;overflow-x:auto}
+  .diagram svg{width:100%;min-width:760px;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+  .legend i{display:inline-block;width:26px;height:0;border-top:2px solid var(--gold);vertical-align:middle;margin-right:6px}
+  .legend i.err{border-top:2px dashed var(--rose)}
+  .legend i.box{width:14px;height:14px;border:2px solid var(--violet);border-radius:3px}
+  .legend i.dia{width:12px;height:12px;border:2px solid var(--teal);transform:rotate(45deg)}
+
+  /* Example */
+  .persona{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#251d4d,#16132a);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+  .persona .avatar{font-size:2.6rem}
+  .ex{display:grid;grid-template-columns:44px 1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+  .ex>div{padding:12px}
+  .ex .n{font-weight:700;color:var(--gold);font-size:1.1rem}
+  .ex .see{color:var(--text)}
+  .ex .behind{color:var(--muted);font-size:.9rem;border-left:1px dashed var(--line)}
+  .ex.head>div{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  @media (max-width:700px){.ex{grid-template-columns:36px 1fr}.ex .behind{grid-column:2;border-left:0;padding-top:0}}
+  .bubble{display:inline-block;background:#2b2250;border:1px solid #4b3f86;border-radius:12px;padding:4px 10px;font-size:.85rem;margin-top:4px}
+  .bubble.bad{background:#3a1d33;border-color:#7a3a62}
+  pre{background:#0b0918;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d8d2ff;margin:8px 0 0}
+  pre .k{color:var(--blue)} pre .s{color:var(--green)} pre .c{color:#6f6a92}
+  .codehead{font-size:.8rem;color:var(--muted);margin-top:14px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px;border-top:1px solid var(--line)}
+
+  /* Khmer */
+  body{font-family:"Kantumruy Pro","Noto Sans Khmer","Khmer Sangam MN","Khmer OS",system-ui,sans-serif;line-height:1.8}
+  h2,header p{font-family:"Kantumruy Pro","Noto Sans Khmer","Khmer Sangam MN",sans-serif}
+  h2{font-weight:600}
+  .layer-title,th,.where,.ex.head>div,.zone h3{letter-spacing:0}
+  nav a.langlink{border:1px solid var(--line);color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PalmVision AI</h1>
+  <p>របៀបដែលគម្រោងនេះដំណើរការ៖ បច្ចេកវិទ្យាដែលប្រើ រចនាសម្ព័ន្ធប្រព័ន្ធ និងដំណើរការមួយជំហានម្តងៗ នៅពីក្រោយការមើលបាតដៃ ផែនទីកំណើត ភាពត្រូវគ្នា និងហោរាសាស្ត្រប្រចាំថ្ងៃ។ មានទាំងគេហទំព័រ (Next.js) និងកម្មវិធី Android (Kotlin) ជាភាសាអង់គ្លេស និងខ្មែរ។</p>
+</header>
+
+<nav>
+  <a href="#diagram">ដ្យាក្រាមដំណើរការ</a>
+  <a href="#example">ឧទាហរណ៍</a>
+  <a href="#stack">បច្ចេកវិទ្យា</a>
+  <a href="#arch">រចនាសម្ព័ន្ធ</a>
+  <a href="#palm">ដំណើរការមើលបាតដៃ</a>
+  <a href="#features">មុខងារផ្សេងៗ</a>
+  <a href="#api">API routes</a>
+  <a href="#android">Android</a>
+  <a href="#safety">សុវត្ថិភាព និងឯកជនភាព</a>
+  <a href="#dev">ការអភិវឌ្ឍ និងដាក់ឱ្យប្រើ</a>
+  <a href="PalmVision_Workflow.html" class="langlink">🌐 English</a>
+</nav>
+
+<main>
+
+<!-- ============ WORKFLOW DIAGRAM ============ -->
+<section id="diagram">
+  <h2>ដ្យាក្រាមដំណើរការ</h2>
+  <p class="lead">សូមចាប់ផ្តើមពីទីនេះ។ ដំបូងជាសេចក្តីសង្ខេប ៣០ វិនាទី បន្ទាប់មកជាដ្យាក្រាមពេញលេញ ដែលបង្ហាញថាអ្នកណាធ្វើជំហាននីមួយៗ។</p>
+
+  <div class="big4">
+    <div class="card"><span class="emoji">📱</span><h3>១. អ្នកប្រើស្កេន</h3><p>បើកទំព័របាតដៃ ហើយបង្ហាញដៃទៅកាមេរ៉ា</p></div>
+    <div class="card"><span class="emoji">🖐️</span><h3>២. ឧបករណ៍ពិនិត្យ</h3><p>ស្វែងរកដៃ និងពិនិត្យរូបថត នៅលើឧបករណ៍ផ្ទាល់</p></div>
+    <div class="card"><span class="emoji">⚙️</span><h3>៣. ម៉ាស៊ីនមេការពារ</h3><p>ពិនិត្យទិន្នន័យ និងចំនួនដែលអាចប្រើបានក្នុងមួយថ្ងៃ</p></div>
+    <div class="card"><span class="emoji">✨</span><h3>៤. Claude អាន</h3><p>មើលបាតដៃ ហើយសរសេរការទស្សន៍ទាយ</p></div>
+    <div class="card"><span class="emoji">📄</span><h3>៥. អ្នកប្រើទទួលលទ្ធផល</h3><p>ខ្សែដៃគូរលើរូបថត ការអានពេញលេញ និង PDF</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">ដំណើរការមើលបាតដៃពេញលេញ (ដ្យាក្រាមតាមជួរឈរ)</h3>
+  <p style="color:var(--muted);margin:0;font-size:.93rem">ជួរឈរនីមួយៗបង្ហាញថា <b>អ្នកណា</b> ជាអ្នកធ្វើការងារ។ សូមតាមលេខពីលើចុះក្រោម។ ព្រួញដាច់ៗពណ៌ផ្កាឈូក គឺជាផ្លូវ «សាកម្តងទៀត»។</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 1000 1170" xmlns="http://www.w3.org/2000/svg" font-family="'Kantumruy Pro','Noto Sans Khmer','Khmer Sangam MN','Khmer OS',system-ui,sans-serif">
+    <defs>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8c27a"/></marker>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f9a8d4"/></marker>
+    </defs>
+
+    <rect x="0"   y="0" width="250" height="1170" fill="#1a1631"/>
+    <rect x="250" y="0" width="250" height="1170" fill="#16132a"/>
+    <rect x="500" y="0" width="250" height="1170" fill="#1a1631"/>
+    <rect x="750" y="0" width="250" height="1170" fill="#16132a"/>
+    <g stroke="#2e2852"><line x1="250" y1="0" x2="250" y2="1170"/><line x1="500" y1="0" x2="500" y2="1170"/><line x1="750" y1="0" x2="750" y2="1170"/></g>
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <rect x="0" y="0" width="1000" height="48" fill="#211b40"/>
+      <text x="125" y="31" fill="#f9a8d4">👤 អ្នកប្រើ</text>
+      <text x="375" y="31" fill="#7dd3fc">📱 កម្មវិធីរុករក / ទូរស័ព្ទ</text>
+      <text x="625" y="31" fill="#5eead4">⚙️ ម៉ាស៊ីនមេ Next.js</text>
+      <text x="875" y="31" fill="#a78bfa">✨ Claude AI</text>
+    </g>
+
+    <g transform="translate(0,50)">
+      <g fill="none" stroke="#e8c27a" stroke-width="2" marker-end="url(#ag)">
+        <path d="M225 70 H375 V132"/>
+        <path d="M375 188 V210"/>
+        <path d="M375 290 V312"/>
+        <path d="M275 340 H125 V402"/>
+        <path d="M225 430 H625 V492"/>
+        <path d="M725 520 H875 V582"/>
+        <path d="M875 638 V700 H715"/>
+        <path d="M625 740 V790 H775"/>
+        <path d="M875 818 V880 H725"/>
+        <path d="M525 880 H375 V942"/>
+        <path d="M275 970 H125 V1032"/>
+        <path d="M225 1050 H525"/>
+        <path d="M525 1072 H225"/>
+      </g>
+      <g fill="none" stroke="#f9a8d4" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)">
+        <path d="M285 250 H125 V98"/>
+        <path d="M535 700 H375 V368"/>
+      </g>
+      <g font-size="12">
+        <text x="205" y="241" text-anchor="middle" fill="#f9a8d4">ទេ → «សូមខិតមកជិត»</text>
+        <text x="385" y="306" fill="#86efac">ត្រូវ</text>
+        <text x="455" y="691" text-anchor="middle" fill="#f9a8d4">ទេ → «ថតម្តងទៀត»</text>
+        <text x="635" y="771" fill="#86efac">ត្រូវ</text>
+        <text x="375" y="1042" text-anchor="middle" fill="#e8c27a">ផ្ញើការអាន</text>
+        <text x="375" y="1090" text-anchor="middle" fill="#e8c27a">ឯកសារ PDF ⬇</text>
+      </g>
+
+      <g font-size="13.5" text-anchor="middle">
+        <rect x="25" y="42" width="200" height="56" rx="10" fill="#1d1936" stroke="#f9a8d4" stroke-width="1.5"/>
+        <text x="125" y="66" fill="#ece9f7" font-weight="600">បើកទំព័របាតដៃ</text>
+        <text x="125" y="86" fill="#a39fc0" font-size="11">បង្ហាញដៃទៅកាមេរ៉ា</text>
+
+        <rect x="275" y="132" width="200" height="56" rx="10" fill="#1d1936" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="375" y="156" fill="#ece9f7" font-weight="600">ស្វែងរកដៃ</text>
+        <text x="375" y="176" fill="#a39fc0" font-size="11">MediaPipe៖ ២១ ចំណុចក្នុងមួយរូប</text>
+
+        <polygon points="375,210 465,250 375,290 285,250" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="375" y="255" fill="#ece9f7" font-weight="600">ដៃត្រឹមត្រូវ?</text>
+
+        <rect x="275" y="312" width="200" height="56" rx="10" fill="#1d1936" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="375" y="336" fill="#ece9f7" font-weight="600">ថតរូបដោយស្វ័យប្រវត្តិ</text>
+        <text x="375" y="356" fill="#a39fc0" font-size="11">ពិនិត្យភាពច្បាស់ ពន្លឺ លុប GPS</text>
+
+        <rect x="25" y="402" width="200" height="56" rx="10" fill="#1d1936" stroke="#f9a8d4" stroke-width="1.5"/>
+        <text x="125" y="426" fill="#ece9f7" font-weight="600">បញ្ជាក់រូបថត</text>
+        <text x="125" y="446" fill="#a39fc0" font-size="11">អេក្រង់ «ពិនិត្យរូបភាព»</text>
+
+        <rect x="525" y="492" width="200" height="56" rx="10" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="516" fill="#ece9f7" font-weight="600">POST /api/palm</text>
+        <text x="625" y="536" fill="#a39fc0" font-size="11">ពិនិត្យ Zod + ដែនកំណត់ប្រចាំថ្ងៃ</text>
+
+        <rect x="775" y="582" width="200" height="56" rx="10" fill="#1d1936" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="875" y="606" fill="#ece9f7" font-weight="600">មើលរូបថត</text>
+        <text x="875" y="626" fill="#a39fc0" font-size="11">បាតដៃ? ច្បាស់? ខ្សែណាខ្លះ?</text>
+
+        <polygon points="625,660 715,700 625,740 535,700" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="705" fill="#ece9f7" font-weight="600">រូបថតប្រើបាន?</text>
+
+        <rect x="775" y="762" width="200" height="56" rx="10" fill="#1d1936" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="875" y="786" fill="#ece9f7" font-weight="600">សរសេរការអានពេញលេញ</text>
+        <text x="875" y="806" fill="#a39fc0" font-size="11">ខ្មែរ ឬអង់គ្លេស ដោយសុវត្ថិភាព</text>
+
+        <rect x="525" y="852" width="200" height="56" rx="10" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="876" fill="#ece9f7" font-weight="600">ផ្ញើលទ្ធផលត្រឡប់ទៅវិញ</text>
+        <text x="625" y="896" fill="#a39fc0" font-size="11">JSON · រូបថតត្រូវបានលុបចោល</text>
+
+        <rect x="275" y="942" width="200" height="56" rx="10" fill="#1d1936" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="375" y="966" fill="#ece9f7" font-weight="600">បង្ហាញលទ្ធផល</text>
+        <text x="375" y="986" fill="#a39fc0" font-size="11">គូរខ្សែដៃ រក្សាទុកក្នុងប្រវត្តិ</text>
+
+        <rect x="25" y="1032" width="200" height="56" rx="10" fill="#1d1936" stroke="#f9a8d4" stroke-width="1.5"/>
+        <text x="125" y="1056" fill="#ece9f7" font-weight="600">អាន និងទាញយក</text>
+        <text x="125" y="1076" fill="#a39fc0" font-size="11">ចុច «ទាញយក PDF» ឬចែករំលែក</text>
+
+        <rect x="525" y="1032" width="200" height="56" rx="10" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="1056" fill="#ece9f7" font-weight="600">POST /api/report-pdf</text>
+        <text x="625" y="1076" fill="#a39fc0" font-size="11">បង្កើតឯកសារ PDF (react-pdf)</text>
+      </g>
+
+      <g font-size="11" font-weight="700" text-anchor="middle" fill="#0d0b1a">
+        <circle cx="27" cy="44" r="11" fill="#e8c27a"/><text x="27" y="48">1</text>
+        <circle cx="277" cy="134" r="11" fill="#e8c27a"/><text x="277" y="138">2</text>
+        <circle cx="300" cy="222" r="11" fill="#e8c27a"/><text x="300" y="226">3</text>
+        <circle cx="277" cy="314" r="11" fill="#e8c27a"/><text x="277" y="318">4</text>
+        <circle cx="27" cy="404" r="11" fill="#e8c27a"/><text x="27" y="408">5</text>
+        <circle cx="527" cy="494" r="11" fill="#e8c27a"/><text x="527" y="498">6</text>
+        <circle cx="777" cy="584" r="11" fill="#e8c27a"/><text x="777" y="588">7</text>
+        <circle cx="550" cy="672" r="11" fill="#e8c27a"/><text x="550" y="676">8</text>
+        <circle cx="777" cy="764" r="11" fill="#e8c27a"/><text x="777" y="768">9</text>
+        <circle cx="527" cy="854" r="11" fill="#e8c27a"/><text x="527" y="858">10</text>
+        <circle cx="277" cy="944" r="11" fill="#e8c27a"/><text x="277" y="948">11</text>
+        <circle cx="27" cy="1034" r="11" fill="#e8c27a"/><text x="27" y="1038">12</text>
+        <circle cx="527" cy="1034" r="11" fill="#e8c27a"/><text x="527" y="1038">13</text>
+      </g>
+    </g>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i></i>ដំណើរការធម្មតា</span>
+    <span><i class="err"></i>មានបញ្ហា → សាកម្តងទៀត</span>
+    <span><i class="box"></i>សកម្មភាព</span>
+    <span><i class="dia"></i>ការសម្រេចចិត្ត (ត្រូវ / ទេ)</span>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE ============ -->
+<section id="example">
+  <h2>ឧទាហរណ៍៖ ការអានបាតដៃមួយ មួយជំហានម្តងៗ</h2>
+  <p class="lead">ជំហានទាំង ១៣ ដូចក្នុងដ្យាក្រាម ដោយតាមដានអ្នកប្រើម្នាក់។ ខាងឆ្វេង៖ អ្វីដែលអ្នកប្រើឃើញ។ ខាងស្តាំ៖ អ្វីដែលកើតឡើងនៅពីក្រោយ។</p>
+
+  <div class="persona">
+    <div class="avatar">🧑‍🎓</div>
+    <div><b>ដារ៉ា</b> ជានិស្សិតនៅភ្នំពេញ ចង់មើលបាតដៃជាភាសាខ្មែរ នៅលើទូរស័ព្ទ។ ដារ៉ាប្រើដៃស្តាំ ហើយមិនបញ្ចូលព័ត៌មានកំណើតទេ។</div>
+  </div>
+
+  <div class="tablewrap" style="margin-top:16px;padding:0">
+    <div class="ex head"><div>#</div><div>អ្វីដែលដារ៉ាឃើញ</div><div class="behind">អ្វីដែលកើតឡើងនៅពីក្រោយ</div></div>
+
+    <div class="ex"><div class="n">១</div>
+      <div class="see">បើក <code>/km/palm</code> ហើយចុច <b>ចាប់ផ្តើមស្កេន</b>។ កាមេរ៉ាបើកឡើង។</div>
+      <div class="behind">Next.js បង្ហាញទំព័រ ហើយ middleware ជ្រើសភាសាខ្មែរពី <code>/km</code>។ ម៉ូដែល MediaPipe ត្រូវបានផ្ទុកពី <code>/public/mediapipe</code>។</div></div>
+
+    <div class="ex"><div class="n">២</div>
+      <div class="see">លើកដៃស្តាំឡើង។ ចំណុចតូចៗលេចឡើងលើម្រាមដៃ។</div>
+      <div class="behind"><code>hand-detector.ts</code> រកឃើញចំណុច ២១ នៅលើរូបភាពនីមួយៗ ហើយដឹងថាជា <b>ដៃស្តាំ</b>។ វីដេអូមិនចេញពីទូរស័ព្ទទេ។</div></div>
+
+    <div class="ex"><div class="n">៣</div>
+      <div class="see">ដៃនៅឆ្ងាយពេក៖<br><span class="bubble bad">សូមខិតមកជិត</span><br>ដារ៉ាខិតដៃមកជិត ហើយសារនោះបាត់ទៅវិញ។</div>
+      <div class="behind">ការពិនិត្យផ្តល់ <code>issue: "move_closer"</code> → ត្រឡប់ទៅជំហានទី ១ (ព្រួញដាច់ៗ)។ បន្ទាប់មក <code>issue: null</code> → បន្តទៅមុខ។</div></div>
+
+    <div class="ex"><div class="n">៤</div>
+      <div class="see">ដៃនៅស្ងៀមមួយភ្លែត ហើយរូបថតត្រូវបានថតដោយស្វ័យប្រវត្តិ។</div>
+      <div class="behind">រូបថតត្រូវបានបង្រួម ពិនិត្យភាពព្រិល និងពន្លឺ ហើយរក្សាទុកជាថ្មី (លុប GPS និង EXIF)។ មានការកាត់យករូបបាតដៃជិតៗ និងរូបដែលកែឱ្យច្បាស់។</div></div>
+
+    <div class="ex"><div class="n">៥</div>
+      <div class="see">ឃើញអេក្រង់ <b>ពិនិត្យរូបភាព</b> ហើយចុច <b>បញ្ជាក់</b>។</div>
+      <div class="behind">ការស្កេនត្រូវបានរក្សាទុកក្នុង localStorage ដូច្នេះបើផ្ទុកទំព័រឡើងវិញ ក៏មិនបាត់ដែរ។</div></div>
+
+    <div class="ex"><div class="n">៦</div>
+      <div class="see">ឃើញចលនាកំពុងផ្ទុក៖ «កំពុងអានបាតដៃរបស់អ្នក…»</div>
+      <div class="behind"><code>POST /api/palm</code>។ Zod៖ ទិន្នន័យត្រឹមត្រូវ ✓។ Upstash៖ IP នេះបានប្រើ ២ ក្នុងចំណោម ១០ ដងសម្រាប់ថ្ងៃនេះ ✓។</div></div>
+
+    <div class="ex"><div class="n">៧</div>
+      <div class="see">(នៅតែកំពុងផ្ទុក)</div>
+      <div class="behind">Claude មើលរូបថត៖ <code>isPalm: true</code>, <code>clearEnough: true</code>។ ឃើញខ្សែបេះដូង ខ្សែក្បាល និងខ្សែជីវិត ប៉ុន្តែ <b>មិនឃើញ</b> ខ្សែវាសនាទេ។</div></div>
+
+    <div class="ex"><div class="n">៨</div>
+      <div class="see">(នៅតែកំពុងផ្ទុក)</div>
+      <div class="behind">រូបថតប្រើបាន → <b>ត្រូវ</b>។ <i>បើរូបព្រិល៖</i> ដារ៉ានឹងឃើញ <span class="bubble bad">រូបថតព្រិលពេក សូមថតម្តងទៀត</span> ហើយការអាននោះ <b>មិនរាប់</b> ចូលក្នុង ១០ ដងប្រចាំថ្ងៃទេ។</div></div>
+
+    <div class="ex"><div class="n">៩</div>
+      <div class="see">(នៅតែកំពុងផ្ទុក)</div>
+      <div class="behind">Claude សរសេរការអានពេញលេញជាភាសាខ្មែរ ផ្តោតលើបុគ្គលិកលក្ខណៈ តាមច្បាប់សុវត្ថិភាព (មិនទស្សន៍ទាយអំពីសុខភាព ឬអាយុជីវិតទេ)។</div></div>
+
+    <div class="ex"><div class="n">១០</div>
+      <div class="see">ការផ្ទុកបានបញ្ចប់។</div>
+      <div class="behind">ម៉ាស៊ីនមេផ្ញើ JSON ដូចខាងក្រោមត្រឡប់មកវិញ។ រូបថតត្រូវបានលុបចេញពី memory គ្មានអ្វីត្រូវបានរក្សាទុកនៅលើម៉ាស៊ីនមេទេ។</div></div>
+
+    <div class="ex"><div class="n">១១</div>
+      <div class="see">ខ្សែដៃត្រូវបានគូរលើរូបថតម្តងមួយៗ (បេះដូង ក្បាល ជីវិត) បន្ទាប់មកមានការយល់ឃើញខ្លីៗ ៣ និងការអានពេញលេញ។</div>
+      <div class="behind">ខ្សែវាសនាត្រូវបានលាក់ ព្រោះ <code>visible.fate = false</code>។ ការអាននេះត្រូវបានបន្ថែមទៅក្នុងប្រវត្តិនៅក្នុងកម្មវិធីរុករក។</div></div>
+
+    <div class="ex"><div class="n">១២</div>
+      <div class="see">ចុច <b>ទាញយក PDF</b>។</div>
+      <div class="behind">ការអានត្រូវបានផ្ញើទៅ <code>/api/report-pdf</code> (ដែនកំណត់៖ ៣០ PDF ក្នុងមួយម៉ោង)។</div></div>
+
+    <div class="ex" style="border-bottom:0"><div class="n">១៣</div>
+      <div class="see">ឯកសារ PDF ជាភាសាខ្មែរត្រូវបានរក្សាទុកក្នុងទូរស័ព្ទ។ 🎉</div>
+      <div class="behind"><code>pdf.tsx</code> រៀបអក្សរខ្មែរម្តងមួយពាក្យ ដើម្បីឱ្យចុះបន្ទាត់បានត្រឹមត្រូវ រួចផ្ញើឯកសារត្រឡប់មកវិញ។</div></div>
+  </div>
+
+  <h3 style="margin-top:34px">ទិន្នន័យដែលទូរស័ព្ទរបស់ដារ៉ាផ្ញើ និងទទួល</h3>
+  <p style="color:var(--muted);margin:0;font-size:.93rem">បង្ហាញដោយសង្ខេប។ ឈ្មោះ field នៅតែជាភាសាអង់គ្លេសដូចក្នុងកូដ ហើយអត្ថបទជាឧទាហរណ៍ប៉ុណ្ណោះ។</p>
+
+  <div class="two">
+    <div>
+      <div class="codehead">① សំណើ (Request)៖ ជំហានទី ៦ (multipart form)</div>
+<pre><span class="c">POST /api/palm</span>
+
+<span class="k">data</span>  = {
+  <span class="k">"locale"</span>: <span class="s">"km"</span>,
+  <span class="k">"hand"</span>:   <span class="s">"right"</span>,
+  <span class="k">"focus"</span>:  <span class="s">"personality"</span>,
+  <span class="k">"birth"</span>:  null,
+  <span class="k">"lines"</span>:  { <span class="c">/* ខ្សែដៃដែលគូរនៅលើទូរស័ព្ទ */</span> }
+}
+<span class="k">photo</span>         = palm.jpg
+<span class="k">photoCrop</span>     = palm-crop.jpg
+<span class="k">photoEnhanced</span> = palm-enhanced.jpg</pre>
+
+      <div class="codehead">③ ឧទាហរណ៍កំហុស (Error)</div>
+<pre><span class="c">// 422: មិនអាចអានរូបថតបាន (ជំហានទី ៨ = ទេ)</span>
+{ <span class="k">"ok"</span>: false, <span class="k">"error"</span>: <span class="s">"too_blurry"</span> }
+
+<span class="c">// 429: បានប្រើគ្រប់ ១០ ដងសម្រាប់ថ្ងៃនេះហើយ</span>
+{ <span class="k">"ok"</span>: false, <span class="k">"error"</span>: <span class="s">"rate_limited"</span> }
+
+<span class="c">// 503: Claude មិនអាចប្រើបានបណ្តោះអាសន្ន</span>
+{ <span class="k">"ok"</span>: false, <span class="k">"error"</span>: <span class="s">"ai_unavailable"</span> }</pre>
+    </div>
+    <div>
+      <div class="codehead">② ចម្លើយជោគជ័យ (Response)៖ ជំហានទី ១០</div>
+<pre>{
+  <span class="k">"ok"</span>: true,
+  <span class="k">"type"</span>: <span class="s">"PALM"</span>,
+  <span class="k">"insights"</span>: {
+    <span class="k">"heart"</span>: <span class="s">"អ្នកបង្ហាញការយកចិត្តទុកដាក់តាមរយៈទង្វើ…"</span>,
+    <span class="k">"head"</span>:  <span class="s">"អ្នកគិតឱ្យបានល្អិតល្អន់មុននឹងធ្វើ…"</span>,
+    <span class="k">"life"</span>:  <span class="s">"អ្នកទទួលយកការផ្លាស់ប្តូរដោយស្ងប់…"</span>
+  },
+  <span class="k">"visible"</span>: { <span class="k">"heart"</span>: true, <span class="k">"head"</span>: true,
+               <span class="k">"life"</span>: true,  <span class="k">"fate"</span>: false },
+  <span class="k">"reading"</span>: {
+    <span class="k">"title"</span>: <span class="s">"បាតដៃរបស់អ្នក៖ អ្នករៀបផែនការដែលយកចិត្តទុកដាក់"</span>,
+    <span class="k">"intro"</span>: <span class="s">"…"</span>,
+    <span class="k">"highlights"</span>: [<span class="s">"…"</span>, <span class="s">"…"</span>, <span class="s">"…"</span>],
+    <span class="k">"sections"</span>: [{
+      <span class="k">"heading"</span>: <span class="s">"ខ្សែបេះដូង"</span>,
+      <span class="k">"basis"</span>: {
+        <span class="k">"seen"</span>:    <span class="s">"ខ្សែវែង កោងឡើងទៅម្រាមចង្អុល"</span>,
+        <span class="k">"meaning"</span>: <span class="s">"អ្នកបង្ហាញសេចក្តីស្រឡាញ់ដោយទង្វើ ច្រើនជាងពាក្យសម្តី។"</span>
+      },
+      <span class="k">"paragraphs"</span>: [<span class="s">"…"</span>]
+    }],
+    <span class="k">"reflectionQuestions"</span>: [<span class="s">"…"</span>, <span class="s">"…"</span>, <span class="s">"…"</span>],
+    <span class="k">"closing"</span>: <span class="s">"…"</span>
+  }
+}</pre>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px">ឧទាហរណ៍ខ្លីៗផ្សេងទៀត</h3>
+  <div class="grid" style="margin-top:12px">
+    <div class="card">
+      <h3 style="color:var(--gold)">🌟 ផែនទីកំណើត (គ្មាន AI)</h3>
+      <p><b>ទិន្នន័យចូល៖</b> ថ្ងៃទី ១៤ ខែឧសភា ឆ្នាំ ១៩៩៩ ម៉ោង ០៨:៣០ ភ្នំពេញ</p>
+      <div class="seq"><span class="pill">ទីក្រុង → រយៈទទឹង/បណ្តោយ</span><span class="to">→</span><span class="pill">Swiss Ephemeris</span><span class="to">→</span><span class="pill">កង់ផែនទីកំណើត</span></div>
+      <p><b>លទ្ធផល៖</b> ព្រះអាទិត្យនៅរាសីឧសភ ព្រមទាំងព្រះចន្ទ លគ្នា ភពនានា និងផ្ទះទាំង ១២ លើកង់ផែនទីកំណើត។ ជាការគណនាសុទ្ធ ដូច្នេះលឿនស្ទើរតែភ្លាមៗ និងមិនអស់ថ្លៃ។</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--violet)">🔮 ហោរាសាស្ត្រប្រចាំថ្ងៃ (cache)</h3>
+      <p><b>ម៉ោង ០៧:០០៖</b> អ្នកចូលមើលដំបូងគេនៃថ្ងៃ បើករាសីមេស → រង់ចាំពីរបីវិនាទី ខណៈ Claude សរសេរទាំង ១២ រាសី។</p>
+      <p><b>ម៉ោង ០៧:០៥៖</b> អ្នកបន្ទាប់បើករាសីសីហ៍ → បង្ហាញភ្លាមៗពី cache មិនចាំបាច់ហៅ AI ទេ។</p>
+      <p><b>ថ្ងៃស្អែក៖</b> កាលបរិច្ឆេទថ្មី = cache key ថ្មី = ហោរាសាស្ត្រថ្មី។</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--rose)">💞 ភាពត្រូវគ្នា</h3>
+      <p><b>ទិន្នន័យចូល៖</b> ថ្ងៃកំណើតរបស់មនុស្សពីរនាក់ (ឬរូបបាតដៃពីរ) ទំនាក់ទំនង «ស្នេហា»។</p>
+      <div class="seq"><span class="pill">ផែនទី ២</span><span class="to">→</span><span class="pill">ពិន្ទុ</span><span class="to">→</span><span class="pill">សេចក្តីសង្ខេបពី Claude</span></div>
+      <p><b>លទ្ធផល៖</b> ពិន្ទុភាពត្រូវគ្នា សេចក្តីសង្ខេប និង PDF។</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green)">🤖 ស្កេនដូចគ្នានៅលើ Android</h3>
+      <p>កម្មវិធីធ្វើជំហាន ១–៥ នៅលើទូរស័ព្ទ (CameraX + MediaPipe) រួចហៅ <code>/api/palm</code> <b>ដដែល</b> ដោយប្រើ OkHttp។ ជំហាន ៦–១០ ដូចគ្នាទាំងស្រុង។ ប្រវត្តិត្រូវបានរក្សាទុកនៅលើទូរស័ព្ទ (រហូតដល់ ៣០)។</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <h2>បច្ចេកវិទ្យាដែលប្រើ</h2>
+  <p class="lead">អ្វីៗទាំងអស់ដែលគម្រោងនេះប្រើ ដោយបែងចែកតាមស្រទាប់។</p>
+
+  <div class="layer-title c-web">Frontend និង Framework</div>
+  <div class="grid">
+    <div class="card"><h3>Next.js 15 (App Router)</h3><p>ទំព័រ ការបង្ហាញពីម៉ាស៊ីនមេ និង API route ទាំងអស់នៅក្នុងគម្រោងតែមួយ។ API ដំណើរការលើ Node.js។</p><span class="tag c-web">framework</span></div>
+    <div class="card"><h3>React 19 + TypeScript</h3><p>UI ទាំងអស់ (ម៉ាស៊ីនស្កេន លទ្ធផល ទម្រង់ ផែនទី) ជា React component ដែលមាន type ច្បាស់លាស់។</p><span class="tag c-web">UI</span></div>
+    <div class="card"><h3>Tailwind CSS 4</h3><p>រចនាម៉ូដតាមរយៈ PostCSS។ ពុម្ពអក្សរ៖ Figtree, Instrument Serif, Kantumruy Pro / Noto Sans Khmer។</p><span class="tag c-ui">រចនាម៉ូដ</span></div>
+    <div class="card"><h3>next-intl</h3><p>អង់គ្លេសនៅ <code>/</code> និងខ្មែរនៅ <code>/km</code>។ Middleware ស្គាល់ភាសា ហើយអត្ថបទទាំងអស់នៅក្នុង <code>messages/en.json</code> និង <code>km.json</code>។</p><span class="tag c-ui">ពហុភាសា</span></div>
+  </div>
+
+  <div class="layer-title c-ai">AI និង Computer Vision</div>
+  <div class="grid">
+    <div class="card"><h3>MediaPipe Hand Landmarker</h3><p>ដំណើរការក្នុងកម្មវិធីរុករក (WASM)។ រកចំណុចដៃ ២១ ពីកាមេរ៉ាផ្ទាល់ ពិនិត្យថាដៃលាតចេញ នៅជិតល្មម និងជាដៃខាងណា។ គ្មានរូបភាពណាចេញពីឧបករណ៍ទេ។</p><span class="tag c-ai">លើឧបករណ៍</span></div>
+    <div class="card"><h3>Claude API (Anthropic SDK)</h3><p>ម៉ូដែល <code>claude-opus-5-5</code>។ វិភាគរូបបាតដៃ រួចសរសេរការអានពេញលេញ ហោរាសាស្ត្រ ភាពត្រូវគ្នា និងការបកប្រែ។</p><span class="tag c-ai">ម៉ាស៊ីនមេ</span></div>
+    <div class="card"><h3>Zod structured outputs</h3><p>ចម្លើយ AI ទាំងអស់ត្រូវតែត្រូវនឹង Zod schema ដូច្នេះទម្រង់ JSON តែងតែត្រឹមត្រូវ។ ក៏ប្រើពិនិត្យរាល់សំណើ API ផងដែរ។</p><span class="tag c-ai">ផ្ទៀងផ្ទាត់</span></div>
+    <div class="card"><h3>ការរៀបចំរូបភាព</h3><p>heic2any បំលែងរូបពី iPhone។ កម្មវិធីរុករករក្សាទុករូបជាថ្មី (លុប EXIF/GPS) ពិនិត្យភាពព្រិល និងពន្លឺ ហើយកាត់យកបាតដៃ។</p><span class="tag c-ai">កម្មវិធីរុករក</span></div>
+  </div>
+
+  <div class="layer-title c-astro">ហោរាសាស្ត្រ និងឯកសារ</div>
+  <div class="grid">
+    <div class="card"><h3>Swiss Ephemeris (sweph)</h3><p>ទីតាំងភពយ៉ាងជាក់លាក់ រាសី និងផ្ទះ សម្រាប់ផែនទីកំណើត។ ប្រើ Moshier ephemeris ដែលមានស្រាប់ ដូច្នេះមិនត្រូវការឯកសារទិន្នន័យបន្ថែម។</p><span class="tag c-astro">តារាសាស្ត្រ</span></div>
+    <div class="card"><h3>Luxon + momentkh</h3><p>តំបន់ម៉ោង និងកាលបរិច្ឆេទ (Asia/Phnom_Penh) ព្រមទាំងប្រតិទិនចន្ទគតិខ្មែរ សម្រាប់រាសីខ្មែរ។</p><span class="tag c-astro">កាលបរិច្ឆេទ</span></div>
+    <div class="card"><h3>បញ្ជីទីកន្លែងកម្ពុជា</h3><p>ខេត្ត-រាជធានីទាំង ២៥ ជាមួយកូអរដោនេ សម្រាប់ស្វែងរកទីកន្លែងកំណើត។ មិនប្រើ API ខាងក្រៅទេ។</p><span class="tag c-astro">ទិន្នន័យ</span></div>
+    <div class="card"><h3>@react-pdf/renderer</h3><p>បង្កើតរបាយការណ៍ PDF សម្រាប់ទាញយក ដោយរៀបអក្សរខ្មែរម្តងមួយពាក្យ ដើម្បីឱ្យចុះបន្ទាត់បានត្រឹមត្រូវ។</p><span class="tag c-astro">PDF</span></div>
+  </div>
+
+  <div class="layer-title c-infra">ហេដ្ឋារចនាសម្ព័ន្ធ</div>
+  <div class="grid">
+    <div class="card"><h3>Vercel</h3><p>ការបង្ហោះគេហទំព័រ និង serverless functions (រហូតដល់ ៣០០ វិនាទី សម្រាប់ការអានដែលចំណាយពេលយូរ)។</p><span class="tag c-infra">hosting</span></div>
+    <div class="card"><h3>Upstash Redis</h3><p>កំណត់ចំនួនប្រើតាម IP៖ ១០ ការអាន/ថ្ងៃ ៣០ PDF/ម៉ោង ៦០ ការស្វែងរកទីក្រុង/នាទី។</p><span class="tag c-infra">rate limit</span></div>
+    <div class="card"><h3>Next.js data cache</h3><p>ហោរាសាស្ត្រប្រចាំថ្ងៃត្រូវបានបង្កើតម្តងក្នុងមួយថ្ងៃ សម្រាប់ភាសានីមួយៗ ហើយរក្សាទុកក្នុង cache។ គ្មាន database ទេ។</p><span class="tag c-infra">cache</span></div>
+    <div class="card"><h3>ឃ្លាំងផ្ទុកក្នុងកម្មវិធីរុករក</h3><p>ប្រវត្តិការអាន និងការស្កេនដែលកំពុងធ្វើ ត្រូវបានរក្សាទុកនៅក្នុងកម្មវិធីរុករករបស់អ្នកប្រើផ្ទាល់ (localStorage)។</p><span class="tag c-infra">client</span></div>
+  </div>
+
+  <div class="layer-title c-and">ទូរស័ព្ទ</div>
+  <div class="grid">
+    <div class="card"><h3>Kotlin + Jetpack Compose</h3><p>កម្មវិធី Android ពិតប្រាកដ ដែលមានរចនា និងជំហានស្កេនដូចគេហទំព័រ។</p><span class="tag c-and">Android</span></div>
+    <div class="card"><h3>CameraX + MediaPipe (Android)</h3><p>កាមេរ៉ាផ្ទាល់ ថតស្វ័យប្រវត្តិ និងស្គាល់ដៃឆ្វេង/ស្តាំនៅលើទូរស័ព្ទ។</p><span class="tag c-and">vision</span></div>
+    <div class="card"><h3>OkHttp</h3><p>ផ្ញើការស្កេនទៅ <code>/api/palm</code> របស់គេហទំព័រ ដូច្នេះ Claude API key មិនដែលនៅក្នុងកម្មវិធីទេ។</p><span class="tag c-and">បណ្តាញ</span></div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="arch">
+  <h2>រចនាសម្ព័ន្ធប្រព័ន្ធ</h2>
+  <p class="lead">មានបីផ្នែក៖ ឧបករណ៍អ្នកប្រើ ម៉ាស៊ីនមេ Next.js និងសេវាខាងក្រៅ។ គ្មាន database ទេ៖ គ្មានព័ត៌មានអ្នកប្រើណាត្រូវបានរក្សាទុកនៅលើម៉ាស៊ីនមេ។</p>
+
+  <div class="arch">
+    <div class="zone">
+      <h3>Client (ឧបករណ៍)</h3>
+      <div class="box" style="--c:var(--blue)"><b>កម្មវិធីរុករក</b><span>ទំព័រ React, EN / KM</span></div>
+      <div class="box" style="--c:var(--green)"><b>កម្មវិធី Android</b><span>Kotlin, Compose, CameraX</span></div>
+      <div class="box" style="--c:var(--violet)"><b>MediaPipe ស្គាល់ដៃ</b><span>២១ ចំណុច នៅលើឧបករណ៍</span></div>
+      <div class="box" style="--c:var(--rose)"><b>ពិនិត្យរូបថត</b><span>ភាពព្រិល ពន្លឺ កាត់ លុប EXIF</span></div>
+      <div class="box" style="--c:var(--teal)"><b>localStorage</b><span>ប្រវត្តិ ការស្កេនកំពុងធ្វើ</span></div>
+    </div>
+    <div class="arrow"><div>⇄<small>HTTPS<br>JSON / form</small></div></div>
+    <div class="zone">
+      <h3>ម៉ាស៊ីនមេ Next.js (Vercel)</h3>
+      <div class="box" style="--c:var(--blue)"><b>Middleware</b><span>បញ្ជូនតាមភាសា (next-intl)</span></div>
+      <div class="box" style="--c:var(--blue)"><b>API route handlers</b><span>/api/palm, /compatibility, /birth-chart, /report-pdf …</span></div>
+      <div class="box" style="--c:var(--rose)"><b>Zod + កំណត់ចំនួនតាម IP</b><span>schemas.ts, ratelimit.ts</span></div>
+      <div class="box" style="--c:var(--gold)"><b>ម៉ាស៊ីនគណនាហោរាសាស្ត្រ</b><span>astro.ts (Swiss Ephemeris), places.ts</span></div>
+      <div class="box" style="--c:var(--violet)"><b>ស្រទាប់ AI</b><span>claude.ts៖ prompts ច្បាប់សុវត្ថិភាព schemas</span></div>
+      <div class="box" style="--c:var(--gold)"><b>បង្កើត PDF</b><span>pdf.tsx (react-pdf)</span></div>
+    </div>
+    <div class="arrow"><div>⇄<small>ហៅ<br>API</small></div></div>
+    <div class="zone">
+      <h3>សេវាខាងក្រៅ</h3>
+      <div class="box" style="--c:var(--violet)"><b>Anthropic Claude API</b><span>មើលរូប + សរសេរអត្ថបទ</span></div>
+      <div class="box" style="--c:var(--teal)"><b>Upstash Redis</b><span>រាប់ចំនួនប្រើតែប៉ុណ្ណោះ</span></div>
+      <div class="box" style="--c:var(--teal)"><b>Next.js data cache</b><span>ហោរាសាស្ត្រប្រចាំថ្ងៃ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PALM FLOW ============ -->
+<section id="palm">
+  <h2>ដំណើរការចម្បង៖ ការមើលបាតដៃ</h2>
+  <p class="lead">អ្វីដែលកើតឡើង ចាប់ពីបើកកាមេរ៉ា រហូតដល់ទាញយក PDF។</p>
+
+  <div class="flow">
+    <div class="step" style="--s:var(--blue)"><div class="card">
+      <div class="where c-web">កម្មវិធីរុករក · PalmScanner.tsx</div>
+      <h3>បើកម៉ាស៊ីនស្កេន ហើយជ្រើសប្រភពរូបថត</h3>
+      <p>អ្នកប្រើបើក <code>/palm</code> រួចប្រើកាមេរ៉ាផ្ទាល់ ឬផ្ទុករូបឡើង។ របារវឌ្ឍនភាព ៦ ជំហានណែនាំអ្នកប្រើ។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--violet)"><div class="card">
+      <div class="where c-ai">កម្មវិធីរុករក · hand-detector.ts (MediaPipe)</div>
+      <h3>ស្គាល់ដៃផ្ទាល់ៗ</h3>
+      <p>MediaPipe រកចំណុច ២១ លើរូបភាពនីមួយៗ ហើយផ្តល់ការណែនាំ៖ «សូមខិតមកជិត» «សូមលាតដៃ» «សូមបង្ហាញដៃទាំងមូល»។ ពេលដៃនៅស្ងៀម និងត្រឹមត្រូវ វាថតដោយស្វ័យប្រវត្តិ។ ដៃឆ្វេង/ស្តាំត្រូវបានស្គាល់ដោយស្វ័យប្រវត្តិ។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--rose)"><div class="card">
+      <div class="where c-ui">កម្មវិធីរុករក · image-quality.ts, palm-crop.ts, palm-trace.ts</div>
+      <h3>ពិនិត្យ និងរៀបចំរូបថត</h3>
+      <p>បំលែង HEIC បង្រួមរូប និងរក្សាទុកជាថ្មី (លុប EXIF/GPS) ពិនិត្យភាពព្រិល និងពន្លឺ កាត់យកបាតដៃ និងបង្កើតរូបដែលកែឱ្យច្បាស់។ ខ្សែដៃប្រហាក់ប្រហែលត្រូវបានគូរសម្រាប់ចលនា។ អ្នកប្រើបញ្ជាក់នៅអេក្រង់ «ពិនិត្យរូបភាព»។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--blue)"><div class="card">
+      <div class="where c-web">កម្មវិធីរុករក → ម៉ាស៊ីនមេ · POST /api/palm</div>
+      <h3>ផ្ញើការស្កេន</h3>
+      <p>Multipart form៖ ទិន្នន័យ JSON (ដៃ ការផ្តោត ភាសា ខ្សែដៃដែលបានគូរ) + រូបថត + រូបកាត់ + រូបកែច្បាស់។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--teal)"><div class="card">
+      <div class="where c-infra">ម៉ាស៊ីនមេ · schemas.ts, ratelimit.ts</div>
+      <h3>ផ្ទៀងផ្ទាត់ និងកំណត់ចំនួន</h3>
+      <p>Zod ពិនិត្យទិន្នន័យ Upstash ពិនិត្យថា IP នៅមានចំនួនអានសល់សម្រាប់ថ្ងៃនេះ។ មិនត្រឹមត្រូវ → <code>400</code> ច្រើនពេក → <code>429</code>។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--violet)"><div class="card">
+      <div class="where c-ai">ម៉ាស៊ីនមេ · claude.ts → analyzePalm()</div>
+      <h3>Claude វិភាគរូបថត</h3>
+      <p>Claude មើលរូបថត ហើយផ្តល់ JSON៖ តើជាបាតដៃឬទេ ច្បាស់ឬទេ ខ្សែណាខ្លះមើលឃើញ (បេះដូង ក្បាល ជីវិត វាសនា) និងរូបរាងរបស់វា ព្រមទាំងការយល់ឃើញខ្លីៗ ៣។ រូបមិនល្អផ្តល់កំហុសដែលងាយយល់ (<code>not_a_palm</code>, <code>too_blurry</code>, <code>too_dark</code> …) ហើយមិនរាប់ជាការអានទេ។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--gold)"><div class="card">
+      <div class="where c-astro">ម៉ាស៊ីនមេ · astro.ts (ជម្រើស)</div>
+      <h3>ផែនទីកំណើត (បើមានព័ត៌មានកំណើត)</h3>
+      <p>ទីក្រុងត្រូវបានរកពីបញ្ជីកម្ពុជា ហើយ Swiss Ephemeris គណនាផែនទីកំណើត ដើម្បីបង្កើតការអានរួម បាតដៃ + ហោរាសាស្ត្រ។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--violet)"><div class="card">
+      <div class="where c-ai">ម៉ាស៊ីនមេ · claude.ts → writeFullReading()</div>
+      <h3>សរសេរការអានពេញលេញ</h3>
+      <p>Claude សរសេររបាយការណ៍ពេញលេញជាភាសាអង់គ្លេស ឬខ្មែរ តាមច្បាប់សុវត្ថិភាព និងការណែនាំរចនាប័ទ្មភាសាខ្មែរ ជា JSON ដែលបានពិនិត្យតាម schema។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--blue)"><div class="card">
+      <div class="where c-web">កម្មវិធីរុករក · PalmResult.tsx, PalmLineReveal.tsx</div>
+      <h3>បង្ហាញលទ្ធផល</h3>
+      <p>ខ្សែដៃត្រូវបានគូរលើរូបថតជាចលនា (ខ្សែដែល AI មិនឃើញត្រូវលាក់) បន្តដោយការយល់ឃើញ និងការអានពេញលេញ។ លទ្ធផលត្រូវរក្សាទុកក្នុងប្រវត្តិ។ អ្នកប្រើអាចប្តូរភាសា (តាម <code>/api/translate</code>) ឬចែករំលែកកាត។</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--gold)"><div class="card">
+      <div class="where c-astro">ម៉ាស៊ីនមេ · POST /api/report-pdf → pdf.tsx</div>
+      <h3>ទាញយក PDF</h3>
+      <p>ការអានត្រូវបានផ្ញើត្រឡប់ទៅវិញ បង្កើតជា PDF ដោយ react-pdf ហើយទាញយក។ គ្មានអ្វីត្រូវបានរក្សាទុកនៅលើម៉ាស៊ីនមេទេ។</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ OTHER FEATURES ============ -->
+<section id="features">
+  <h2>មុខងារផ្សេងៗ</h2>
+  <p class="lead">មុខងារនីមួយៗធ្វើតាមលំនាំដូចគ្នា៖ ទម្រង់ → ផ្ទៀងផ្ទាត់ → គណនា → AI (បើត្រូវការ) → បង្ហាញលើទំព័រ។</p>
+
+  <div class="two">
+    <div class="card">
+      <h3 class="c-astro">ផែនទីកំណើត / រាសីខ្មែរ</h3>
+      <div class="seq"><span class="pill">ថ្ងៃ ម៉ោង ទីកន្លែងកំណើត</span><span class="to">→</span><span class="pill">/api/birth-chart/basic</span><span class="to">→</span><span class="pill">Swiss Ephemeris</span><span class="to">→</span><span class="pill">កង់ផែនទី</span></div>
+      <ul class="clean"><li>មិនហៅ AI ទេ៖ គណនាសុទ្ធ។</li><li>ប្រតិទិនចន្ទគតិខ្មែរតាម momentkh។</li></ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--rose)">ភាពត្រូវគ្នា</h3>
+      <div class="seq"><span class="pill">មនុស្សពីរនាក់ (+ បាតដៃ)</span><span class="to">→</span><span class="pill">/api/compatibility</span><span class="to">→</span><span class="pill">ផែនទី ២ + ពិន្ទុ</span><span class="to">→</span><span class="pill">សេចក្តីសង្ខេបពី Claude</span><span class="to">→</span><span class="pill">លទ្ធផល + PDF</span></div>
+      <ul class="clean"><li>ពិន្ទុគណនាក្នុង compat.ts ហើយ Claude សរសេរអត្ថបទ។</li></ul>
+    </div>
+    <div class="card">
+      <h3 class="c-ai">ហោរាសាស្ត្រប្រចាំថ្ងៃ</h3>
+      <div class="seq"><span class="pill">អ្នកចូលដំបូងនៃថ្ងៃ</span><span class="to">→</span><span class="pill">មេឃថ្ងៃនេះ (astro.ts)</span><span class="to">→</span><span class="pill">Claude សរសេរ ១២ រាសី</span><span class="to">→</span><span class="pill">Data cache</span></div>
+      <ul class="clean"><li>កាលបរិច្ឆេទជាផ្នែកនៃ cache key ដូច្នេះថ្ងៃនីមួយៗថ្មីជានិច្ច។</li><li>អ្នកផ្សេងទៀតនៅថ្ងៃនោះទទួលបានភ្លាមៗពី cache។</li></ul>
+    </div>
+    <div class="card">
+      <h3 class="c-infra">ប្រវត្តិ និងការចែករំលែក</h3>
+      <div class="seq"><span class="pill">អានរួចរាល់</span><span class="to">→</span><span class="pill">ប្រវត្តិក្នុង localStorage</span><span class="to">→</span><span class="pill">ទំព័រ /history</span></div>
+      <ul class="clean"><li>កាតចែករំលែកត្រូវបានគូរក្នុងកម្មវិធីរុករក (canvas) ដើម្បីឱ្យអក្សរខ្មែរបង្ហាញត្រឹមត្រូវ។</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ API ============ -->
+<section id="api">
+  <h2>API routes</h2>
+  <p class="lead">ទាំងអស់នៅក្នុង <code>src/app/api/</code>។ គ្រប់ route ផ្ទៀងផ្ទាត់ដោយ Zod និងកំណត់ចំនួនតាម IP។</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Route</th><th>ទិន្នន័យចូល</th><th>មុខងារ</th><th>ប្រើ</th></tr>
+    <tr><td><code>POST /api/palm</code></td><td>រូបថត + JSON</td><td>វិភាគរូប និងការអានបាតដៃពេញលេញ</td><td>Claude, sweph</td></tr>
+    <tr><td><code>POST /api/palm/lines</code></td><td>ចំណុចដៃ + រូបភាព</td><td>AI គូរខ្សែបាតដៃសម្រាប់រូបភាព</td><td>Claude</td></tr>
+    <tr><td><code>POST /api/compatibility</code></td><td>មនុស្សពីរនាក់</td><td>ពិន្ទុ និងសេចក្តីសង្ខេបភាពត្រូវគ្នា</td><td>sweph, Claude</td></tr>
+    <tr><td><code>POST /api/birth-chart/basic</code></td><td>ព័ត៌មានកំណើត</td><td>ផែនទីកំណើតតែប៉ុណ្ណោះ គ្មាន AI</td><td>sweph</td></tr>
+    <tr><td><code>GET /api/places</code></td><td>អត្ថបទស្វែងរក</td><td>ណែនាំទីក្រុងក្នុងកម្ពុជា</td><td>places.ts</td></tr>
+    <tr><td><code>POST /api/translate</code></td><td>ការអាន + ភាសា</td><td>បកប្រែលទ្ធផល EN ⇄ KM</td><td>Claude</td></tr>
+    <tr><td><code>POST /api/report-pdf</code></td><td>ការអាន ប្រភេទ ភាសា</td><td>ផ្តល់ឯកសារ PDF</td><td>react-pdf</td></tr>
+    <tr><td><code>GET /api/horoscope-card</code></td><td>រាសី</td><td>រូបភាពហោរាសាស្ត្រសម្រាប់ចែករំលែក</td><td>next/og</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ ANDROID ============ -->
+<section id="android">
+  <h2>ដំណើរការកម្មវិធី Android</h2>
+  <p class="lead">កម្មវិធីនេះធ្វើតាមម៉ាស៊ីនស្កេនរបស់គេហទំព័រ ហើយប្រើគេហទំព័រជា backend។</p>
+  <div class="seq" style="justify-content:center;margin-top:20px">
+    <span class="pill">កាមេរ៉ាផ្ទាល់ CameraX</span><span class="to">→</span>
+    <span class="pill">MediaPipe ពិនិត្យដៃ</span><span class="to">→</span>
+    <span class="pill">ថតស្វ័យប្រវត្តិ + ពិនិត្យរូប</span><span class="to">→</span>
+    <span class="pill">OkHttp → /api/palm</span><span class="to">→</span>
+    <span class="pill">គូរខ្សែដៃ + លទ្ធផល</span><span class="to">→</span>
+    <span class="pill">ប្រវត្តិលើទូរស័ព្ទ (អតិបរមា ៣០)</span>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h3>PalmViewModel.kt</h3><p>ស្ថានភាពកម្មវិធី៖ ការស្កេន ការអាន ប្រវត្តិ និងកំហុស។</p></div>
+    <div class="card"><h3>ui/</h3><p>ScanScreen, CameraScanner, PalmLineReveal, ResultScreen, HistoryScreen។</p></div>
+    <div class="card"><h3>vision/</h3><p>ស្គាល់ដៃ ពិនិត្យរូបថត និងគូរខ្សែដៃនៅលើទូរស័ព្ទ។</p></div>
+    <div class="card"><h3>data/PalmApi.kt</h3><p>ហៅទៅគេហទំព័រ។ អាសយដ្ឋានម៉ាស៊ីនមេអាចប្តូរបាននៅក្នុងការកំណត់ (Settings)។</p></div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section id="safety">
+  <h2>សុវត្ថិភាព និងឯកជនភាព</h2>
+  <div class="two" style="margin-top:16px">
+    <div class="card">
+      <h3 class="c-ai">ច្បាប់សុវត្ថិភាព AI (នៅក្នុងគ្រប់ prompt)</h3>
+      <ul class="clean">
+        <li>មិនទស្សន៍ទាយអំពីសុខភាព ជំងឺ ការស្លាប់ ឬអាយុជីវិតទេ។</li>
+        <li>មិននិយាយធ្វើឱ្យភ័យខ្លាច អស់សង្ឃឹម ឬបោកបញ្ឆោតទេ។</li>
+        <li>មិនផ្តល់ដំបូន្មានហិរញ្ញវត្ថុ វេជ្ជសាស្ត្រ ឬច្បាប់ទេ។</li>
+        <li>សំនៀងវិជ្ជមាន ជាក់លាក់ និងឱ្យគិតពិចារណា ផ្អែកលើទិន្នន័យរបស់អ្នកប្រើ។</li>
+        <li>មានម៉ូដែលបម្រុងពេលបដិសេធ ហើយចម្លើយត្រូវបានពិនិត្យតាម schema។</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="c-infra">ឯកជនភាពតាំងពីការរចនា</h3>
+      <ul class="clean">
+        <li>គ្មាន database គ្មានគណនី គ្មានអ៊ីមែល គ្មានការបង់ប្រាក់។</li>
+        <li>រូបបាតដៃនៅក្នុង memory របស់ម៉ាស៊ីនមេតែក្នុងរយៈពេលសំណើមួយប៉ុណ្ណោះ។</li>
+        <li>EXIF និង GPS ត្រូវបានលុបក្នុងកម្មវិធីរុករក មុនពេលផ្ទុកឡើង។</li>
+        <li>ការស្គាល់ដៃដំណើរការនៅលើឧបករណ៍។</li>
+        <li>ប្រវត្តិនៅក្នុងកម្មវិធីរុករក ឬទូរស័ព្ទរបស់អ្នកប្រើផ្ទាល់។</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEV ============ -->
+<section id="dev">
+  <h2>ការអភិវឌ្ឍ និងដាក់ឱ្យប្រើ</h2>
+  <div class="flow" style="margin-top:20px">
+    <div class="step" style="--s:var(--blue)"><div class="card"><h3>ដំឡើង</h3><p><code>npm install</code>៖ ក៏ចម្លង MediaPipe WASM និងម៉ូដែលទៅ <code>public/mediapipe</code> ផងដែរ។</p></div></div>
+    <div class="step" style="--s:var(--blue)"><div class="card"><h3>កំណត់រចនាសម្ព័ន្ធ</h3><p>ចម្លង <code>.env.example</code> ទៅ <code>.env.local</code>។ ដាក់ <code>ANTHROPIC_API_KEY</code> ឬ <code>MOCK_AI=1</code> ដើម្បីធ្វើការដោយគ្មាន API key។</p></div></div>
+    <div class="step" style="--s:var(--blue)"><div class="card"><h3>ដំណើរការ</h3><p><code>npm run dev</code> → http://localhost:3000។ Android emulator ភ្ជាប់តាម <code>http://10.0.2.2:3000</code>។</p></div></div>
+    <div class="step" style="--s:var(--gold)"><div class="card"><h3>ពិនិត្យ</h3><p><code>npm run typecheck</code>, <code>npm run lint</code>, <code>npm run pdf:sample</code> (សាកល្បង PDF ខ្មែរ និងអង់គ្លេស)។</p></div></div>
+    <div class="step" style="--s:var(--teal)"><div class="card"><h3>ដាក់ឱ្យប្រើ</h3><p>នាំចូលទៅ Vercel បន្ថែម Upstash Redis ដាក់ <code>ANTHROPIC_API_KEY</code> និង <code>NEXT_PUBLIC_SITE_URL</code>។ <code>npm run build</code> ដំណើរការពេល deploy។</p></div></div>
+    <div class="step" style="--s:var(--green)"><div class="card"><h3>ចេញផ្សាយ Android</h3><p>ប្តូរ <code>DEFAULT_SERVER</code> ក្នុង <code>app/build.gradle.kts</code> ទៅគេហទំព័រ https ពិតប្រាកដ រួច build ក្នុង Android Studio។</p></div></div>
+  </div>
+</section>
+
+</main>
+<footer>PalmVision AI · ទិដ្ឋភាពទូទៅនៃដំណើរការគម្រោង</footer>
+</body>
+</html>

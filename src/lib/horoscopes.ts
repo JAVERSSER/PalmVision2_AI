@@ -48,7 +48,8 @@ const dailySet = unstable_cache(
     return tidy(await writeDailyHoroscopes({ date, locale, sky }));
   },
   ["daily-horoscopes-v3"],
-  { revalidate: 60 * 60 * 26 },
+  // Kept until evicted: a day's sky never changes, so re-writing it would only cost another AI call.
+  { revalidate: false },
 );
 
 export type HoroscopeRow = { date: string; content: HoroscopeContent };

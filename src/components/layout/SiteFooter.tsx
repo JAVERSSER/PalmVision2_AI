@@ -14,14 +14,14 @@ export async function SiteFooter() {
         { href: "/palm", label: nav("palm") },
         { href: "/birth-chart", label: nav("birthChart") },
         { href: "/compatibility", label: nav("compatibility") },
-        { href: "/horoscope/aries", label: nav("zodiac") },
+        { href: "/horoscope", label: nav("zodiac") },
+        { href: "/history", label: nav("history") },
       ],
     },
     {
       title: t("help"),
       links: [
         { href: "/contact", label: t("contact") },
-        { href: "/#faq", label: nav("faq") },
       ],
     },
     {

@@ -93,5 +93,17 @@
   50% { top: 100%; }
 }
 .pv-scan-beam { animation: pv-scan-sweep 1.8s ease-in-out infinite; }
+
+/* Full palm scanner: soft beam travelling down through the palm guide frame. */
+@keyframes pv-beam {
+  0% { opacity: 0; top: -4rem; }
+  10%, 90% { opacity: 1; }
+  100% { opacity: 0; top: 100%; }
+}
+.pv-beam { position: absolute; left: 0; right: 0; animation: pv-beam 3.2s ease-in-out infinite; }
 @keyframes pv-flash { from { opacity: 0.9; } to { opacity: 0; } }
 .pv-flash { animation: pv-flash 350ms ease-out forwards; }
+
+/* Zodiac sign page: clickable wheel sectors. */
+.sw-hit { transition: fill-opacity 150ms; }
+.sw-hit:hover { fill-opacity: 0.08; }

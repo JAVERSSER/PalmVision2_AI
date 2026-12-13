@@ -1,4 +1,5 @@
 import type { PalmAnalysis } from "./ai-schemas";
+import { weightedTotal, type Relation } from "./compat";
 
 /**
  * Compatibility score from two palm analyses. Hand shapes map to the four
@@ -11,12 +12,12 @@ const HARMONY: Record<string, Record<string, number>> = {
   water: { water: 83, earth: 87, air: 62, fire: 60 },
 };
 
-export function palmCompatibility(a: PalmAnalysis, b: PalmAnalysis) {
+export function palmCompatibility(a: PalmAnalysis, b: PalmAnalysis, relation: Relation = "love") {
   const outlook = HARMONY[a.handShape.type][b.handShape.type];
   const sameDepth = a.lines.heart.depth === b.lines.heart.depth ? 8 : 0;
   const sameLength = a.lines.heart.length === b.lines.heart.length ? 6 : 0;
   const emotion = 70 + sameDepth + sameLength;
   const chemistry = a.lines.head.length === b.lines.head.length ? 74 : 82; // differences spark curiosity
-  const total = Math.round(outlook * 0.45 + emotion * 0.35 + chemistry * 0.2);
-  return { total: Math.max(45, Math.min(97, total)), parts: { outlook, emotion, chemistry } };
+  const parts = { outlook, emotion, chemistry };
+  return { total: weightedTotal(parts, relation), parts };
 }

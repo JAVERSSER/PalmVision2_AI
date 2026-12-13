@@ -5,10 +5,9 @@ import { PalmLines } from "@/components/home/PalmLines";
 import { ZodiacGrid } from "@/components/home/ZodiacGrid";
 import { ReportTypes } from "@/components/home/ReportTypes";
 import { FreeChartSection } from "@/components/home/FreeChartSection";
-import { Faq } from "@/components/home/Faq";
 import { ClosingCta } from "@/components/home/ClosingCta";
 
-/** Home: hero → how it works → lines → zodiac → reports → chart form → FAQ → CTA. */
+/** Home: hero → how it works → lines → zodiac → reports → chart form → CTA. */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -20,7 +19,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ZodiacGrid />
       <ReportTypes />
       <FreeChartSection />
-      <Faq />
       <ClosingCta />
     </>
   );

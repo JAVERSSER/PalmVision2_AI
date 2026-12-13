@@ -26,7 +26,8 @@ const requestSchema = z.object({
  * POST /api/palm/lines (multipart: "data" = { width, height, anchors }, "photo" = image)
  *
  * Claude vision locates the heart, head, life and fate lines on the photo, so
- * the browser can draw them where they really are. Returns each line as
+ * the browser can draw them where they really are. The photo is the upright palm crop; "photoEnhanced"
+ * (optional) is its contrast-boosted copy. Returns each line as
  * normalised (0..1) points, or null for a line that isn't visible. Nothing is stored.
  */
 export async function POST(req: Request) {
@@ -47,13 +48,20 @@ export async function POST(req: Request) {
   const image = await readImage(form.get("photo"));
   if ("error" in image) return jsonError(image.error);
 
+  const enhanced = await readImage(form.get("photoEnhanced"));
+
   try {
-    const trace = await locatePalmLines({ imageBase64: image.base64, mediaType: image.mediaType, width, height, anchors });
-    if (!trace) return Response.json({ ok: true, lines: null }); // mock mode
+    const trace = await locatePalmLines({
+      enhanced: "error" in enhanced ? null : enhanced, imageBase64: image.base64, mediaType: image.mediaType, width, height, anchors });
+    if (!trace) return Response.json({ ok: true, side: "unchecked", lines: null, confidence: null }); // mock mode
     const norm = (l: (typeof trace)["heart"]) =>
       l.visible ? l.points.map((p) => ({ x: p.x / width, y: p.y / height })) : null;
+    const sure = (l: (typeof trace)["heart"]) => (l.visible ? l.confidence : "none");
+    if (trace.side !== "palm") return Response.json({ ok: true, side: trace.side, lines: null, confidence: null });
     return Response.json({
       ok: true,
+      side: "palm",
+      confidence: { heart: sure(trace.heart), head: sure(trace.head), life: sure(trace.life), fate: sure(trace.fate) },
       lines: { heart: norm(trace.heart), head: norm(trace.head), life: norm(trace.life), fate: norm(trace.fate) },
     });
   } catch (err) {

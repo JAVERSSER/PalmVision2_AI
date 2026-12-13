@@ -5,7 +5,6 @@ import { palmPromptData, PlaceNotFoundError, resolveBirth } from "@/lib/reading"
 import { canStartReading, consumeReading } from "@/lib/ratelimit";
 import { getClientIp, jsonError } from "@/lib/request";
 import { palmRequestSchema } from "@/lib/schemas";
-import { verifyCaptcha } from "@/lib/turnstile";
 import { readImage } from "@/lib/upload";
 
 // The full reading is written inside this request (the AI may take a few minutes).
@@ -15,8 +14,8 @@ export const runtime = "nodejs";
 /**
  * POST /api/palm (multipart: "data" = JSON fields, "photo" = image)
  *
- * 1. Validate input, verify captcha, check the daily limit.
- * 2. Quick Claude vision analysis. Unusable photos return a friendly error.
+ * 1. Validate input, check the daily limit.
+ * 2. Claude vision analysis. Unusable photos return a friendly error.
  * 3. Write the full reading and return it with three short insights.
  * Nothing is stored: the photo only lives in memory for this request.
  */
@@ -35,11 +34,13 @@ export async function POST(req: Request) {
   const input = parsed.data;
   const ip = await getClientIp();
 
-  if (!(await verifyCaptcha(input.captchaToken, ip))) return jsonError("captcha_failed", 403);
   if (!(await canStartReading(ip))) return jsonError("rate_limited", 429);
 
   const image = await readImage(form.get("photo"));
   if ("error" in image) return jsonError(image.error);
+
+  // Optional palm close-ups: the reading still works without them.
+  const [crop, enhanced] = await Promise.all([readImage(form.get("photoCrop")), readImage(form.get("photoEnhanced"))]);
 
   // Run the AI analysis and the birth-place lookup in parallel.
   const [analysisResult, birthResult] = await Promise.allSettled([
@@ -49,6 +50,9 @@ export async function POST(req: Request) {
       hand: input.hand,
       focus: input.focus,
       locale: input.locale,
+      crop: "error" in crop ? null : crop,
+      enhanced: "error" in enhanced ? null : enhanced,
+      lines: input.lines,
     }),
     input.birth ? resolveBirth(input.birth) : Promise.resolve(null),
   ]);
@@ -76,7 +80,14 @@ export async function POST(req: Request) {
       focus: input.focus,
       data: palmPromptData(input.hand, analysis, birth ? computeChart(birth) : null),
     });
-    return Response.json({ ok: true, type, insights: analysis.insights, reading });
+    const { heart, head, life, fate } = analysis.lines;
+    return Response.json({
+      ok: true,
+      type,
+      insights: analysis.insights,
+      visible: { heart: heart.visible, head: head.visible, life: life.visible, fate: fate.visible },
+      reading,
+    });
   } catch (err) {
     console.error("Palm reading failed", err);
     return jsonError("ai_unavailable", 503);

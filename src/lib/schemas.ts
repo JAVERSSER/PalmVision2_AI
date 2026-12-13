@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { RELATIONS } from "./compat";
 
 /**
  * Request validation shared by the browser forms and the API routes.
@@ -33,8 +34,15 @@ export type BirthFields = z.infer<typeof birthSchema>;
 
 const contact = {
   locale: z.enum(["en", "km"]),
-  captchaToken: z.string().min(1).max(4096),
 };
+
+/** Palm lines traced in the browser, as positions on the upright palm crop. */
+const tracedLine = z.object({
+  status: z.enum(["clear", "uncertain", "none"]),
+  points: z.array(z.object({ x: z.number().min(-1).max(2), y: z.number().min(-1).max(2) })).max(12),
+});
+export const palmLinesSchema = z.object({ heart: tracedLine, head: tracedLine, life: tracedLine, fate: tracedLine });
+export type PalmLinesInput = z.infer<typeof palmLinesSchema>;
 
 /** Palm flow: sent as multipart form-data; "data" holds this JSON, "photo" the image. */
 export const palmRequestSchema = z.object({
@@ -42,6 +50,7 @@ export const palmRequestSchema = z.object({
   hand: z.enum(HANDS),
   focus: z.enum(FOCUSES),
   birth: birthSchema.optional().nullable(),
+  lines: palmLinesSchema.optional().nullable(),
 });
 
 export const birthChartRequestSchema = z.object({
@@ -56,13 +65,15 @@ const person = z.object({
 });
 
 /** Compatibility by birth data ("dates") or by two palm photos ("palms", multipart). */
+const relation = z.enum(RELATIONS).default("love");
 export const compatibilityRequestSchema = z.discriminatedUnion("mode", [
-  z.object({ ...contact, mode: z.literal("dates"), a: person, b: person }),
+  z.object({ ...contact, relation, mode: z.literal("dates"), a: person, b: person }),
   z.object({
     ...contact,
+    relation,
     mode: z.literal("palms"),
-    a: z.object({ name: z.string().trim().max(80).optional() }),
-    b: z.object({ name: z.string().trim().max(80).optional() }),
+    a: z.object({ name: z.string().trim().max(80).optional(), lines: palmLinesSchema.optional().nullable() }),
+    b: z.object({ name: z.string().trim().max(80).optional(), lines: palmLinesSchema.optional().nullable() }),
   }),
 ]);
 
@@ -82,7 +93,7 @@ export const pdfRequestSchema = z.object({
     title: text(200),
     intro: text(2000),
     highlights: z.array(text(300)).max(10),
-    sections: z.array(z.object({ heading: text(200), paragraphs: z.array(text(3000)).max(6) })).max(14),
+    sections: z.array(z.object({ heading: text(200), basis: z.object({ seen: text(600), meaning: text(800) }).nullable().default(null), paragraphs: z.array(text(3000)).max(6) })).max(14),
     reflectionQuestions: z.array(text(400)).max(8),
     closing: text(2000),
   }),

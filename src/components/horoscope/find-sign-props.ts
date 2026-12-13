@@ -30,5 +30,5 @@ export async function findSignProps() {
     cusp: f.raw("cusp") as string,
     cuspCta: f("cuspCta"),
   };
-  return { names, ranges, months, labels, notYours: f("notYours") };
+  return { names, ranges, months, labels };
 }

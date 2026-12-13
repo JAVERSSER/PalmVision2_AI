@@ -30,6 +30,16 @@ export interface HandCheck {
   motion: number;
 }
 
+/** Bone connections between the 21 landmarks, for drawing the hand skeleton. */
+export const HAND_CONNECTIONS: [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [17, 18], [18, 19], [19, 20],
+  [0, 17],
+];
+
 // Landmark indices, see https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
 const WRIST = 0;
 const INDEX_MCP = 5;
@@ -98,6 +108,61 @@ export async function detectHandInImage(image: HTMLCanvasElement): Promise<Point
 
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
+export interface HandChecks {
+  /** Fingertips and wrist are all inside the frame. */
+  inFrame: boolean;
+  /** Hand is big enough for its lines to be readable. */
+  sizeOk: boolean;
+  /** Index to pinky are extended. */
+  open: boolean;
+  /** Palm side of the expected hand faces the camera (true when no hand is expected). */
+  palmFacing: boolean;
+}
+
+/**
+ * Runs every hand check on a set of landmarks (normalised to the frame).
+ * Landmarks alone can't tell palm from back: MediaPipe's handedness label
+ * follows the same 2D geometry as sideOf, so it can't either (tested). The
+ * palm side of still photos is checked by Claude vision instead (palm-trace.ts).
+ */
+export function handChecks(points: Point[], expectedHand: "left" | "right" | null): HandChecks {
+  const xs = points.map((p) => p.x);
+  const ys = points.map((p) => p.y);
+  const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const inFrame = minX >= EDGE_MARGIN && minY >= EDGE_MARGIN && maxX <= 1 - EDGE_MARGIN && maxY <= 1 - EDGE_MARGIN;
+  const sizeOk = Math.max(maxX - minX, maxY - minY) >= MIN_HAND_SIZE;
+
+  const wrist = points[WRIST];
+  const extended = FINGERS.filter(({ pip, tip }) => dist(points[tip], wrist) > dist(points[pip], wrist) * FINGER_EXTENDED).length;
+  const open = extended >= MIN_EXTENDED;
+
+  // Correct hand, palm side: seeing the other side's turn means it's either the
+  // other hand or the back of this hand (see sideOf).
+  const palmFacing = !expectedHand || sideOf(points) === expectedHand;
+  return { inFrame, sizeOk, open, palmFacing };
+}
+
+/**
+ * Which hand this is, assuming its palm faces the camera (as the scanner asks):
+ * in an unmirrored image the turn wrist → index → pinky is clockwise (y down)
+ * for a left palm and counter-clockwise for a right palm. A back of hand
+ * can't be told apart from the other hand's palm this way.
+ */
+export function sideOf(points: Point[]): "left" | "right" {
+  const wrist = points[WRIST], a = points[INDEX_MCP], b = points[PINKY_MCP];
+  const cross = (a.x - wrist.x) * (b.y - wrist.y) - (a.y - wrist.y) * (b.x - wrist.x);
+  return cross > 0 ? "left" : "right";
+}
+
+/** The first failed check, in the order the user should fix them. */
+export function firstIssue(checks: HandChecks): HandIssue | null {
+  if (!checks.inFrame) return "whole_hand";
+  if (!checks.sizeOk) return "move_closer";
+  if (!checks.open) return "open_hand";
+  if (!checks.palmFacing) return "wrong_hand";
+  return null;
+}
+
 /**
  * Detects a hand in an unmirrored frame and says what (if anything) is wrong.
  * `expectedHand` enables the left/right + palm-side check.
@@ -117,33 +182,5 @@ export function checkHand(
   if (prev && prev.length === points.length) {
     motion = points.reduce((sum, p, i) => sum + dist(p, prev[i]), 0) / points.length;
   }
-  const done = (issue: HandIssue | null): HandCheck => ({ issue, points, motion });
-
-  // Whole hand inside the frame (fingertips and wrist not cut off).
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  if (minX < EDGE_MARGIN || minY < EDGE_MARGIN || maxX > 1 - EDGE_MARGIN || maxY > 1 - EDGE_MARGIN) {
-    return done("whole_hand");
-  }
-
-  // Big enough for the lines to be readable.
-  if (Math.max(maxX - minX, maxY - minY) < MIN_HAND_SIZE) return done("move_closer");
-
-  // Fingers open.
-  const wrist = points[WRIST];
-  const extended = FINGERS.filter(({ pip, tip }) => dist(points[tip], wrist) > dist(points[pip], wrist) * FINGER_EXTENDED).length;
-  if (extended < MIN_EXTENDED) return done("open_hand");
-
-  // Correct hand, palm side. In image coordinates (y down) the turn wrist → index → pinky
-  // is clockwise for a left palm and counter-clockwise for a right palm. Seeing
-  // the wrong turn means it's either the other hand or the back of this hand.
-  if (expectedHand) {
-    const a = points[INDEX_MCP], b = points[PINKY_MCP];
-    const cross = (a.x - wrist.x) * (b.y - wrist.y) - (a.y - wrist.y) * (b.x - wrist.x);
-    const looksLeftPalm = cross > 0;
-    if (looksLeftPalm !== (expectedHand === "left")) return done("wrong_hand");
-  }
-
-  return done(null);
+  return { issue: firstIssue(handChecks(points, expectedHand)), points, motion };
 }

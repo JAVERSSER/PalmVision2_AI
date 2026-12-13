@@ -9,7 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "postinstall": "node scripts/copy-mediapipe.mjs",
-    "pdf:sample": "JITI_JSX=1 JITI_ALIAS=\"{\\\"server-only\\\":\\\"$PWD/scripts/server-only-stub.js\\\"}\" jiti scripts/render-sample-pdf.tsx"
+    "pdf:sample": "JITI_JSX=1 JITI_ALIAS=\"{\\\"server-only\\\":\\\"$PWD/scripts/server-only-stub.js\\\"}\" jiti scripts/render-sample-pdf.tsx",
+    "android:content": "jiti scripts/export-android-content.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -17,6 +18,7 @@
     "@react-pdf/renderer": "^4.9.2",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
+    "heic2any": "^0.0.4",
     "luxon": "^3.7.2",
     "next": "^15.5.29",
     "next-intl": "^4.16.3",

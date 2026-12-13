@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { LINE_ORDER, linePath, pointAlong, type PalmLineKey, type PalmLines } from "@/lib/palm-lines";
+import { LINE_ORDER, linePath, pointAlong, type PalmLineConfidence, type PalmLineKey, type PalmLines } from "@/lib/palm-lines";
 
 /** Bright, high-contrast colours that read on any skin tone. */
 export const LINE_COLORS: Record<PalmLineKey, string> = {
@@ -19,6 +19,14 @@ const SCAN_MS = 1100;
 const DRAW_MS = 1050;
 const GAP_MS = 250;
 
+/** Dash pattern (on a path of length 1) that has drawn the share `p` of a dashed line. */
+function dashes(p: number): string {
+  const out: number[] = [];
+  for (let x = 0; x < p; x += 0.09) out.push(Math.min(0.05, p - x), 0.04);
+  out[out.length - 1] = 2;
+  return out.map((n) => n.toFixed(3)).join(" ");
+}
+
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 /**
@@ -29,6 +37,8 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 
  * - `highlight`: only that line is drawn (no scan, no labels); the other lines
  *   stay faint. Drawing starts when the image scrolls into view.
  *
+ * Lines that are only estimated (`confidence` isn't "clear") are dashed.
+ *
  * With `animate` false (or reduced motion) the finished drawing shows straight away.
  */
 export function PalmLineReveal({
@@ -36,19 +46,24 @@ export function PalmLineReveal({
   width,
   height,
   lines,
+  confidence,
   alt,
   animate = true,
   highlight,
   onDone,
+  mirrored = false,
 }: {
   src: string;
   width: number;
   height: number;
   lines: PalmLines;
+  confidence?: PalmLineConfidence | null;
   alt: string;
   animate?: boolean;
   highlight?: PalmLineKey;
   onDone?: () => void;
+  /** Show the photo and its lines mirrored (front-camera photos); labels stay readable. */
+  mirrored?: boolean;
 }) {
   const t = useTranslations("lines");
   const glowId = `pv-glow-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -128,7 +143,7 @@ export function PalmLineReveal({
   return (
     <div ref={boxRef} className="relative h-full w-full">
       {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
-      <img src={src} alt={alt} className="h-full w-full object-cover" />
+      <img src={src} alt={alt} className={`h-full w-full object-cover ${mirrored ? "-scale-x-100" : ""}`} />
       {/* Soft dim so the coloured lines pop; lifts once drawing is done. */}
       <div
         className="pointer-events-none absolute inset-0 bg-navy transition-opacity duration-700"
@@ -146,7 +161,7 @@ export function PalmLineReveal({
       <svg
         viewBox={`0 0 ${width} ${height}`}
         preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className={`pointer-events-none absolute inset-0 h-full w-full ${mirrored ? "-scale-x-100" : ""}`}
         aria-hidden
       >
         <defs>
@@ -168,17 +183,22 @@ export function PalmLineReveal({
           const drawing = p < 1;
           const tip = pointAlong(lines[key], p, width, height);
           const label = pointAlong(lines[key], LABEL_AT[key], width, height);
-          const anchor = label.x < 0.3 ? "start" : label.x > 0.7 ? "end" : "middle";
-          const dash = { pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: 1 - p };
+          // Where the label sits on screen (mirrored photos are flipped left-right).
+          const screenX = mirrored ? 1 - label.x : label.x;
+          const anchor = screenX < 0.3 ? "start" : screenX > 0.7 ? "end" : "middle";
+          const dash =
+            confidence?.[key] === "clear"
+              ? ({ pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: 1 - p, strokeLinecap: "round" } as const)
+              : ({ pathLength: 1, strokeDasharray: dashes(p), strokeLinecap: "butt" } as const);
           const weight = highlight ? 1.4 : 1; // thicker when shown small in a card
           return (
             <g key={key}>
               {/* Dark under-stroke for contrast on light skin. */}
-              <path d={paths[key]} {...dash} fill="none" stroke="#0b1a33" strokeOpacity="0.45" strokeWidth={unit * 1.3 * weight} strokeLinecap="round" />
+              <path d={paths[key]} {...dash} fill="none" stroke="#0b1a33" strokeOpacity="0.45" strokeWidth={unit * 1.3 * weight} />
               {/* Glow. */}
-              <path d={paths[key]} {...dash} fill="none" stroke={color} strokeWidth={unit * 1.6 * weight} strokeLinecap="round" filter={`url(#${glowId})`} />
+              <path d={paths[key]} {...dash} fill="none" stroke={color} strokeWidth={unit * 1.6 * weight} filter={`url(#${glowId})`} />
               {/* Ink. */}
-              <path d={paths[key]} {...dash} fill="none" stroke={color} strokeWidth={unit * 0.6 * weight} strokeLinecap="round" />
+              <path d={paths[key]} {...dash} fill="none" stroke={color} strokeWidth={unit * 0.6 * weight} />
               {drawing && (
                 <g transform={`translate(${tip.x * width} ${tip.y * height})`}>
                   <circle r={unit * 2.2 * weight} fill={color} opacity="0.55" filter={`url(#${glowId})`} />
@@ -187,7 +207,9 @@ export function PalmLineReveal({
               )}
               {!highlight && (
                 <text
-                  x={label.x * width}
+                  // In a mirrored drawing, flip the text back so it reads normally.
+                  transform={mirrored ? "scale(-1 1)" : undefined}
+                  x={(mirrored ? -label.x : label.x) * width}
                   y={label.y * height - unit * 2}
                   textAnchor={anchor}
                   fontSize={unit * 3.6}

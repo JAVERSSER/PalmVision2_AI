@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PalmVision AI: Tech Stack and Workflow</title>
+<style>
+  :root{
+    --bg:#0d0b1a; --panel:#16132a; --panel2:#1d1936; --line:#2e2852;
+    --text:#ece9f7; --muted:#a39fc0; --gold:#e8c27a; --violet:#a78bfa;
+    --teal:#5eead4; --rose:#f9a8d4; --blue:#7dd3fc; --green:#86efac;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--gold)}
+  header{padding:64px 24px 40px;text-align:center;background:radial-gradient(ellipse at top,#2a2156 0%,var(--bg) 70%)}
+  header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);color:var(--gold)}
+  header p{max-width:720px;margin:12px auto 0;color:var(--muted)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,11,26,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+  nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.9rem}
+  nav a:hover{background:var(--panel2);color:var(--text)}
+  main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+  section{padding-top:56px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:1.9rem;margin:0 0 6px;color:var(--gold)}
+  h2+p.lead{margin-top:0;color:var(--muted)}
+  h3{margin:0 0 6px;font-size:1.05rem}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+  .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin:6px 6px 0 0}
+  .c-web{color:var(--blue)} .c-ai{color:var(--violet)} .c-astro{color:var(--gold)} .c-infra{color:var(--teal)} .c-and{color:var(--green)} .c-ui{color:var(--rose)}
+  .layer-title{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:28px 0 10px}
+
+  /* Architecture diagram */
+  .arch{display:grid;grid-template-columns:1fr 60px 1.25fr 60px 1fr;align-items:stretch;gap:0;margin-top:20px}
+  .zone{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .zone h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .box{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--c,var(--violet));border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .box b{display:block;font-size:.95rem}
+  .box span{color:var(--muted);font-size:.82rem}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.6rem}
+  .arrow small{display:block;font-size:.65rem;color:var(--muted);text-align:center}
+  @media (max-width:860px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:50px}}
+
+  /* Step flow */
+  .flow{counter-reset:step;position:relative;margin-top:20px}
+  .step{position:relative;display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:22px}
+  .step:before{counter-increment:step;content:counter(step);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--s,var(--gold));color:var(--s,var(--gold));font-weight:700;z-index:1}
+  .step:not(:last-child):after{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
+  .step .card{padding:14px 16px}
+  .where{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:#0b0918;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#d8d2ff}
+
+  table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+  td:first-child{white-space:nowrap}
+  .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 8px}
+
+  .seq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem}
+  .seq .to{color:var(--gold)}
+  .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+  ul.clean li{margin:4px 0}
+  /* Workflow diagram */
+  .big4{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:18px;align-items:stretch}
+  .big4 .card{text-align:center;position:relative;margin-right:28px}
+  .big4 .card:not(:last-child):after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.4rem}
+  .big4 .emoji{font-size:2rem;display:block}
+  @media (max-width:760px){.big4{grid-template-columns:1fr 1fr;gap:12px}.big4 .card:after{display:none}}
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:20px;overflow-x:auto}
+  .diagram svg{width:100%;min-width:760px;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+  .legend i{display:inline-block;width:26px;height:0;border-top:2px solid var(--gold);vertical-align:middle;margin-right:6px}
+  .legend i.err{border-top:2px dashed var(--rose)}
+  .legend i.box{width:14px;height:14px;border:2px solid var(--violet);border-radius:3px}
+  .legend i.dia{width:12px;height:12px;border:2px solid var(--teal);transform:rotate(45deg)}
+
+  /* Example */
+  .persona{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#251d4d,#16132a);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+  .persona .avatar{font-size:2.6rem}
+  .ex{display:grid;grid-template-columns:44px 1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+  .ex>div{padding:12px}
+  .ex .n{font-weight:700;color:var(--gold);font-size:1.1rem}
+  .ex .see{color:var(--text)}
+  .ex .behind{color:var(--muted);font-size:.9rem;border-left:1px dashed var(--line)}
+  .ex.head>div{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  @media (max-width:700px){.ex{grid-template-columns:36px 1fr}.ex .behind{grid-column:2;border-left:0;padding-top:0}}
+  .bubble{display:inline-block;background:#2b2250;border:1px solid #4b3f86;border-radius:12px;padding:4px 10px;font-size:.85rem;margin-top:4px}
+  .bubble.bad{background:#3a1d33;border-color:#7a3a62}
+  pre{background:#0b0918;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d8d2ff;margin:8px 0 0}
+  pre .k{color:var(--blue)} pre .s{color:var(--green)} pre .c{color:#6f6a92}
+  .codehead{font-size:.8rem;color:var(--muted);margin-top:14px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px;border-top:1px solid var(--line)}
+  nav a.langlink{border:1px solid var(--line);color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PalmVision AI</h1>
+  <p>How the project works: the technology stack, the system architecture and the step-by-step process behind every palm reading, birth chart, compatibility report and daily horoscope. Web (Next.js) and Android (Kotlin), in English and Khmer.</p>
+</header>
+
+<nav>
+  <a href="#diagram">Workflow diagram</a>
+  <a href="#example">Example</a>
+  <a href="#stack">Tech stack</a>
+  <a href="#arch">Architecture</a>
+  <a href="#palm">Palm reading flow</a>
+  <a href="#features">Other features</a>
+  <a href="#api">API routes</a>
+  <a href="#android">Android</a>
+  <a href="#safety">Safety &amp; privacy</a>
+  <a href="#dev">Dev &amp; deploy</a>
+  <a href="PalmVision_Workflow_KH.html" class="langlink">🌐 ខ្មែរ</a>
+</nav>
+
+<main>
+
+<!-- ============ WORKFLOW DIAGRAM ============ -->
+<section id="diagram">
+  <h2>Workflow diagram</h2>
+  <p class="lead">Start here. The 30-second version first, then the full diagram showing who does each step.</p>
+
+  <div class="big4">
+    <div class="card"><span class="emoji">📱</span><h3>1. User scans</h3><p>Opens the palm page and shows a hand to the camera</p></div>
+    <div class="card"><span class="emoji">🖐️</span><h3>2. Device checks</h3><p>Finds the hand and checks the photo, on the device itself</p></div>
+    <div class="card"><span class="emoji">⚙️</span><h3>3. Server guards</h3><p>Checks the input and the daily limit</p></div>
+    <div class="card"><span class="emoji">✨</span><h3>4. Claude reads</h3><p>Looks at the palm and writes the reading</p></div>
+    <div class="card"><span class="emoji">📄</span><h3>5. User gets result</h3><p>Lines drawn on the photo, full reading, PDF</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">Full palm reading workflow (swimlane)</h3>
+  <p style="color:var(--muted);margin:0;font-size:.93rem">Each column is <b>who</b> does the work. Follow the numbers from top to bottom. Dashed pink arrows are the "try again" paths.</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 1000 1170" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+    <defs>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8c27a"/></marker>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f9a8d4"/></marker>
+    </defs>
+
+    <!-- lanes -->
+    <rect x="0"   y="0" width="250" height="1170" fill="#1a1631"/>
+    <rect x="250" y="0" width="250" height="1170" fill="#16132a"/>
+    <rect x="500" y="0" width="250" height="1170" fill="#1a1631"/>
+    <rect x="750" y="0" width="250" height="1170" fill="#16132a"/>
+    <g stroke="#2e2852"><line x1="250" y1="0" x2="250" y2="1170"/><line x1="500" y1="0" x2="500" y2="1170"/><line x1="750" y1="0" x2="750" y2="1170"/></g>
+    <g font-size="14" font-weight="700" text-anchor="middle" letter-spacing="1">
+      <rect x="0" y="0" width="1000" height="48" fill="#211b40"/>
+      <text x="125" y="30" fill="#f9a8d4">👤 USER</text>
+      <text x="375" y="30" fill="#7dd3fc">📱 BROWSER / PHONE</text>
+      <text x="625" y="30" fill="#5eead4">⚙️ NEXT.JS SERVER</text>
+      <text x="875" y="30" fill="#a78bfa">✨ CLAUDE AI</text>
+    </g>
+
+    <g transform="translate(0,50)">
+      <!-- arrows (main path) -->
+      <g fill="none" stroke="#e8c27a" stroke-width="2" marker-end="url(#ag)">
+        <path d="M225 70 H375 V132"/>
+        <path d="M375 188 V210"/>
+        <path d="M375 290 V312"/>
+        <path d="M275 340 H125 V402"/>
+        <path d="M225 430 H625 V492"/>
+        <path d="M725 520 H875 V582"/>
+        <path d="M875 638 V700 H715"/>
+        <path d="M625 740 V790 H775"/>
+        <path d="M875 818 V880 H725"/>
+        <path d="M525 880 H375 V942"/>
+        <path d="M275 970 H125 V1032"/>
+        <path d="M225 1050 H525"/>
+        <path d="M525 1072 H225"/>
+      </g>
+      <!-- retry paths -->
+      <g fill="none" stroke="#f9a8d4" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)">
+        <path d="M285 250 H125 V98"/>
+        <path d="M535 700 H375 V368"/>
+      </g>
+      <!-- arrow labels -->
+      <g font-size="11.5">
+        <text x="205" y="242" text-anchor="middle" fill="#f9a8d4">No → "move closer"</text>
+        <text x="385" y="305" fill="#86efac">Yes</text>
+        <text x="455" y="692" text-anchor="middle" fill="#f9a8d4">No → "retake photo"</text>
+        <text x="635" y="770" fill="#86efac">Yes</text>
+        <text x="375" y="1043" text-anchor="middle" fill="#e8c27a">send reading</text>
+        <text x="375" y="1089" text-anchor="middle" fill="#e8c27a">PDF file ⬇</text>
+      </g>
+
+      <!-- nodes -->
+      <g font-size="13.5" text-anchor="middle">
+        <!-- 1 user -->
+        <rect x="25" y="42" width="200" height="56" rx="10" fill="#1d1936" stroke="#f9a8d4" stroke-width="1.5"/>
+        <text x="125" y="67" fill="#ece9f7" font-weight="600">Open the palm page</text>
+        <text x="125" y="85" fill="#a39fc0" font-size="11">show a hand to the camera</text>
+        <!-- 2 device -->
+        <rect x="275" y="132" width="200" height="56" rx="10" fill="#1d1936" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="375" y="157" fill="#ece9f7" font-weight="600">Find the hand</text>
+        <text x="375" y="175" fill="#a39fc0" font-size="11">MediaPipe: 21 points / frame</text>
+        <!-- 3 decision -->
+        <polygon points="375,210 465,250 375,290 285,250" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="375" y="255" fill="#ece9f7" font-weight="600">Hand OK?</text>
+        <!-- 4 device -->
+        <rect x="275" y="312" width="200" height="56" rx="10" fill="#1d1936" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="375" y="337" fill="#ece9f7" font-weight="600">Auto-capture photo</text>
+        <text x="375" y="355" fill="#a39fc0" font-size="11">check blur + light, remove GPS</text>
+        <!-- 5 user -->
+        <rect x="25" y="402" width="200" height="56" rx="10" fill="#1d1936" stroke="#f9a8d4" stroke-width="1.5"/>
+        <text x="125" y="427" fill="#ece9f7" font-weight="600">Confirm the photo</text>
+        <text x="125" y="445" fill="#a39fc0" font-size="11">"Check your image" screen</text>
+        <!-- 6 server -->
+        <rect x="525" y="492" width="200" height="56" rx="10" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="517" fill="#ece9f7" font-weight="600">POST /api/palm</text>
+        <text x="625" y="535" fill="#a39fc0" font-size="11">Zod check + daily limit</text>
+        <!-- 7 ai -->
+        <rect x="775" y="582" width="200" height="56" rx="10" fill="#1d1936" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="875" y="607" fill="#ece9f7" font-weight="600">Look at the photo</text>
+        <text x="875" y="625" fill="#a39fc0" font-size="11">palm? clear? which lines?</text>
+        <!-- 8 decision -->
+        <polygon points="625,660 715,700 625,740 535,700" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="705" fill="#ece9f7" font-weight="600">Photo usable?</text>
+        <!-- 9 ai -->
+        <rect x="775" y="762" width="200" height="56" rx="10" fill="#1d1936" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="875" y="787" fill="#ece9f7" font-weight="600">Write the full reading</text>
+        <text x="875" y="805" fill="#a39fc0" font-size="11">English or Khmer, safe tone</text>
+        <!-- 10 server -->
+        <rect x="525" y="852" width="200" height="56" rx="10" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="877" fill="#ece9f7" font-weight="600">Send the result back</text>
+        <text x="625" y="895" fill="#a39fc0" font-size="11">JSON; photo is discarded</text>
+        <!-- 11 device -->
+        <rect x="275" y="942" width="200" height="56" rx="10" fill="#1d1936" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="375" y="967" fill="#ece9f7" font-weight="600">Show the reading</text>
+        <text x="375" y="985" fill="#a39fc0" font-size="11">draw lines, save to history</text>
+        <!-- 12 user -->
+        <rect x="25" y="1032" width="200" height="56" rx="10" fill="#1d1936" stroke="#f9a8d4" stroke-width="1.5"/>
+        <text x="125" y="1057" fill="#ece9f7" font-weight="600">Read &amp; download</text>
+        <text x="125" y="1075" fill="#a39fc0" font-size="11">tap "Download PDF" or share</text>
+        <!-- 13 server -->
+        <rect x="525" y="1032" width="200" height="56" rx="10" fill="#1d1936" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="625" y="1057" fill="#ece9f7" font-weight="600">POST /api/report-pdf</text>
+        <text x="625" y="1075" fill="#a39fc0" font-size="11">builds the PDF (react-pdf)</text>
+      </g>
+
+      <!-- step numbers -->
+      <g font-size="11" font-weight="700" text-anchor="middle" fill="#0d0b1a">
+        <circle cx="27" cy="44" r="11" fill="#e8c27a"/><text x="27" y="48">1</text>
+        <circle cx="277" cy="134" r="11" fill="#e8c27a"/><text x="277" y="138">2</text>
+        <circle cx="300" cy="222" r="11" fill="#e8c27a"/><text x="300" y="226">3</text>
+        <circle cx="277" cy="314" r="11" fill="#e8c27a"/><text x="277" y="318">4</text>
+        <circle cx="27" cy="404" r="11" fill="#e8c27a"/><text x="27" y="408">5</text>
+        <circle cx="527" cy="494" r="11" fill="#e8c27a"/><text x="527" y="498">6</text>
+        <circle cx="777" cy="584" r="11" fill="#e8c27a"/><text x="777" y="588">7</text>
+        <circle cx="550" cy="672" r="11" fill="#e8c27a"/><text x="550" y="676">8</text>
+        <circle cx="777" cy="764" r="11" fill="#e8c27a"/><text x="777" y="768">9</text>
+        <circle cx="527" cy="854" r="11" fill="#e8c27a"/><text x="527" y="858">10</text>
+        <circle cx="277" cy="944" r="11" fill="#e8c27a"/><text x="277" y="948">11</text>
+        <circle cx="27" cy="1034" r="11" fill="#e8c27a"/><text x="27" y="1038">12</text>
+        <circle cx="527" cy="1034" r="11" fill="#e8c27a"/><text x="527" y="1038">13</text>
+      </g>
+    </g>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i></i>Normal flow</span>
+    <span><i class="err"></i>Problem → try again</span>
+    <span><i class="box"></i>Action</span>
+    <span><i class="dia"></i>Decision (yes / no)</span>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE ============ -->
+<section id="example">
+  <h2>Example: one real reading, step by step</h2>
+  <p class="lead">The same 13 steps as the diagram, following one user. Left: what the user sees. Right: what happens behind the scenes.</p>
+
+  <div class="persona">
+    <div class="avatar">🧑‍🎓</div>
+    <div><b>Dara</b>, a university student in Phnom Penh, wants a palm reading in Khmer on a phone. Dara uses the right hand and gives no birth details.</div>
+  </div>
+
+  <div class="tablewrap" style="margin-top:16px;padding:0">
+    <div class="ex head"><div>#</div><div>What Dara sees</div><div class="behind">Behind the scenes</div></div>
+
+    <div class="ex"><div class="n">1</div>
+      <div class="see">Opens <code>/km/palm</code> and taps <b>Start scan</b>. The camera opens.</div>
+      <div class="behind">Next.js serves the page; the middleware picks Khmer from <code>/km</code>. The MediaPipe model loads from <code>/public/mediapipe</code>.</div></div>
+
+    <div class="ex"><div class="n">2</div>
+      <div class="see">Holds up the right hand. Small dots appear on the fingers.</div>
+      <div class="behind"><code>hand-detector.ts</code> finds 21 landmarks on every frame and sees it is a <b>right</b> hand. The video never leaves the phone.</div></div>
+
+    <div class="ex"><div class="n">3</div>
+      <div class="see">The hand is too far away:<br><span class="bubble bad">Move closer</span><br>Dara moves closer and the hint disappears.</div>
+      <div class="behind">Check returns <code>issue: "move_closer"</code> → back to step 1 (dashed arrow). Then <code>issue: null</code> → continue.</div></div>
+
+    <div class="ex"><div class="n">4</div>
+      <div class="see">The hand stays still for a moment and the photo is taken automatically.</div>
+      <div class="behind">The photo is downscaled, checked for blur and brightness, and re-encoded (GPS and EXIF removed). A palm close-up and an enhanced copy are made.</div></div>
+
+    <div class="ex"><div class="n">5</div>
+      <div class="see">Sees the <b>Check your image</b> screen and taps <b>Confirm</b>.</div>
+      <div class="behind">The scan is saved in localStorage so a page reload does not lose it.</div></div>
+
+    <div class="ex"><div class="n">6</div>
+      <div class="see">A loading animation: "Reading your palm…"</div>
+      <div class="behind"><code>POST /api/palm</code>. Zod: input valid ✓. Upstash: this IP has used 2 of its 10 readings today ✓.</div></div>
+
+    <div class="ex"><div class="n">7</div>
+      <div class="see">(still loading)</div>
+      <div class="behind">Claude looks at the photo: <code>isPalm: true</code>, <code>clearEnough: true</code>. Heart, head and life lines visible; fate line <b>not</b> visible.</div></div>
+
+    <div class="ex"><div class="n">8</div>
+      <div class="see">(still loading)</div>
+      <div class="behind">Photo usable → <b>Yes</b>. <i>If it had been blurry:</i> Dara would see <span class="bubble bad">Photo too blurry, please retake</span>, and the reading would <b>not</b> count against the daily 10.</div></div>
+
+    <div class="ex"><div class="n">9</div>
+      <div class="see">(still loading)</div>
+      <div class="behind">Claude writes the full reading in Khmer, focused on personality, following the safety rules (no health or lifespan predictions).</div></div>
+
+    <div class="ex"><div class="n">10</div>
+      <div class="see">Loading finishes.</div>
+      <div class="behind">The server returns the JSON shown below. The photo is dropped from memory; nothing is saved on the server.</div></div>
+
+    <div class="ex"><div class="n">11</div>
+      <div class="see">The lines are drawn on the photo one by one (heart, head, life), then three short insights and the full reading appear.</div>
+      <div class="behind">The fate line is hidden because <code>visible.fate = false</code>. The reading is added to history in the browser.</div></div>
+
+    <div class="ex"><div class="n">12</div>
+      <div class="see">Taps <b>Download PDF</b>.</div>
+      <div class="behind">The reading is sent to <code>/api/report-pdf</code> (limit: 30 PDFs per hour).</div></div>
+
+    <div class="ex" style="border-bottom:0"><div class="n">13</div>
+      <div class="see">A PDF in Khmer is saved to the phone. 🎉</div>
+      <div class="behind"><code>pdf.tsx</code> lays out Khmer text word by word so it wraps correctly, then returns the file.</div></div>
+  </div>
+
+  <h3 style="margin-top:34px">The data Dara's phone sends and receives</h3>
+  <p style="color:var(--muted);margin:0;font-size:.93rem">Shortened, and shown in English so the team can read it. The real reading text is in Khmer.</p>
+
+  <div class="two">
+    <div>
+      <div class="codehead">① Request: step 6 (multipart form)</div>
+<pre><span class="c">POST /api/palm</span>
+
+<span class="k">data</span>  = {
+  <span class="k">"locale"</span>: <span class="s">"km"</span>,
+  <span class="k">"hand"</span>:   <span class="s">"right"</span>,
+  <span class="k">"focus"</span>:  <span class="s">"personality"</span>,
+  <span class="k">"birth"</span>:  null,
+  <span class="k">"lines"</span>:  { <span class="c">/* lines traced on the phone */</span> }
+}
+<span class="k">photo</span>         = palm.jpg
+<span class="k">photoCrop</span>     = palm-crop.jpg
+<span class="k">photoEnhanced</span> = palm-enhanced.jpg</pre>
+
+      <div class="codehead">③ Error examples</div>
+<pre><span class="c">// 422: photo could not be read (step 8 = No)</span>
+{ <span class="k">"ok"</span>: false, <span class="k">"error"</span>: <span class="s">"too_blurry"</span> }
+
+<span class="c">// 429: 10 readings already used today</span>
+{ <span class="k">"ok"</span>: false, <span class="k">"error"</span>: <span class="s">"rate_limited"</span> }
+
+<span class="c">// 503: Claude is unavailable</span>
+{ <span class="k">"ok"</span>: false, <span class="k">"error"</span>: <span class="s">"ai_unavailable"</span> }</pre>
+    </div>
+    <div>
+      <div class="codehead">② Success response: step 10</div>
+<pre>{
+  <span class="k">"ok"</span>: true,
+  <span class="k">"type"</span>: <span class="s">"PALM"</span>,
+  <span class="k">"insights"</span>: {
+    <span class="k">"heart"</span>: <span class="s">"You show care through actions…"</span>,
+    <span class="k">"head"</span>:  <span class="s">"You think things through…"</span>,
+    <span class="k">"life"</span>:  <span class="s">"You meet change with steady…"</span>
+  },
+  <span class="k">"visible"</span>: { <span class="k">"heart"</span>: true, <span class="k">"head"</span>: true,
+               <span class="k">"life"</span>: true,  <span class="k">"fate"</span>: false },
+  <span class="k">"reading"</span>: {
+    <span class="k">"title"</span>: <span class="s">"Your palm: a steady, caring planner"</span>,
+    <span class="k">"intro"</span>: <span class="s">"…"</span>,
+    <span class="k">"highlights"</span>: [<span class="s">"…"</span>, <span class="s">"…"</span>, <span class="s">"…"</span>],
+    <span class="k">"sections"</span>: [{
+      <span class="k">"heading"</span>: <span class="s">"Heart line"</span>,
+      <span class="k">"basis"</span>: {
+        <span class="k">"seen"</span>:    <span class="s">"Long line curving up to the index finger"</span>,
+        <span class="k">"meaning"</span>: <span class="s">"You show love by doing, not saying."</span>
+      },
+      <span class="k">"paragraphs"</span>: [<span class="s">"…"</span>]
+    }],
+    <span class="k">"reflectionQuestions"</span>: [<span class="s">"…"</span>, <span class="s">"…"</span>, <span class="s">"…"</span>],
+    <span class="k">"closing"</span>: <span class="s">"…"</span>
+  }
+}</pre>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px">More short examples</h3>
+  <div class="grid" style="margin-top:12px">
+    <div class="card">
+      <h3 style="color:var(--gold)">🌟 Birth chart (no AI)</h3>
+      <p><b>Input:</b> 14 May 1999, 08:30, Phnom Penh</p>
+      <div class="seq"><span class="pill">City → lat/lng</span><span class="to">→</span><span class="pill">Swiss Ephemeris</span><span class="to">→</span><span class="pill">Chart wheel</span></div>
+      <p><b>Output:</b> Sun in Taurus, plus Moon, Rising sign, the planets and the 12 houses on a chart wheel. Pure calculation, so it is almost instant and free.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--violet)">🔮 Daily horoscope (cached)</h3>
+      <p><b>07:00:</b> first visitor of the day opens Aries → waits a few seconds while Claude writes all 12 signs.</p>
+      <p><b>07:05:</b> next visitor opens Leo → served instantly from the cache, no AI call.</p>
+      <p><b>Tomorrow:</b> new date = new cache key = fresh horoscopes.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--rose)">💞 Compatibility</h3>
+      <p><b>Input:</b> two people's birth dates (or two palm photos), relation "love".</p>
+      <div class="seq"><span class="pill">2 charts</span><span class="to">→</span><span class="pill">Scores</span><span class="to">→</span><span class="pill">Claude summary</span></div>
+      <p><b>Output:</b> match scores, a written summary and a PDF.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green)">🤖 Same scan on Android</h3>
+      <p>The app does steps 1–5 on the phone (CameraX + MediaPipe), then calls the <b>same</b> <code>/api/palm</code> with OkHttp. Steps 6–10 are identical. The history is kept on the phone (up to 30).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <h2>Technology stack</h2>
+  <p class="lead">Everything the project is built with, grouped by layer.</p>
+
+  <div class="layer-title c-web">Frontend and framework</div>
+  <div class="grid">
+    <div class="card"><h3>Next.js 15 (App Router)</h3><p>Pages, server rendering and API route handlers in one project. Node.js runtime for the API.</p><span class="tag c-web">framework</span></div>
+    <div class="card"><h3>React 19 + TypeScript</h3><p>All UI components (scanner, results, forms, charts) are typed React components.</p><span class="tag c-web">UI</span></div>
+    <div class="card"><h3>Tailwind CSS 4</h3><p>Styling through PostCSS. Fonts: Figtree, Instrument Serif, Kantumruy Pro / Noto Sans Khmer.</p><span class="tag c-ui">styling</span></div>
+    <div class="card"><h3>next-intl</h3><p>English at <code>/</code> and Khmer at <code>/km</code>. Middleware detects the locale; all copy lives in <code>messages/en.json</code> and <code>km.json</code>.</p><span class="tag c-ui">i18n</span></div>
+  </div>
+
+  <div class="layer-title c-ai">AI and computer vision</div>
+  <div class="grid">
+    <div class="card"><h3>MediaPipe Hand Landmarker</h3><p>Runs in the browser (WASM). Finds 21 hand points live from the camera, checks the hand is open, close enough and which hand it is. No frame leaves the device.</p><span class="tag c-ai">on-device</span></div>
+    <div class="card"><h3>Claude API (Anthropic SDK)</h3><p>Model <code>claude-opus-5-5</code>. Vision analysis of the palm photo, then writes the full reading, horoscopes, compatibility and translations.</p><span class="tag c-ai">server</span></div>
+    <div class="card"><h3>Zod structured outputs</h3><p>Every AI answer must match a Zod schema, so the JSON shape is guaranteed. Also validates every API request.</p><span class="tag c-ai">validation</span></div>
+    <div class="card"><h3>Image pipeline</h3><p>heic2any converts iPhone photos; the browser re-encodes images (strips EXIF/GPS), checks blur and brightness, and crops the palm.</p><span class="tag c-ai">browser</span></div>
+  </div>
+
+  <div class="layer-title c-astro">Astrology and documents</div>
+  <div class="grid">
+    <div class="card"><h3>Swiss Ephemeris (sweph)</h3><p>Exact planet positions, signs and houses for a birth chart. Uses the built-in Moshier ephemeris, so no data files are needed.</p><span class="tag c-astro">astronomy</span></div>
+    <div class="card"><h3>Luxon + momentkh</h3><p>Time zones and dates (Asia/Phnom_Penh), plus the Khmer lunar calendar for the Khmer zodiac.</p><span class="tag c-astro">dates</span></div>
+    <div class="card"><h3>Built-in Cambodia places</h3><p>25 provinces with coordinates for the birth-city search: no external geocoding API.</p><span class="tag c-astro">data</span></div>
+    <div class="card"><h3>@react-pdf/renderer</h3><p>Builds the downloadable PDF report, with word-by-word Khmer layout so Khmer text wraps correctly.</p><span class="tag c-astro">PDF</span></div>
+  </div>
+
+  <div class="layer-title c-infra">Infrastructure</div>
+  <div class="grid">
+    <div class="card"><h3>Vercel</h3><p>Hosting and serverless functions (up to 300 s for long AI readings).</p><span class="tag c-infra">hosting</span></div>
+    <div class="card"><h3>Upstash Redis</h3><p>Rate limits by IP address: 10 readings/day, 30 PDFs/hour, 60 city lookups/minute.</p><span class="tag c-infra">rate limit</span></div>
+    <div class="card"><h3>Next.js data cache</h3><p>Daily horoscopes are generated once per day per language and cached. No database.</p><span class="tag c-infra">cache</span></div>
+    <div class="card"><h3>Browser storage</h3><p>Reading history and the scan in progress are kept in the user's own browser (localStorage).</p><span class="tag c-infra">client</span></div>
+  </div>
+
+  <div class="layer-title c-and">Mobile</div>
+  <div class="grid">
+    <div class="card"><h3>Kotlin + Jetpack Compose</h3><p>Native Android app with the same scanner design and steps as the website.</p><span class="tag c-and">Android</span></div>
+    <div class="card"><h3>CameraX + MediaPipe (Android)</h3><p>Live camera, auto-capture and on-device left/right hand detection.</p><span class="tag c-and">vision</span></div>
+    <div class="card"><h3>OkHttp</h3><p>Sends the scan to the website's <code>/api/palm</code>, so the Claude API key never ships inside the app.</p><span class="tag c-and">network</span></div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="arch">
+  <h2>System architecture</h2>
+  <p class="lead">Three zones: the user's device, the Next.js server, and outside services. There is no database: nothing about the user is stored on the server.</p>
+
+  <div class="arch">
+    <div class="zone">
+      <h3>Client (device)</h3>
+      <div class="box" style="--c:var(--blue)"><b>Web browser</b><span>React pages, EN / KM</span></div>
+      <div class="box" style="--c:var(--green)"><b>Android app</b><span>Kotlin, Compose, CameraX</span></div>
+      <div class="box" style="--c:var(--violet)"><b>MediaPipe hand detection</b><span>21 landmarks, on-device</span></div>
+      <div class="box" style="--c:var(--rose)"><b>Photo checks</b><span>blur, light, crop, EXIF strip</span></div>
+      <div class="box" style="--c:var(--teal)"><b>localStorage</b><span>history, scan in progress</span></div>
+    </div>
+    <div class="arrow"><div>⇄<small>HTTPS<br>JSON / form</small></div></div>
+    <div class="zone">
+      <h3>Next.js server (Vercel)</h3>
+      <div class="box" style="--c:var(--blue)"><b>Middleware</b><span>locale routing (next-intl)</span></div>
+      <div class="box" style="--c:var(--blue)"><b>API route handlers</b><span>/api/palm, /compatibility, /birth-chart, /report-pdf …</span></div>
+      <div class="box" style="--c:var(--rose)"><b>Zod validation + IP rate limit</b><span>schemas.ts, ratelimit.ts</span></div>
+      <div class="box" style="--c:var(--gold)"><b>Astro engine</b><span>astro.ts (Swiss Ephemeris), places.ts</span></div>
+      <div class="box" style="--c:var(--violet)"><b>AI layer</b><span>claude.ts: prompts, safety rules, schemas</span></div>
+      <div class="box" style="--c:var(--gold)"><b>PDF builder</b><span>pdf.tsx (react-pdf)</span></div>
+    </div>
+    <div class="arrow"><div>⇄<small>API<br>calls</small></div></div>
+    <div class="zone">
+      <h3>External services</h3>
+      <div class="box" style="--c:var(--violet)"><b>Anthropic Claude API</b><span>vision + text generation</span></div>
+      <div class="box" style="--c:var(--teal)"><b>Upstash Redis</b><span>rate-limit counters only</span></div>
+      <div class="box" style="--c:var(--teal)"><b>Next.js data cache</b><span>daily horoscopes per day</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PALM FLOW ============ -->
+<section id="palm">
+  <h2>Main process: palm reading</h2>
+  <p class="lead">What happens from opening the camera to downloading the PDF.</p>
+
+  <div class="flow">
+    <div class="step" style="--s:var(--blue)"><div class="card">
+      <div class="where c-web">Browser · PalmScanner.tsx</div>
+      <h3>Open the scanner and choose a photo source</h3>
+      <p>The user opens <code>/palm</code>, then uses the live camera or uploads a photo. A 6-step progress bar guides them.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--violet)"><div class="card">
+      <div class="where c-ai">Browser · hand-detector.ts (MediaPipe)</div>
+      <h3>Detect the hand live</h3>
+      <p>MediaPipe finds 21 landmarks on every frame and gives hints: "move closer", "open your hand", "show the whole hand". When the hand is steady and correct, it auto-captures. Left/right is detected automatically.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--rose)"><div class="card">
+      <div class="where c-ui">Browser · image-quality.ts, palm-crop.ts, palm-trace.ts</div>
+      <h3>Check and prepare the photo</h3>
+      <p>HEIC is converted, the image is downscaled and re-encoded (EXIF/GPS removed), blur and brightness are checked, the palm is cropped and an enhanced copy is made. Estimated palm lines are traced for the animation. The user confirms on the "Check your image" screen.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--blue)"><div class="card">
+      <div class="where c-web">Browser → Server · POST /api/palm</div>
+      <h3>Send the scan</h3>
+      <p>Multipart form: JSON data (hand, focus, locale, traced lines) + photo + crop + enhanced copy.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--teal)"><div class="card">
+      <div class="where c-infra">Server · schemas.ts, ratelimit.ts</div>
+      <h3>Validate and rate-limit</h3>
+      <p>Zod checks the input; Upstash checks the IP has readings left today. Invalid → <code>400</code>, too many → <code>429</code>.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--violet)"><div class="card">
+      <div class="where c-ai">Server · claude.ts → analyzePalm()</div>
+      <h3>Claude vision analysis</h3>
+      <p>Claude looks at the photo and returns structured JSON: is it a palm, is it clear, which lines (heart, head, life, fate) are visible and what they look like, plus 3 short insights. Bad photos return a friendly error (<code>not_a_palm</code>, <code>too_blurry</code>, <code>too_dark</code> …) and do not use up a reading.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--gold)"><div class="card">
+      <div class="where c-astro">Server · astro.ts (optional)</div>
+      <h3>Birth chart (if birth details were given)</h3>
+      <p>The city is resolved from the Cambodia list and Swiss Ephemeris computes the chart, making a combined Palm + Astro reading.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--violet)"><div class="card">
+      <div class="where c-ai">Server · claude.ts → writeFullReading()</div>
+      <h3>Write the full reading</h3>
+      <p>Claude writes the full report in English or Khmer, following the safety rules and Khmer style guide, as schema-checked JSON.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--blue)"><div class="card">
+      <div class="where c-web">Browser · PalmResult.tsx, PalmLineReveal.tsx</div>
+      <h3>Show the result</h3>
+      <p>Lines are drawn on the photo with an animation (lines the AI couldn't see are hidden), followed by insights and the full reading. The result is saved to browser history. The user can switch language (via <code>/api/translate</code>) or share a card.</p>
+    </div></div>
+
+    <div class="step" style="--s:var(--gold)"><div class="card">
+      <div class="where c-astro">Server · POST /api/report-pdf → pdf.tsx</div>
+      <h3>Download the PDF</h3>
+      <p>The reading is sent back, rendered as a styled PDF with react-pdf and downloaded. Nothing is kept on the server.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ OTHER FEATURES ============ -->
+<section id="features">
+  <h2>Other features</h2>
+  <p class="lead">Each feature follows the same pattern: form → validate → calculate → AI (if needed) → show on page.</p>
+
+  <div class="two">
+    <div class="card">
+      <h3 class="c-astro">Birth chart / Khmer zodiac</h3>
+      <div class="seq"><span class="pill">Birth date, time, city</span><span class="to">→</span><span class="pill">/api/birth-chart/basic</span><span class="to">→</span><span class="pill">Swiss Ephemeris</span><span class="to">→</span><span class="pill">Chart wheel</span></div>
+      <ul class="clean"><li>No AI call: pure calculation.</li><li>Khmer lunar calendar via momentkh.</li></ul>
+    </div>
+    <div class="card">
+      <h3 class="c-rose" style="color:var(--rose)">Compatibility</h3>
+      <div class="seq"><span class="pill">Two people (+ palms)</span><span class="to">→</span><span class="pill">/api/compatibility</span><span class="to">→</span><span class="pill">Two charts + scores</span><span class="to">→</span><span class="pill">Claude summary</span><span class="to">→</span><span class="pill">Result + PDF</span></div>
+      <ul class="clean"><li>Scores computed in compat.ts; Claude writes the text.</li></ul>
+    </div>
+    <div class="card">
+      <h3 class="c-ai">Daily horoscope</h3>
+      <div class="seq"><span class="pill">First visit of the day</span><span class="to">→</span><span class="pill">Today's sky (astro.ts)</span><span class="to">→</span><span class="pill">Claude writes 12 signs</span><span class="to">→</span><span class="pill">Data cache</span></div>
+      <ul class="clean"><li>Date is in the cache key, so each day is fresh.</li><li>Everyone else that day gets the cached version instantly.</li></ul>
+    </div>
+    <div class="card">
+      <h3 class="c-infra">History &amp; sharing</h3>
+      <div class="seq"><span class="pill">Reading done</span><span class="to">→</span><span class="pill">localStorage history</span><span class="to">→</span><span class="pill">/history page</span></div>
+      <ul class="clean"><li>Share card is drawn in the browser (canvas) so Khmer text renders correctly.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ API ============ -->
+<section id="api">
+  <h2>API routes</h2>
+  <p class="lead">All in <code>src/app/api/</code>. Every route validates with Zod and is rate-limited by IP.</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Route</th><th>Input</th><th>What it does</th><th>Uses</th></tr>
+    <tr><td><code>POST /api/palm</code></td><td>photo + JSON</td><td>Vision analysis and full palm reading</td><td>Claude, sweph</td></tr>
+    <tr><td><code>POST /api/palm/lines</code></td><td>hand anchors + image</td><td>AI tracing of palm lines for the drawing</td><td>Claude</td></tr>
+    <tr><td><code>POST /api/compatibility</code></td><td>two people</td><td>Compatibility scores and summary</td><td>sweph, Claude</td></tr>
+    <tr><td><code>POST /api/birth-chart/basic</code></td><td>birth details</td><td>Chart only, no AI</td><td>sweph</td></tr>
+    <tr><td><code>GET /api/places</code></td><td>search text</td><td>Cambodian city suggestions</td><td>places.ts</td></tr>
+    <tr><td><code>POST /api/translate</code></td><td>reading + locale</td><td>Translate a result EN ⇄ KM</td><td>Claude</td></tr>
+    <tr><td><code>POST /api/report-pdf</code></td><td>reading, type, locale</td><td>Returns the PDF file</td><td>react-pdf</td></tr>
+    <tr><td><code>GET /api/horoscope-card</code></td><td>sign</td><td>Shareable horoscope image</td><td>next/og</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ ANDROID ============ -->
+<section id="android">
+  <h2>Android app workflow</h2>
+  <p class="lead">The app mirrors the website's scanner and uses the website as its backend.</p>
+  <div class="seq" style="justify-content:center;margin-top:20px">
+    <span class="pill">CameraX live preview</span><span class="to">→</span>
+    <span class="pill">MediaPipe hand check</span><span class="to">→</span>
+    <span class="pill">Auto-capture + photo checks</span><span class="to">→</span>
+    <span class="pill">OkHttp → /api/palm</span><span class="to">→</span>
+    <span class="pill">Line reveal + result</span><span class="to">→</span>
+    <span class="pill">History on phone (30 max)</span>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h3>PalmViewModel.kt</h3><p>App state: scan, reading, history and errors.</p></div>
+    <div class="card"><h3>ui/</h3><p>ScanScreen, CameraScanner, PalmLineReveal, ResultScreen, HistoryScreen.</p></div>
+    <div class="card"><h3>vision/</h3><p>Hand detection, photo checks and line tracing on the phone.</p></div>
+    <div class="card"><h3>data/PalmApi.kt</h3><p>Calls the website. Server URL can be changed in Settings.</p></div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section id="safety">
+  <h2>Safety and privacy</h2>
+  <div class="two" style="margin-top:16px">
+    <div class="card">
+      <h3 class="c-ai">AI safety rules (in every prompt)</h3>
+      <ul class="clean">
+        <li>No predictions about health, illness, death or lifespan.</li>
+        <li>No fearful, fatalistic or manipulative claims.</li>
+        <li>No financial, medical or legal advice.</li>
+        <li>Positive, specific, reflective tone grounded in the user's data.</li>
+        <li>Refusal fallback model enabled; responses validated by schema.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="c-infra">Privacy by design</h3>
+      <ul class="clean">
+        <li>No database, no accounts, no emails, no payments.</li>
+        <li>Palm photo lives only in server memory during one request.</li>
+        <li>EXIF and GPS removed in the browser before upload.</li>
+        <li>Hand detection runs on the device.</li>
+        <li>History stays in the user's own browser or phone.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEV ============ -->
+<section id="dev">
+  <h2>Development and deployment</h2>
+  <div class="flow" style="margin-top:20px">
+    <div class="step" style="--s:var(--blue)"><div class="card"><h3>Install</h3><p><code>npm install</code>: also copies the MediaPipe WASM and model into <code>public/mediapipe</code>.</p></div></div>
+    <div class="step" style="--s:var(--blue)"><div class="card"><h3>Configure</h3><p>Copy <code>.env.example</code> to <code>.env.local</code>. Set <code>ANTHROPIC_API_KEY</code>, or <code>MOCK_AI=1</code> to work without an API key.</p></div></div>
+    <div class="step" style="--s:var(--blue)"><div class="card"><h3>Run</h3><p><code>npm run dev</code> → http://localhost:3000. Android emulator reaches it at <code>http://10.0.2.2:3000</code>.</p></div></div>
+    <div class="step" style="--s:var(--gold)"><div class="card"><h3>Check</h3><p><code>npm run typecheck</code>, <code>npm run lint</code>, <code>npm run pdf:sample</code> (test EN + KM PDFs).</p></div></div>
+    <div class="step" style="--s:var(--teal)"><div class="card"><h3>Deploy</h3><p>Import to Vercel, add Upstash Redis, set <code>ANTHROPIC_API_KEY</code> and <code>NEXT_PUBLIC_SITE_URL</code>. <code>npm run build</code> runs on deploy.</p></div></div>
+    <div class="step" style="--s:var(--green)"><div class="card"><h3>Android release</h3><p>Point <code>DEFAULT_SERVER</code> in <code>app/build.gradle.kts</code> to the live https site, then build in Android Studio.</p></div></div>
+  </div>
+</section>
+
+</main>
+<footer>PalmVision AI · Project workflow overview</footer>
+</body>
+</html>

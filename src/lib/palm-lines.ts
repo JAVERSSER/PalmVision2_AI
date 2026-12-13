@@ -25,6 +25,10 @@ export type PalmLines = Record<PalmLineKey, Point[]>;
  */
 export type PalmLineGuides = Partial<Record<PalmLineKey, Point[] | null>>;
 
+/** "clear": seen on the photo; "uncertain": faint or only estimated; "none": not on this palm. */
+export type LineConfidence = "clear" | "uncertain" | "none";
+export type PalmLineConfidence = Record<PalmLineKey, LineConfidence>;
+
 export const LINE_ORDER: PalmLineKey[] = ["life", "head", "heart", "fate"];
 
 // Landmark indices (MediaPipe hand model).
@@ -62,7 +66,7 @@ const GUIDE_CORRIDOR = 0.035;
 const GUIDE_PRIOR_WEIGHT = 0.6;
 
 /** Box blur via an integral image (radius r). */
-function boxBlur(src: Float32Array, w: number, h: number, r: number): Float32Array {
+export function boxBlur(src: Float32Array, w: number, h: number, r: number): Float32Array {
   const sat = new Float64Array((w + 1) * (h + 1));
   for (let y = 0; y < h; y++) {
     let row = 0;

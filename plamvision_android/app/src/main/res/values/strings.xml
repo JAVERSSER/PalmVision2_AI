@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">PalmVision AI</string>
+
+    <!-- Home and settings -->
+    <string name="home_title">Your story is in your hands</string>
+    <string name="home_body">Scan your palm and get a personal reading of your heart, head, life and fate lines.</string>
+    <string name="home">Home</string>
+    <string name="disclaimer">For reflection and entertainment. Not financial, medical or legal advice.</string>
+    <string name="settings">Settings</string>
+    <string name="server_label">Server address</string>
+    <string name="server_hint">Emulator: http://10.0.2.2:3000. Real phone: use your computer\'s Wi-Fi address, such as http://192.168.1.5:3000.</string>
+    <string name="server_invalid">Please enter a valid address.</string>
+    <string name="server_test">Test connection</string>
+    <string name="server_ok">Connected.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="try_again">Try again</string>
+
+    <!-- Scanner -->
+    <string name="scan_eyebrow">Hand scanner</string>
+    <string name="scan_title">Scan your palm</string>
+    <string name="scan_body">Use your camera or upload a photo. We check the image before reading it.</string>
+    <string name="photo_scan">Scan my palm</string>
+    <string name="steps_label">Scanning progress</string>
+    <string name="step_waiting">Waiting for hand</string>
+    <string name="step_detecting">Detecting hand</string>
+    <string name="step_detected">Hand detected</string>
+    <string name="step_quality">Checking quality</string>
+    <string name="step_processing">Processing image</string>
+    <string name="step_complete">Scan complete</string>
+    <string name="mode_camera">Camera</string>
+    <string name="mode_upload">Upload photo</string>
+    <string name="upload_title">Choose a palm photo</string>
+    <string name="upload_hint">Tap to pick one from your photos.</string>
+    <string name="upload_instead">Upload a photo instead</string>
+    <string name="privacy">Hand detection runs on your phone. Your palm photo is sent to the PalmVision server only to trace your lines and write your reading.</string>
+
+    <!-- Camera -->
+    <string name="camera_preview">Live camera preview</string>
+    <string name="camera_requesting">Requesting camera access…</string>
+    <string name="camera_error_title">Camera unavailable</string>
+    <string name="camera_denied">Camera permission was denied. Allow camera access in your phone\'s settings, or upload a photo instead.</string>
+    <string name="camera_error">We couldn\'t open the camera. Try again, or upload a photo instead.</string>
+    <string name="camera_loading_model">Loading hand model…</string>
+    <string name="camera_auto_capturing">Hold still, capturing automatically…</string>
+    <string name="camera_capture">Capture</string>
+    <string name="camera_switch">Switch camera</string>
+    <string name="camera_rotate">Rotate camera</string>
+    <string name="camera_flip">Flip camera view</string>
+    <string name="photo_light_on">Turn light on</string>
+    <string name="photo_light_off">Turn light off</string>
+    <string name="live_no_hand">Show your open palm inside the outline.</string>
+    <string name="live_too_dark">Too dark. Move to brighter light.</string>
+    <string name="live_too_bright">Too bright. Move away from direct light.</string>
+    <string name="live_hold_still">Hold still…</string>
+    <string name="live_blurry">Hold steady so the camera can focus…</string>
+    <string name="live_ready">Palm found. Scanning, hold still…</string>
+    <string name="live_loading">Loading hand scanner…</string>
+    <string name="live_whole_hand">Keep your whole hand inside the frame, including fingertips and wrist.</string>
+    <string name="live_move_closer">Move your hand a little closer.</string>
+    <string name="live_open_hand">Open your hand and spread your fingers.</string>
+    <string name="live_wrong_hand">Show the palm of your %1$s hand.</string>
+    <string name="side_left">left</string>
+    <string name="side_right">right</string>
+
+    <!-- Which hand -->
+    <string name="hand_title">Which hand?</string>
+    <string name="hand_subtitle">Detected automatically from your palm. Tap to change it.</string>
+    <string name="hand_left">Left hand</string>
+    <string name="hand_right">Right hand</string>
+    <string name="hand_note">Many palmists read the dominant hand for who you are now and the other for inherited traits.</string>
+    <string name="hand_pick">We couldn\'t tell which hand this is. Choose Left or Right under “Which hand?” to confirm the scan.</string>
+    <string name="hand_auto">auto</string>
+    <string name="hand_detected">Detected</string>
+    <string name="hand_auto_on">Auto-detect is on: show your palm and we pick the hand.</string>
+    <string name="hand_auto_waiting">Show your open palm to the camera; we\'ll detect which hand it is.</string>
+    <string name="hand_manual_on">You chose this hand yourself.</string>
+    <string name="hand_use_auto">Auto-detect</string>
+
+    <!-- Positioning guide -->
+    <string name="guide_title">Positioning guide</string>
+    <string-array name="guide_tips">
+        <item>Use bright, even light. Daylight near a window is ideal.</item>
+        <item>Open your hand flat with fingers slightly apart.</item>
+        <item>Let your palm fill most of the frame, with the whole hand visible.</item>
+        <item>Hold still until the outline turns green.</item>
+        <item>A plain, contrasting background helps detection.</item>
+        <item>Show your palm (not the back of your hand), fingers pointing up.</item>
+    </string-array>
+
+    <!-- Review -->
+    <string name="review_title">Check your image</string>
+    <string name="review_subtitle">Real detection results measured on your photo.</string>
+    <string name="review_image">Your palm photo with the detected hand</string>
+    <string name="review_checking">Detecting hand landmarks…</string>
+    <string name="photo_tracing">Drawing your palm lines…</string>
+    <string name="review_reading">Reading your palm…</string>
+    <string name="review_reading_hint">Writing your full reading. This can take a few minutes; please keep the app open.</string>
+    <string name="review_no_hand">No hand found. Make sure your whole open hand is visible and in focus.</string>
+    <string name="review_no_hand_help">Make sure your whole open hand is visible, well lit and in focus, then try again.</string>
+    <string name="review_detected_hand">Detected hand</string>
+    <string name="review_orientation">Orientation</string>
+    <string name="review_palm_side">Palm side</string>
+    <string name="review_back_side">Back of hand?</string>
+    <string name="review_landmarks">Landmarks</string>
+    <string name="review_quality">Image quality</string>
+    <string name="review_rejected">Rejected</string>
+    <string name="review_retake">Retake</string>
+    <string name="review_confirm">Confirm scan</string>
+    <string name="review_confirm_anyway">Continue anyway</string>
+    <string name="tone_ok">Passed</string>
+    <string name="tone_warn">Warning</string>
+    <string name="tone_fail">Problem</string>
+    <string name="check_hand">Hand detected</string>
+    <string name="check_no_hand">No hand found. Make sure your whole open hand is visible and in focus.</string>
+    <string name="check_in_frame">Whole hand is inside the frame</string>
+    <string name="check_cut_off">Part of the hand is outside the frame</string>
+    <string name="check_size_ok">Hand size is good</string>
+    <string name="check_small">The hand is a little small. Move closer for more detail.</string>
+    <string name="check_open">Hand is open</string>
+    <string name="check_not_open">Open your hand with fingers extended</string>
+    <string name="check_palm_facing">Palm is facing the camera</string>
+    <string name="check_back_or_wrong_hand">This looks like the back of the hand, or the other hand</string>
+    <string name="check_back_of_hand">This is the back of the hand: show your palm instead</string>
+    <string name="check_palm_unclear">Couldn\'t confirm the palm side: retake with your palm facing the camera</string>
+    <string name="check_low_res">Photo resolution is low</string>
+    <string name="check_light_ok">Lighting is good</string>
+    <string name="check_too_dark">Image is too dark. Add more light.</string>
+    <string name="check_too_bright">Image is overexposed. Reduce glare.</string>
+    <string name="check_sharp">Image is sharp</string>
+    <string name="check_blurry">Image is slightly blurry. Hold steadier.</string>
+    <string name="photo_traced">Your palm lines are traced. Looks good.</string>
+    <string name="photo_estimated">Your palm is traced. Dashed lines are faint, so they\'re our best estimate. Scan again in brighter light for a clearer reading.</string>
+    <string name="photo_unclear">Some main lines don\'t show on this photo. Scan again in bright, even light for a better reading.</string>
+    <string name="quality_too_small">This photo is quite small. Please use a sharper or closer photo (at least 600 pixels wide).</string>
+    <string name="quality_too_dark">This photo is too dark. Try again in brighter light.</string>
+    <string name="quality_too_bright">This photo is overexposed. Move away from direct light and try again.</string>
+    <string name="quality_blurry">This photo looks blurry. Hold your phone steady and tap to focus on your palm.</string>
+    <string name="quality_unreadable">We couldn\'t open that image. Please try a different photo.</string>
+    <string name="quality_no_hand">We couldn\'t find a hand in this photo. Retake it with your whole open palm inside the frame, in good light.</string>
+    <string name="quality_back_of_hand">This is the back of your hand. Please take a photo of your palm (the inner side).</string>
+    <string name="quality_palm_unclear">We couldn\'t confirm this is the palm side of your hand. Retake the photo with your open palm facing the camera, in good light.</string>
+
+    <!-- Result -->
+    <string name="result_eyebrow">Your palm reading</string>
+    <string name="result_title">Your palm at a glance</string>
+    <string name="result_another">Read another palm</string>
+    <string name="result_line_estimated">Faint on this photo, so this is an estimate.</string>
+    <string name="result_line_not_visible">Not clearly visible on this photo.</string>
+    <string name="line_fate">Fate line</string>
+    <string name="line_heart">Heart line</string>
+    <string name="line_head">Head line</string>
+    <string name="line_life">Life line</string>
+    <string name="report_label">Preview</string>
+    <string name="report_body">Your full reading. Take your time and read it here.</string>
+    <string name="report_highlights">Highlights</string>
+    <string name="report_contents">In this reading</string>
+    <string name="report_reflect">Questions to reflect on</string>
+    <string name="report_seen">What we see</string>
+    <string name="report_meaning">What it means</string>
+    <string name="pdf_save">Save as PDF</string>
+    <string name="pdf_saving">Creating PDF…</string>
+    <string name="pdf_saved">PDF saved.</string>
+
+    <!-- History -->
+    <string name="history_eyebrow">Saved on this device</string>
+    <string name="history_page_title">Your palm reading history</string>
+    <string name="history_page_subtitle">Open any past reading again, delete it, or clear them all. Readings are saved automatically when you finish a scan.</string>
+    <string name="history_new_scan">Scan a new palm</string>
+    <string name="history_title">Your history</string>
+    <string name="history_subtitle">Every reading is saved automatically on this phone only. Nothing is uploaded.</string>
+    <string name="history_keep">Keep history</string>
+    <string name="history_off">History is off: new readings won\'t be saved. Saved readings stay until you clear them.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_confirm">Yes, delete all</string>
+    <string name="history_empty">No readings yet. Finish a scan and it will appear here.</string>
+    <string name="history_palm">Palm</string>
+    <string name="history_open">Open</string>
+    <string name="history_delete">Delete</string>
+    <string name="history_delete_label">Delete the reading from %1$s</string>
+    <string name="history_back">Back to history</string>
+
+    <!-- Errors -->
+    <string name="error_no_connection">We can\'t reach the server. Check that the website is running and the address in Settings is right.</string>
+    <string name="error_generic">Something went wrong on our side. Please try again in a moment.</string>
+    <string name="error_invalid_input">Some details look incomplete. Please check the form.</string>
+    <string name="error_rate_limited">You\'ve reached today\'s limit of free readings. Please come back tomorrow.</string>
+    <string name="error_image_missing">Please add a photo of your palm.</string>
+    <string name="error_image_type">Please use a JPG, PNG or WebP photo.</string>
+    <string name="error_image_too_large">That photo is too large. Please use one under 8 MB.</string>
+    <string name="error_not_a_palm">We couldn\'t find a palm in that photo. Please photograph the inside of your hand.</string>
+    <string name="error_too_blurry">The photo is a little blurry. Hold still and try again in good light.</string>
+    <string name="error_too_dark">The photo is too dark. Try again near a window or under a bright light.</string>
+    <string name="error_lines_not_visible">We couldn\'t make out the lines clearly. Spread your fingers, keep your hand flat and try again closer.</string>
+    <string name="error_ai_unavailable">Our reader is busy right now. Please try again in a minute.</string>
+
+    <!-- Daily horoscope and birth chart (the website's earlier sign page labels). -->
+    <string name="horo_title">Daily horoscope</string>
+    <string name="horo_today_bar">Today\'s reading · %1$s</string>
+    <string name="horo_past_bar">Reading for %1$s</string>
+    <string name="horo_future_bar">Forecast for %1$s</string>
+    <string name="horo_today">Today</string>
+    <string name="horo_ratings">Ratings</string>
+    <string name="horo_rating_love">Love</string>
+    <string name="horo_rating_career">Career</string>
+    <string name="horo_rating_health">Health</string>
+    <string name="horo_rating_money">Money</string>
+    <string name="horo_out_of" tools:ignore="PluralsCandidate">%1$d out of 5</string>
+    <string name="horo_lucky_color">Lucky colour</string>
+    <string name="horo_lucky_time">Lucky time</string>
+    <string name="horo_compatible">Most compatible</string>
+    <string name="horo_do">Do today</string>
+    <string name="horo_avoid">Avoid today</string>
+    <string name="sky_today">The sky today</string>
+    <string name="sky_other">The sky on this day</string>
+    <string name="sky_subtitle">Worked out from real planet positions (Cambodia time).</string>
+    <string name="sky_moon_in">Moon in %1$s</string>
+    <string name="sky_lit">%1$d%% lit</string>
+    <string name="sky_ingress">Moon enters %1$s at %2$s</string>
+    <string name="sky_retro">Retrograde planets</string>
+    <string name="sky_no_retro">No planets are retrograde.</string>
+    <string name="moon_new">New Moon</string>
+    <string name="moon_waxing_crescent">Waxing crescent</string>
+    <string name="moon_first_quarter">First quarter</string>
+    <string name="moon_waxing_gibbous">Waxing gibbous</string>
+    <string name="moon_full">Full Moon</string>
+    <string name="moon_waning_gibbous">Waning gibbous</string>
+    <string name="moon_last_quarter">Last quarter</string>
+    <string name="moon_waning_crescent">Waning crescent</string>
+    <string name="horo_read">Read today\'s horoscope</string>
+    <string name="chart_time_clear">Clear time</string>
+</resources>

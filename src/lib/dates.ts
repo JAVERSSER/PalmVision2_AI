@@ -16,7 +16,7 @@ export function dbDate(isoDate: string): Date {
  * How many days back and ahead a horoscope can be requested.
  * Each new day costs one AI call per language, so the window stays small.
  */
-export const HOROSCOPE_RANGE = { back: 7, ahead: 7 };
+export const HOROSCOPE_RANGE = { back: 365, ahead: 365 };
 
 function serviceNow(): DateTime {
   return DateTime.now().setZone(SERVICE_ZONE).startOf("day");

@@ -5,15 +5,16 @@ import { useTranslations } from "next-intl";
 
 export interface BirthValue {
   birthDate: string;
+  /** Kept for saved form state; the time is no longer asked for. */
   birthTime: string;
   timeUnknown: boolean;
 }
 
-export const emptyBirth: BirthValue = { birthDate: "", birthTime: "", timeUnknown: false };
+export const emptyBirth: BirthValue = { birthDate: "", birthTime: "", timeUnknown: true };
 
 /** Client-side completeness check (the server validates again). */
 export function birthComplete(b: BirthValue): boolean {
-  return !!b.birthDate && (b.timeUnknown || !!b.birthTime);
+  return /^\d{4}-\d{2}-\d{2}$/.test(b.birthDate) && b.birthDate <= new Date().toISOString().slice(0, 10);
 }
 
 /**
@@ -22,65 +23,52 @@ export function birthComplete(b: BirthValue): boolean {
  */
 const DEFAULT_PLACE_ID = "kh:phnom-penh";
 
-/** Converts form state to the API's birth object. */
+/** Converts form state to the API's birth object. Only the date is asked for, so the time is sent as unknown. */
 export function toBirthPayload(b: BirthValue) {
   return {
     birthDate: b.birthDate,
-    birthTime: b.timeUnknown ? null : b.birthTime || null,
-    timeUnknown: b.timeUnknown,
+    birthTime: null,
+    timeUnknown: true,
     placeId: DEFAULT_PLACE_ID,
     placeLabel: null,
   };
 }
 
-/** Date and time (with "I don't know") fields. */
-export function BirthFields({ value, onChange }: { value: BirthValue; onChange: (v: BirthValue) => void }) {
+const DARK_INPUT =
+  "block min-h-11 w-full rounded-[10px] border border-white/10 bg-[#0b1530] px-3 py-2.5 text-white [color-scheme:dark] focus:border-[#e8b96a] focus:outline-none";
+
+/** One date field (day, month and year together). tone="dark" matches the night-sky pages. */
+export function BirthFields({
+  value,
+  onChange,
+  tone = "light",
+}: {
+  value: BirthValue;
+  onChange: (v: BirthValue) => void;
+  tone?: "light" | "dark";
+}) {
   const t = useTranslations("birth");
   const id = useId();
+  const dark = tone === "dark";
   const today = new Date().toISOString().slice(0, 10);
-  const set = (patch: Partial<BirthValue>) => onChange({ ...value, ...patch });
+  // Older saved state may hold a half-filled "YYYY--" value from the previous menus.
+  const current = /^\d{4}-\d{2}-\d{2}$/.test(value.birthDate) ? value.birthDate : "";
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
-      <div>
-        <label htmlFor={`${id}-date`} className="field-label">
-          {t("date")}
-        </label>
-        <input
-          id={`${id}-date`}
-          type="date"
-          required
-          min="1900-01-01"
-          max={today}
-          className="field-input"
-          value={value.birthDate}
-          onChange={(e) => set({ birthDate: e.target.value })}
-        />
-      </div>
-      <div>
-        <label htmlFor={`${id}-time`} className="field-label">
-          {t("time")}
-        </label>
-        <input
-          id={`${id}-time`}
-          type="time"
-          className="field-input disabled:bg-mist disabled:text-ink/50"
-          value={value.timeUnknown ? "" : value.birthTime}
-          disabled={value.timeUnknown}
-          required={!value.timeUnknown}
-          onChange={(e) => set({ birthTime: e.target.value })}
-        />
-        <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
-          <input
-            type="checkbox"
-            className="h-5 w-5 accent-navy"
-            checked={value.timeUnknown}
-            onChange={(e) => set({ timeUnknown: e.target.checked })}
-          />
-          {t("timeUnknown")}
-        </label>
-        {value.timeUnknown && <p className="field-hint">{t("timeHint")}</p>}
-      </div>
+    <div>
+      <label htmlFor={`${id}-date`} className={dark ? "mb-1.5 block text-[13px] text-white/65" : "field-label"}>
+        {t("date")}
+      </label>
+      <input
+        id={`${id}-date`}
+        type="date"
+        required
+        min="1900-01-01"
+        max={today}
+        className={dark ? DARK_INPUT : "field-input"}
+        value={current}
+        onChange={(e) => onChange({ ...value, birthDate: e.target.value, birthTime: "", timeUnknown: true })}
+      />
     </div>
   );
 }

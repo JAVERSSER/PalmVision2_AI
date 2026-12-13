@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CompatibilityForm } from "@/components/compat/CompatibilityForm";
+import { DARK } from "@/components/compat/relations";
 import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -14,18 +15,14 @@ export default async function CompatibilityPage({ params }: { params: Promise<{ 
   setRequestLocale(locale);
   const t = await getTranslations("compat");
   return (
-    <>
-      <section className="bg-blush py-14">
-        <div className="container-page max-w-3xl text-center">
-          <h1 className="text-5xl text-navy sm:text-6xl">{t("title")}</h1>
-          <p className="mt-4 text-lg text-ink/80">{t("subtitle")}</p>
-        </div>
-      </section>
-      <section className="bg-mist py-12">
-        <div className="container-page max-w-5xl">
-          <CompatibilityForm />
-        </div>
-      </section>
-    </>
+    <div className={`min-h-[calc(100dvh-4rem)] pb-16 ${DARK.page}`}>
+      <div className="container-page max-w-6xl pt-10">
+        <header className="mb-8">
+          <h1 className="text-4xl text-white sm:text-5xl">{t("title")}</h1>
+          <p className="mt-2 max-w-2xl text-white/65">{t("subtitle")}</p>
+        </header>
+        <CompatibilityForm />
+      </div>
+    </div>
   );
 }

@@ -40,8 +40,11 @@ export function ChartWheel({
   tone?: "light" | "dark";
 }) {
   const asc = ascendant ?? 0;
-  const stroke = tone === "dark" ? "#cfe0ff" : "#0e2f6b";
-  const accent = "#ff6f91";
+  // Dark: gold on navy, like the zodiac sign and birth chart pages.
+  const dark = tone === "dark";
+  const stroke = dark ? "#e8b96a" : "#0e2f6b";
+  const accent = dark ? "#f6e7c8" : "#ff6f91";
+  const labelFill = dark ? "#f6e7c8" : stroke;
   const rOuter = 190;
   const rSigns = 158;
   const rInner = 128;
@@ -110,7 +113,7 @@ export function ChartWheel({
         const label = point(p.lon, p.radius, asc);
         return (
           <g key={p.key}>
-            <circle cx={dot.x} cy={dot.y} r="3.5" fill={accent} />
+            <circle cx={dot.x} cy={dot.y} r="3.5" fill={accent} style={dark ? { filter: "drop-shadow(0 0 3px #e8b96a)" } : undefined} />
             <text
               x={label.x}
               y={label.y}
@@ -118,7 +121,7 @@ export function ChartWheel({
               dominantBaseline="central"
               fontSize="13"
               fontWeight="600"
-              fill={stroke}
+              fill={labelFill}
               fontFamily="var(--font-figtree), system-ui, sans-serif"
             >
               {p.label}

@@ -2,12 +2,20 @@
  * Browser-side photo preparation and quality checks, run before upload:
  *  1. Decode the file, applying EXIF rotation.
  *  2. Check resolution, brightness and sharpness (variance of the Laplacian).
- *  3. Re-encode as a JPEG with a max side of 1600 px. Smaller uploads mean a
+ *  3. Re-encode as a JPEG with a max side of 2048 px. Smaller uploads mean a
  *     faster AI response, and re-encoding drops EXIF metadata such as GPS location.
  */
-import type { PalmLines } from "./palm-lines";
+import type { Point } from "./hand-detector";
+import type { PalmLineConfidence, PalmLines } from "./palm-lines";
 
-export type QualityIssue = "too_small" | "too_dark" | "too_bright" | "blurry" | "unreadable";
+export type QualityIssue = "too_small" | "too_dark" | "too_bright" | "blurry" | "unreadable" | "no_hand" | "back_of_hand" | "palm_unclear";
+
+/**
+ * Which side of the hand Claude vision saw. "unclear" is Claude's own answer
+ * (blocks the photo); "unchecked" means Claude wasn't asked or didn't answer
+ * (mock-AI mode, no credits, network error, timeout, rate limit), which doesn't block.
+ */
+export type Facing = "palm" | "back" | "unclear" | "unchecked";
 
 export interface PreparedPhoto {
   dataUrl: string; // JPEG, for preview and localStorage
@@ -18,9 +26,23 @@ export interface PreparedPhoto {
   blocking: boolean;
   /** Palm lines traced on this photo (normalised points), if a hand was found. */
   lines?: PalmLines | null;
+  /** The same lines, normalised to the upright palm crop (see palm-crop.ts). */
+  cropLines?: PalmLines | null;
+  /** How sure we are of each traced line. */
+  confidence?: PalmLineConfidence | null;
+  /** The 21 hand landmarks (normalised to the photo), used to crop the palm. */
+  landmarks?: Point[] | null;
+  /** Palm or back of the hand toward the camera, as Claude vision saw it (see Facing). */
+  facing?: Facing;
+  /**
+   * Display only: taken with a front camera / webcam, so it is shown like a
+   * mirror (as the user saw it while scanning). The image data, landmarks and
+   * lines are never flipped; the analysis always uses the real hand.
+   */
+  mirrored?: boolean;
 }
 
-const MAX_SIDE = 1600;
+const MAX_SIDE = 2048;
 const MIN_SHORT_SIDE = 600;
 const ANALYSIS_SIDE = 400;
 
@@ -30,7 +52,31 @@ const BRIGHT_MEAN = 228;
 const BLUR_VARIANCE = 14;
 
 async function decode(file: Blob): Promise<ImageBitmap> {
-  return createImageBitmap(file, { imageOrientation: "from-image" });
+  try {
+    return await createImageBitmap(file, { imageOrientation: "from-image" });
+  } catch (err) {
+    // Only Safari decodes HEIC natively; elsewhere convert it to JPEG first.
+    if (!(await isHeic(file))) throw err;
+    const jpeg = await heicToJpeg(file);
+    return createImageBitmap(jpeg, { imageOrientation: "from-image" });
+  }
+}
+
+/** HEIC/HEIF brands found after "ftyp" at byte 4 (checked by content, since file.type is often blank). */
+const HEIC_BRANDS = ["heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1"];
+
+async function isHeic(file: Blob): Promise<boolean> {
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (head.length < 12) return false;
+  const text = String.fromCharCode(...head.subarray(4, 12));
+  return text.startsWith("ftyp") && HEIC_BRANDS.includes(text.slice(4));
+}
+
+async function heicToJpeg(file: Blob): Promise<Blob> {
+  // Loaded on demand: the library is large and touches `window` at import time.
+  const { default: heic2any } = await import("heic2any");
+  const out = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
+  return Array.isArray(out) ? out[0] : out;
 }
 
 function drawScaled(bitmap: ImageBitmap, maxSide: number) {

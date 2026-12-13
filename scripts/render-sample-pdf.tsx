@@ -17,12 +17,13 @@ const km: FullReading = {
   sections: [
     {
       heading: "ខ្សែបេះដូង",
+      basis: { seen: "ខ្សែបេះដូងរបស់អ្នកវែង និងជ្រៅ។", meaning: "អ្នកស្រឡាញ់អស់ពីចិត្ត ហើយអារម្មណ៍របស់អ្នកមិនងាយប្រែប្រួលទេ។" },
       paragraphs: [
         "ខ្សែបេះដូងរបស់អ្នកកោងឡើងទៅម្រាមដៃចង្អុល៖ អ្នកស្រឡាញ់ដោយភាពកក់ក្ដៅ និងមានក្ដីសង្ឃឹមខ្ពស់ចំពោះមនុស្សជាទីស្រឡាញ់។ ខ្សែក្បាលដែលស្ថិរ និងទេរបន្តិច បង្ហាញពីការស្រមើស្រមៃដែលមានតុល្យភាពជាមួយការគិតជាក់ស្ដែង។ ".repeat(3),
         "នៅពេលដែលអ្នកទុកចិត្តនរណាម្នាក់ អ្នកផ្ដល់ឲ្យទាំងស្រុង។ ខែខាងមុខនេះអញ្ជើញអ្នកឲ្យនិយាយពីតម្រូវការរបស់អ្នកដោយបើកចំហ។",
       ],
     },
-    { heading: "ខ្សែក្បាល", paragraphs: ["ការគិតរបស់អ្នកមានរបៀបរៀបរយ ប៉ុន្តែក៏មានកន្លែងសម្រាប់ក្តីស្រមៃដែរ។ ".repeat(6)] },
+    { heading: "ខ្សែក្បាល", basis: null, paragraphs: ["ការគិតរបស់អ្នកមានរបៀបរៀបរយ ប៉ុន្តែក៏មានកន្លែងសម្រាប់ក្តីស្រមៃដែរ។ ".repeat(6)] },
   ],
   reflectionQuestions: ["តើអ្វីនឹងធ្វើឲ្យសប្ដាហ៍នេះស្រាលជាងមុន?", "តើអ្នកចង់ប្រាប់នរណាម្នាក់ពីអ្វី?"],
   closing: "សូមអរគុណដែលបានចែករំលែកបាតដៃរបស់អ្នកជាមួយយើង។",
@@ -33,8 +34,8 @@ const en: FullReading = {
   intro: "Your palm tells the story of someone who loves sincerely and thinks carefully before deciding.",
   highlights: ["A long, deep heart line", "Imagination balanced with practicality", "Generous energy for change"],
   sections: [
-    { heading: "Heart line", paragraphs: ["Your heart line curves up toward your index finger, a sign of warmth and high hopes for the people you love. ".repeat(4)] },
-    { heading: "Head line", paragraphs: ["A steady, gently sloping head line suggests imagination balanced by practical thinking. ".repeat(5)] },
+    { heading: "Heart line", basis: { seen: "Your heart line is long and deep.", meaning: "You love wholeheartedly, and your feelings stay steady." }, paragraphs: ["Your heart line curves up toward your index finger, a sign of warmth and high hopes for the people you love. ".repeat(4)] },
+    { heading: "Head line", basis: null, paragraphs: ["A steady, gently sloping head line suggests imagination balanced by practical thinking. ".repeat(5)] },
   ],
   reflectionQuestions: ["What would make this week feel lighter?"],
   closing: "Thank you for sharing your palm with us.",

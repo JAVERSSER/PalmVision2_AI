@@ -6,12 +6,18 @@
     "palmTitle": "Free palm reading from a photo",
     "palmDescription": "Upload a photo of your palm and get three instant insights, then download your full reading as a PDF.",
     "chartTitle": "Free birth chart calculator",
-    "chartDescription": "See your Sun, Moon and Rising signs on a chart wheel, calculated with the Swiss Ephemeris. Download the full report as a PDF.",
+    "chartDescription": "See your Sun and Moon signs, 12 houses and Khmer animal year from your birth date, calculated with the Swiss Ephemeris and the Khmer lunar calendar.",
     "compatTitle": "Free compatibility reading",
     "compatDescription": "Compare two birth dates or two palms and get a compatibility score with a short summary.",
     "resendTitle": "Resend my report",
     "horoscopeTitle": "{sign} horoscope today",
-    "horoscopeDescription": "Today's {sign} horoscope for love, work and mood, written fresh each morning."
+    "horoscopeDescription": "Today's {sign} horoscope for love, work and mood, written fresh each morning.",
+    "historyTitle": "Your palm reading history",
+    "historyDescription": "Palm readings saved in this browser.",
+    "lessonTitle": "{sign} zodiac sign: personality, love, work and meaning",
+    "lessonDescription": "Learn about {sign}: personality, strengths, love, careers, myth, compatibility and a short quiz.",
+    "hubTitle": "Learn the 12 zodiac signs",
+    "hubDescription": "Free, easy lessons on the zodiac: the elements, qualities, ruling planets and all 12 signs."
   },
   "nav": {
     "skip": "Skip to content",
@@ -20,12 +26,12 @@
     "zodiac": "Zodiac signs",
     "birthChart": "Birth chart",
     "compatibility": "Compatibility",
-    "faq": "FAQ",
     "cta": "Read my palm",
     "language": "Language",
     "menu": "Menu",
     "close": "Close menu",
-    "home": "PalmVision AI home"
+    "home": "PalmVision AI home",
+    "history": "History"
   },
   "hero": {
     "eyebrow": "Free · No account · Download as PDF",
@@ -79,7 +85,7 @@
   },
   "zodiacSection": {
     "title": "The 12 zodiac signs",
-    "subtitle": "Find your Sun sign and read today's horoscope."
+    "subtitle": "Find your Sun sign and read its lesson."
   },
   "zodiac": {
     "aries": "Aries",
@@ -144,7 +150,7 @@
   },
   "chartForm": {
     "title": "Your free birth chart",
-    "subtitle": "Enter your birth details to see your Sun, Moon and Rising signs now, then download the full report.",
+    "subtitle": "Pick your birth date to see your Sun and Moon signs, your 12 houses and your Khmer animal year.",
     "name": "Your first name (optional)",
     "submit": "Show my chart",
     "resultTitle": "Your big three",
@@ -157,10 +163,74 @@
     "positions": "Planet positions",
     "house": "House {n}",
     "retro": "retrograde",
-    "openReport": "Open & download full report"
+    "openReport": "Open & download full report",
+    "brand": "PALMVISION AI",
+    "heroTitle": "Birth Chart & Khmer Zodiac",
+    "heroSub": "Western Astrology · Khmer Lunar Calendar · Animal Year",
+    "birthInfo": "Birth information",
+    "yourReading": "Your reading",
+    "sunSign": "Sun sign",
+    "moonSign": "Moon sign",
+    "khmerTitle": "Khmer Birth Calendar",
+    "animalYear": "Year of the {animal}",
+    "bornOn": "Born on",
+    "khmerUnavailable": "Could not convert this date to the Khmer calendar.",
+    "disclaimer": "Astrology readings are for reflection and entertainment, not scientific prediction.",
+    "animals": {
+      "rat": "Rat",
+      "ox": "Ox",
+      "tiger": "Tiger",
+      "rabbit": "Rabbit",
+      "dragon": "Dragon",
+      "snake": "Snake",
+      "horse": "Horse",
+      "goat": "Goat",
+      "monkey": "Monkey",
+      "rooster": "Rooster",
+      "dog": "Dog",
+      "pig": "Pig"
+    },
+    "traits": {
+      "aries": "Courage and new beginnings",
+      "taurus": "Stability and patience",
+      "gemini": "Communication and curiosity",
+      "cancer": "Care and deep feeling",
+      "leo": "Creativity and confidence",
+      "virgo": "Order and careful analysis",
+      "libra": "Balance and cooperation",
+      "scorpio": "Depth and transformation",
+      "sagittarius": "Adventure and discovery",
+      "capricorn": "Discipline and responsibility",
+      "aquarius": "New ideas and independence",
+      "pisces": "Imagination and compassion"
+    },
+    "openPage": "Open my birth chart",
+    "housesTitle": "12 Houses Overview",
+    "houseTopics": {
+      "h1": "Self",
+      "h2": "Money & possessions",
+      "h3": "Learning",
+      "h4": "Home & family",
+      "h5": "Love & creativity",
+      "h6": "Daily work & health",
+      "h7": "Partnership",
+      "h8": "Shared resources",
+      "h9": "Travel & beliefs",
+      "h10": "Career",
+      "h11": "Friends",
+      "h12": "Inner world"
+    },
+    "housesSolar": "Solar houses: your Sun sign is House 1, then the signs follow in order.",
+    "stale": "You changed your details. Press the button again to update your reading.",
+    "elementsLegend": "Element colours",
+    "housesWithPlanets": "Has planets",
+    "risingSign": "Rising / Ascendant",
+    "housesExact": "Houses from your birth time (Placidus, Phnom Penh time zone).",
+    "timeOptional": "Optional. Add your birth time to see your Rising sign and exact houses.",
+    "dateOnlyHint": "Just pick your birth date. Your Sun and Moon signs, houses and Khmer animal year are worked out from it."
   },
   "birth": {
-    "date": "Birth date",
+    "date": "Date of birth",
     "time": "Birth time",
     "timeUnknown": "I don't know my birth time",
     "timeHint": "Without a time we can't calculate your Rising sign, but everything else still works.",
@@ -180,10 +250,6 @@
     "optIn": "Send me a free daily horoscope",
     "optInHint": "One short email each morning. Unsubscribe in one click.",
     "privacy": "We use your email only to keep your readings together. See our privacy policy."
-  },
-  "captcha": {
-    "label": "Quick check that you're human",
-    "loading": "Loading check…"
   },
   "common": {
     "back": "Back",
@@ -205,7 +271,6 @@
     "invalid_input": "Some details look incomplete. Please check the form.",
     "invalid_date": "Please enter a valid date.",
     "time_required": "Enter your birth time or tick \"I don't know\".",
-    "captcha_failed": "The human check didn't go through. Please try it again.",
     "rate_limited": "You've reached today's limit of free readings. Please come back tomorrow.",
     "place_not_found": "We couldn't find that city. Please pick one from the list.",
     "image_missing": "Please add a photo of your palm.",
@@ -220,27 +285,19 @@
   },
   "palm": {
     "title": "Palm reading",
-    "progress": "Progress",
     "hand": {
-      "title": "Which hand should we read?",
-      "body": "In palmistry, your dominant hand (the one you write with) shows who you are becoming, while the other hand shows the nature you were born with. Most people choose their dominant hand.",
       "left": "Left hand",
-      "right": "Right hand",
-      "dominant": "Usually my writing hand"
+      "right": "Right hand"
     },
     "photo": {
-      "title": "Photograph your palm",
-      "body": "Line your hand up with the guide. Clear lines give a richer reading.",
-      "tips": [
-        "Hold your hand flat, palm facing the camera",
-        "Use bright, even light, no harsh shadows",
-        "Spread your fingers slightly",
-        "Fill most of the frame with your palm"
-      ],
+      "title": "Scan your palm",
+      "body": "Use your camera or upload a photo. We check the image before reading it.",
       "checking": "Checking photo quality…",
       "good": "Looks good. Your lines are clear.",
       "tracing": "Drawing your palm lines…",
       "traced": "Your palm lines are traced. Looks good.",
+      "estimated": "Your palm is traced. Dashed lines are faint, so they're our best estimate. Scan again in brighter light for a clearer reading.",
+      "unclear": "Some main lines don't show on this photo. Scan again in bright, even light for a better reading.",
       "guideAlt": "Guide outline: place your open hand inside the shape",
       "previewAlt": "Your palm photo",
       "quality": {
@@ -248,7 +305,10 @@
         "too_dark": "This photo is too dark. Try again in brighter light.",
         "too_bright": "This photo is overexposed. Move away from direct light and try again.",
         "blurry": "This photo looks blurry. Hold your phone steady and tap to focus on your palm.",
-        "unreadable": "We couldn't open that image. Please try a different photo."
+        "unreadable": "We couldn't open that image. Please try a different photo.",
+        "no_hand": "We couldn't find a hand in this photo. Retake it with your whole open palm inside the frame, in good light.",
+        "back_of_hand": "This is the back of your hand. Please take a photo of your palm (the inner side).",
+        "palm_unclear": "We couldn't confirm this is the palm side of your hand. Retake the photo with your open palm facing the camera, in good light."
       },
       "scan": "Scan my palm",
       "rescan": "Scan again",
@@ -276,35 +336,124 @@
       "hands": {
         "left": "left",
         "right": "right"
-      }
-    },
-    "focus": {
-      "title": "What would you like to focus on?",
-      "body": "We'll give this area extra attention in your reading.",
-      "love": "Love and relationships",
-      "career": "Career and purpose",
-      "money": "Money and security",
-      "personality": "Personality and strengths",
-      "year": "The year ahead"
-    },
-    "birth": {
-      "title": "Add astrology? (optional)",
-      "body": "Share your birth details and we'll combine your palm with your birth chart in one Palm + Astrology report.",
-      "add": "Add my birth details",
-      "skip": "Skip, palm only"
-    },
-    "email": {
-      "title": "Where should we send your reading?",
-      "body": "You'll download your full reading as a PDF. No account needed."
-    },
-    "captcha": {
-      "title": "Almost there",
-      "body": "One quick check, then we read your palm.",
-      "summary": "Your reading",
-      "summaryHand": "{hand} hand",
-      "summaryFocus": "Focus: {focus}",
-      "summaryAstro": "With birth chart",
-      "reading": "Reading your palm and writing your full reading… this can take a minute. Please keep this page open."
+      },
+      "eyebrow": "Hand scanner",
+      "steps": {
+        "label": "Scanning progress",
+        "waiting": "Waiting for hand",
+        "detecting": "Detecting hand",
+        "detected": "Hand detected",
+        "quality": "Checking quality",
+        "processing": "Processing image",
+        "complete": "Scan complete"
+      },
+      "mode": {
+        "label": "Input method",
+        "camera": "Camera",
+        "upload": "Upload photo"
+      },
+      "upload": {
+        "title": "Drop a palm photo here",
+        "hint": "or tap to browse · JPG, PNG, WEBP, HEIC or GIF, up to {max} MB",
+        "choose": "Choose a photo",
+        "another": "Choose another photo",
+        "instead": "Upload a photo instead",
+        "errors": {
+          "type": "Unsupported file. Please use an image file (JPG, PNG, WEBP, HEIC, GIF or BMP).",
+          "size": "This file is larger than {max} MB.",
+          "empty": "This file appears to be empty."
+        }
+      },
+      "switchCamera": "Switch camera",
+      "guide": {
+        "title": "Positioning guide",
+        "palmUp": "Show your palm (not the back of your hand), fingers pointing up.",
+        "flat": "Open your hand flat with fingers slightly apart.",
+        "fill": "Let your palm fill most of the frame, with the whole hand visible.",
+        "light": "Use bright, even light. Daylight near a window is ideal.",
+        "steady": "Hold still until the outline turns green.",
+        "background": "A plain, contrasting background helps detection."
+      },
+      "privacy": "Hand detection runs on your device. Only the photo you continue with is sent for your reading.",
+      "review": {
+        "title": "Check your image",
+        "tone": {
+          "ok": "Passed",
+          "warn": "Warning",
+          "fail": "Problem"
+        },
+        "hand": "Hand detected",
+        "noHand": "No hand found. Make sure your whole open hand is visible and in focus.",
+        "inFrame": "Whole hand is inside the frame",
+        "cutOff": "Part of the hand is outside the frame",
+        "sizeOk": "Hand size is good",
+        "small": "The hand is a little small. Move closer for more detail.",
+        "open": "Hand is open",
+        "notOpen": "Open your hand with fingers extended",
+        "palmFacing": "Palm is facing the camera",
+        "backOrWrongHand": "This looks like the back of the hand, or the other hand",
+        "backOfHand": "This is the back of the hand: show your palm instead",
+        "palmUnclear": "Couldn't confirm the palm side: retake with your palm facing the camera",
+        "palmUnchecked": "Palm side not checked (AI unavailable). Make sure it's your palm, not the back of your hand",
+        "lowRes": "Photo resolution is low",
+        "lightOk": "Lighting is good",
+        "tooDark": "Image is too dark. Add more light.",
+        "tooBright": "Image is overexposed. Reduce glare.",
+        "sharp": "Image is sharp",
+        "blurry": "Image is slightly blurry. Hold steadier.",
+        "subtitle": "Real detection results measured on your photo.",
+        "imageAlt": "Your palm photo with the detected hand",
+        "checking": "Detecting hand landmarks…",
+        "noHandHelp": "Make sure your whole open hand is visible, well lit and in focus, then try again.",
+        "detectedHand": "Detected hand",
+        "orientation": "Orientation",
+        "palmSide": "Palm side",
+        "backSide": "Back of hand?",
+        "landmarks": "Landmarks",
+        "quality": "Image quality",
+        "rejected": "Rejected",
+        "checks": "Quality checks",
+        "retake": "Retake",
+        "confirm": "Confirm scan",
+        "confirmAnyway": "Continue anyway",
+        "reading": "Reading your palm…",
+        "readingHint": "Writing your full reading. This can take up to a minute; please keep this page open."
+      },
+      "camera": {
+        "videoLabel": "Live camera preview",
+        "requesting": "Requesting camera access…",
+        "errorTitle": "Camera unavailable",
+        "loadingModel": "Loading hand model…",
+        "modelError": "Hand model failed to load",
+        "capture": "Capture",
+        "switch": "Switch camera",
+        "select": "Choose camera",
+        "camera": "Camera",
+        "autoCapturing": "Hold still, capturing automatically…",
+        "errors": {
+          "denied": "Camera permission was denied. Allow camera access in your browser settings, or upload a photo instead.",
+          "notFound": "No camera was found on this device. You can upload a photo instead.",
+          "inUse": "The camera is being used by another app. Close it and try again.",
+          "insecure": "Camera access requires HTTPS (or localhost). Open the secure version of this site or upload a photo.",
+          "unsupported": "This browser does not support camera access. Try a recent Chrome, Edge, Safari or Firefox.",
+          "generic": "The camera could not be started. Please try again or upload a photo."
+        }
+      },
+      "hand": {
+        "title": "Which hand?",
+        "subtitle": "Detected automatically from your palm. Tap to change it.",
+        "note": "Many palmists read the dominant hand for who you are now and the other for inherited traits.",
+        "pick": "We couldn't tell which hand this is. Choose Left or Right under “Which hand?” to confirm the scan.",
+        "auto": "auto",
+        "detected": "Detected",
+        "autoOn": "Auto-detect is on: show your palm and we pick the hand.",
+        "autoWaiting": "Show your open palm to the camera; we'll detect which hand it is.",
+        "manualOn": "You chose this hand yourself.",
+        "useAuto": "Auto-detect"
+      },
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "flip": "Flip camera view"
     },
     "result": {
       "title": "Your palm at a glance",
@@ -312,12 +461,35 @@
       "head": "Head line",
       "life": "Life line",
       "another": "Read another palm",
-      "lineOnPalm": "Your palm photo with your {line} drawn on it"
+      "lineOnPalm": "Your palm photo with your {line} drawn on it",
+      "lineEstimated": "Faint on this photo, so this is an estimate.",
+      "lineNotVisible": "Not clearly visible on this photo.",
+      "eyebrow": "Your palm reading"
+    },
+    "history": {
+      "title": "Your history",
+      "subtitle": "Every reading is saved automatically in this browser only. Nothing is uploaded.",
+      "keep": "Keep history",
+      "clear": "Clear history",
+      "clearConfirm": "Yes, delete all",
+      "cancel": "Cancel",
+      "off": "History is off: new readings won't be saved. Saved readings stay until you clear them.",
+      "empty": "No readings yet. Finish a scan and it will appear here.",
+      "palm": "Palm",
+      "viewing": "Viewing",
+      "open": "Open",
+      "delete": "Delete",
+      "deleteLabel": "Delete the reading from {date}",
+      "eyebrow": "Saved on this device",
+      "pageTitle": "Your palm reading history",
+      "pageSubtitle": "Open any past reading again, delete it, or clear them all. Readings are saved automatically when you finish a scan.",
+      "back": "Back to history",
+      "newScan": "Scan a new palm"
     }
   },
   "compat": {
     "title": "Compatibility",
-    "subtitle": "Compare two people by birth details or by palms. You'll see a score now, then download the full reading.",
+    "subtitle": "Partner, crush, best friend, family or teammate: compare two people by birth details or by palms.",
     "modeDates": "Birth details",
     "modePalms": "Two palm photos",
     "personA": "Person one",
@@ -330,7 +502,95 @@
     "emotion": "Emotional ease",
     "chemistry": "Chemistry",
     "sent": "The full compatibility reading is being written. It takes a few minutes.",
-    "openReport": "Open & download full report"
+    "openReport": "Open & download full report",
+    "relationQ": "Who are you two?",
+    "methodQ": "How should we compare you?",
+    "stepRelation": "Step 1",
+    "stepMethod": "Step 2",
+    "stepPeople": "Step 3",
+    "peopleQ": "Tell us about you both",
+    "you": "You",
+    "rel": {
+      "love": {
+        "label": "Partner",
+        "hint": "Girlfriend, boyfriend or spouse",
+        "other": "Your partner",
+        "submit": "Check our love match",
+        "outlook": "Shared future",
+        "emotion": "Emotional bond",
+        "chemistry": "Romance",
+        "tiers": [
+          "Soulmate match",
+          "Sweet match",
+          "Growing love",
+          "Opposites attract"
+        ]
+      },
+      "crush": {
+        "label": "Crush",
+        "hint": "Someone you like",
+        "other": "Your crush",
+        "submit": "Check our spark",
+        "outlook": "Common ground",
+        "emotion": "Easy talk",
+        "chemistry": "Spark",
+        "tiers": [
+          "Strong spark",
+          "Promising spark",
+          "Slow burn",
+          "Unexpected pair"
+        ]
+      },
+      "friends": {
+        "label": "Friends",
+        "hint": "Best friend or close friend",
+        "other": "Your friend",
+        "submit": "Check our friendship",
+        "outlook": "Shared interests",
+        "emotion": "Trust",
+        "chemistry": "Fun together",
+        "tiers": [
+          "Best friends",
+          "Great friends",
+          "Good buddies",
+          "Different worlds"
+        ]
+      },
+      "family": {
+        "label": "Family",
+        "hint": "Parent, sibling or relative",
+        "other": "Your family member",
+        "submit": "Check our family bond",
+        "outlook": "Shared values",
+        "emotion": "Understanding",
+        "chemistry": "Warmth",
+        "tiers": [
+          "Deep bond",
+          "Close bond",
+          "Learning together",
+          "Different rhythms"
+        ]
+      },
+      "work": {
+        "label": "Work",
+        "hint": "Colleague or business partner",
+        "other": "Your colleague",
+        "submit": "Check our teamwork",
+        "outlook": "Shared goals",
+        "emotion": "Communication",
+        "chemistry": "Team synergy",
+        "tiers": [
+          "Dream team",
+          "Strong team",
+          "Solid partners",
+          "Complementary pair"
+        ]
+      }
+    },
+    "modeDatesHint": "Sun & Moon signs from birth dates",
+    "modePalmsHint": "Hand shape & heart lines from photos",
+    "readyHint": "Fill in both sides to see your score.",
+    "breakdown": "Score breakdown"
   },
   "resend": {
     "title": "Resend my report",
@@ -339,6 +599,8 @@
     "done": "If there are readings for {email}, the links are on their way. Please check your inbox and spam folder."
   },
   "report": {
+    "seen": "What we see",
+    "meaning": "What it means",
     "highlights": "Highlights",
     "reflect": "Questions to reflect on",
     "types": {
@@ -367,39 +629,6 @@
     "otherSigns": "Other signs",
     "subscribe": "Want a reading made just for you? Photograph your palm and get it in minutes.",
     "subscribeCta": "Get a free palm reading"
-  },
-  "faq": {
-    "title": "Questions, answered",
-    "items": [
-      {
-        "q": "Is it really free?",
-        "a": "Yes. Every reading is free. There is no payment, no trial and no account."
-      },
-      {
-        "q": "What happens to my palm photo?",
-        "a": "It is used only while your reading is written and is never saved. Your reading isn't saved either: download the PDF to keep it."
-      },
-      {
-        "q": "Do you save my reading?",
-        "a": "No. We don't ask for your email and we don't store anything. Your reading appears on the page: download the PDF if you want to keep it."
-      },
-      {
-        "q": "Which hand should I use?",
-        "a": "Most people use their dominant hand, the one they write with. It's said to reflect who you are becoming."
-      },
-      {
-        "q": "Do I need my exact birth time?",
-        "a": "No. Without it we still calculate your Sun, Moon and planets. The time adds your Rising sign and houses."
-      },
-      {
-        "q": "Can I read in Khmer?",
-        "a": "Yes. Switch the language to ខ្មែរ at the top of the page and your reading and PDF will be written in Khmer."
-      },
-      {
-        "q": "Is a reading a prediction?",
-        "a": "No. Readings are for reflection and entertainment. They are not financial, medical or legal advice."
-      }
-    ]
   },
   "closing": {
     "title": "Your palm has been waiting",
@@ -454,7 +683,7 @@
         },
         {
           "h": "Service providers",
-          "p": "We use Vercel (hosting), Anthropic (AI analysis), Cloudflare Turnstile (spam protection) and Upstash (rate limiting by IP address). Each processes data only to provide their service."
+          "p": "We use Vercel (hosting), Anthropic (AI analysis) and Upstash (rate limiting by IP address). Each processes data only to provide their service."
         },
         {
           "h": "How long we keep it",
@@ -523,7 +752,14 @@
     "futureBar": "Forecast for {date}",
     "datePicker": {
       "pick": "Choose a date",
-      "today": "Today"
+      "change": "Change date",
+      "yesterday": "Yesterday",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "month": "Month",
+      "year": "Year"
     },
     "ratings": {
       "title": "Ratings",
@@ -711,7 +947,85 @@
     "saved": "Saved as my sign",
     "remember": "We'll remember your sign on this device so you can come straight back to it.",
     "cusp": "You were born on the edge of two signs, {a} and {b}. Your birth year and time decide which one is yours.",
-    "cuspCta": "Check with your free birth chart",
-    "notYours": "Not your sign? Find yours"
+    "cuspCta": "Check with your free birth chart"
+  },
+  "lessons": {
+    "hubTitle": "Learn the zodiac",
+    "hubSubtitle": "Free lessons on the 12 zodiac signs: what they mean, how they work together, and what each sign is like.",
+    "breadcrumb": "Zodiac lessons",
+    "lessonN": "Lesson {n}",
+    "basicsTitle": "The basics",
+    "basicsSubtitle": "Start here: four short lessons that explain how the zodiac works.",
+    "elementsTitle": "The four elements",
+    "elementsIntro": "Every sign belongs to one of four elements. The element describes a sign's basic temperament.",
+    "modalitiesTitle": "The three qualities",
+    "modalitiesIntro": "Each element has one sign of each quality. The quality describes how a sign acts and handles change.",
+    "planetsTitle": "The ruling planets",
+    "planetsIntro": "Every sign has a ruling planet that colours its personality.",
+    "rules": "Rules {signs}",
+    "signsTitle": "The 12 sign lessons",
+    "signsSubtitle": "Choose a sign to read its full lesson: personality, love, work, its myth and a short quiz.",
+    "readLesson": "Read the lesson",
+    "findTitle": "Don't know your sign?",
+    "lessonOf": "Lesson {n} of 12",
+    "contents": "In this lesson",
+    "keyFacts": "Key facts",
+    "sections": {
+      "overview": "Personality",
+      "strengths": "Strengths and challenges",
+      "love": "In love",
+      "work": "Work and money",
+      "friends": "Friends and family",
+      "lesson": "Life lesson",
+      "tips": "Getting along",
+      "myth": "Myth and stars",
+      "matches": "Compatibility",
+      "quiz": "Test yourself"
+    },
+    "strengths": "Strengths",
+    "challenges": "Challenges",
+    "careers": "Careers that suit {sign}",
+    "lessonIntro": "Every sign has something to learn. For {sign}:",
+    "tipsIntro": "Have a {sign} friend, partner or colleague? Try this:",
+    "facts": {
+      "symbol": "Symbol",
+      "motto": "Motto",
+      "dates": "Dates",
+      "element": "Element",
+      "quality": "Quality",
+      "ruler": "Ruling planet",
+      "polarity": "Polarity",
+      "opposite": "Opposite sign",
+      "body": "Body",
+      "colors": "Colours",
+      "stone": "Birthstone",
+      "luckyDay": "Lucky day"
+    },
+    "matchesIntro": "Signs that usually get along well with {sign}:",
+    "matchWhy": {
+      "same": "Same element: you understand each other easily.",
+      "support": "{a} and {b} support each other.",
+      "other": "Different energies that can teach each other."
+    },
+    "oppositeNote": "{opposite} sits across the wheel from {sign}. Opposite signs share the same theme from two sides, so they often attract and balance each other.",
+    "quizIntro": "Check what you learned in this lesson.",
+    "quiz": {
+      "element": "Which element is {sign}?",
+      "ruler": "Which planet rules {sign}?",
+      "symbol": "What is the symbol of {sign}?",
+      "quality": "What is the quality of {sign}?",
+      "opposite": "Which sign is opposite {sign}?",
+      "check": "Check my answers",
+      "correct": "Correct!",
+      "wrong": "Not quite. The answer is",
+      "score": "{n} / {total} correct",
+      "retry": "Try again",
+      "pickAll": "Answer every question first."
+    },
+    "prev": "Previous lesson",
+    "next": "Next lesson",
+    "allLessons": "All zodiac lessons",
+    "otherSigns": "Other signs",
+    "disclaimer": "Astrology is a cultural tradition, not a science. Use these lessons for reflection and fun."
   }
 }

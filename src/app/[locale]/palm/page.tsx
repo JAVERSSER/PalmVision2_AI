@@ -14,11 +14,9 @@ export default async function PalmPage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("palm");
   return (
-    <section className="bg-mist py-10 sm:py-16">
-      <div className="container-page">
-        <h1 className="sr-only">{t("title")}</h1>
-        <PalmFlow />
-      </div>
+    <section>
+      <h1 className="sr-only">{t("title")}</h1>
+      <PalmFlow />
     </section>
   );
 }

@@ -17,7 +17,6 @@ npm run dev                     # http://localhost:3000
 | Variable | Local value |
 |---|---|
 | `MOCK_AI` | `1` uses canned AI answers with no API key. Set to `0` and add `ANTHROPIC_API_KEY` for real readings |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Keep the test keys from `.env.example` (they always pass) |
 
 `UPSTASH_*` can stay empty locally: rate limits are skipped in development. In production it is required, and missing Upstash makes rate limits **reject** requests.
 
@@ -34,14 +33,14 @@ npm run pdf:sample -- /tmp     # render sample EN + KM report PDFs
 
 1. Import the repo into Vercel.
 2. Add **Upstash Redis** from the Vercel Marketplace (rate limiting by IP).
-3. Add the remaining variables from `.env.example`: `ANTHROPIC_API_KEY`, Turnstile production keys, `NEXT_PUBLIC_SITE_URL`, `EMAIL_REPLY_TO` (contact address shown on the site).
+3. Add the remaining variables from `.env.example`: `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_SITE_URL`, `EMAIL_REPLY_TO` (contact address shown on the site).
 
-Function time limits: `/api/palm`, `/api/birth-chart` and `/api/compatibility` write the full reading inside the request and may take up to 300 s with the real AI. Use a Vercel plan that allows this.
+Function time limits: `/api/palm` and `/api/compatibility` write the full reading inside the request and may take up to 300 s with the real AI. Use a Vercel plan that allows this.
 
 ## How it works
 
 ```
-Browser ──► /api/palm ─ validate (zod) → captcha → IP rate limit
+Browser ──► /api/palm ─ validate (zod) → IP rate limit
                        → Claude vision quick analysis (photo kept in memory only)
                        → Claude writes the full reading (structured JSON)
                        ◄─ 3 insights + full reading → shown on the page

@@ -97,6 +97,7 @@ function makeStyles(locale: Locale) {
     h2: { fontFamily: display, fontSize: locale === "km" ? 17 : 22, color: navy, marginTop: 18, marginBottom: 6, fontWeight: locale === "km" ? 700 : 400 },
     p: { marginBottom: 8 },
     box: { backgroundColor: "#ffe1e9", borderRadius: 10, padding: 14, marginVertical: 12 },
+    basis: { backgroundColor: "#eef4ff", borderRadius: 8, padding: 10, marginBottom: 8 },
     boxTitle: { fontWeight: 700, marginBottom: 4 },
     bullet: { flexDirection: "row", marginBottom: 3 },
     dot: { width: 12, color: rose },
@@ -162,6 +163,14 @@ function ReportDocument({
             <View minPresenceAhead={60}>
               <T text={section.heading} style={s.h2} />
             </View>
+            {section.basis ? (
+              <View style={s.basis} wrap={false}>
+                <T text={c.seen} style={{ fontSize: 9, color: "#4a5875" }} />
+                <T text={section.basis.seen} style={{ marginBottom: 5 }} />
+                <T text={c.meaning} style={{ fontSize: 9, color: "#4a5875" }} />
+                <T text={section.basis.meaning} style={{ fontWeight: 700, color: navy }} />
+              </View>
+            ) : null}
             {section.paragraphs.map((p, i) => (
               <T key={i} text={p} style={s.p} />
             ))}

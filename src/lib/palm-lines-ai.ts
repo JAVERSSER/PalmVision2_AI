@@ -1,15 +1,17 @@
 /**
  * Asks the server (Claude vision) where the palm lines really run on a photo.
  * The result guides `tracePalmLines`, which then snaps each line onto the exact
- * crease pixels. Resolves to null on any failure or in mock mode, so the caller
- * falls back to the landmark-only estimate.
+ * crease pixels. It also says which side of the hand faces the camera: a back
+ * of hand or an unsure answer comes back without lines and with side "back" /
+ * "unclear". No answer at all (mock mode, failure, timeout) gives side
+ * "unchecked" and no lines, so the caller falls back to the template.
  */
 import { callApi } from "./api-client";
 import type { Point } from "./hand-detector";
-import type { PalmLineGuides } from "./palm-lines";
+import type { Facing } from "./image-quality";
+import { canvasToJpeg, enhanceCreases } from "./palm-crop";
+import type { PalmLineConfidence, PalmLineGuides } from "./palm-lines";
 
-/** Long side of the copy sent to the AI: enough detail to see the creases, still a fast upload. */
-const SEND_SIDE = 1024;
 /** Give up and draw the local estimate after this long. */
 const TIMEOUT_MS = 45_000;
 
@@ -23,15 +25,21 @@ const ANCHORS = {
   pinkyKnuckle: 17,
 } as const;
 
-export async function fetchLineGuides(image: HTMLCanvasElement, landmarks: Point[]): Promise<PalmLineGuides | null> {
+export interface LineGuides {
+  /** Which side of the hand Claude saw ("unchecked" when it didn't answer). */
+  side: Facing;
+  /** Null unless side is "palm" and the AI answered. */
+  lines: PalmLineGuides | null;
+  confidence: PalmLineConfidence | null;
+}
+
+const NO_ANSWER: LineGuides = { side: "unchecked", lines: null, confidence: null };
+
+/** `canvas` is the upright palm crop; `landmarks` are normalised to it. */
+export async function fetchLineGuides(canvas: HTMLCanvasElement, landmarks: Point[], enhance = true): Promise<LineGuides> {
   try {
-    const scale = Math.min(1, SEND_SIDE / Math.max(image.width, image.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(image.width * scale);
-    canvas.height = Math.round(image.height * scale);
-    canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
-    if (!blob) return null;
+    const [blob, enhanced] = await Promise.all([canvasToJpeg(canvas), enhance ? canvasToJpeg(enhanceCreases(canvas)) : null]);
+    if (!blob) return NO_ANSWER;
 
     const anchors = Object.fromEntries(
       Object.entries(ANCHORS).map(([name, i]) => [name, { x: landmarks[i].x * canvas.width, y: landmarks[i].y * canvas.height }]),
@@ -39,12 +47,18 @@ export async function fetchLineGuides(image: HTMLCanvasElement, landmarks: Point
     const form = new FormData();
     form.set("data", JSON.stringify({ width: canvas.width, height: canvas.height, anchors }));
     form.set("photo", blob, "palm.jpg");
+    if (enhanced) form.set("photoEnhanced", enhanced, "palm-enhanced.jpg");
 
     const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), TIMEOUT_MS));
-    const res = await Promise.race([callApi<{ lines: PalmLineGuides | null }>("/api/palm/lines", form), timeout]);
-    return res && res.ok ? res.lines : null;
+    const res = await Promise.race([
+      callApi<{ side: Facing; lines: PalmLineGuides | null; confidence: PalmLineConfidence | null }>("/api/palm/lines", form),
+      timeout,
+    ]);
+    if (!res || !res.ok) return NO_ANSWER;
+    if (res.side !== "palm") return { side: res.side ?? "unchecked", lines: null, confidence: null };
+    return res.lines && res.confidence ? { side: "palm", lines: res.lines, confidence: res.confidence } : { ...NO_ANSWER, side: "palm" };
   } catch (err) {
     console.warn("[palm-lines] AI tracing failed", err);
-    return null;
+    return NO_ANSWER;
   }
 }

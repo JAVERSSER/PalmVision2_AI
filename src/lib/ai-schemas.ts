@@ -11,8 +11,8 @@ const lineObservation = z.object({
   visible: z.boolean(),
   length: z.enum(["short", "medium", "long"]),
   depth: z.enum(["faint", "moderate", "deep"]),
-  shape: z.string().describe("Short description of the path, e.g. 'curves up toward the index finger'"),
-  notes: z.string().describe("One sentence of what is visible, in English"),
+  shape: z.string().describe("The path: where it starts, how it runs (straight, curved, sloping) and where it ends, e.g. 'curves up and ends under the index finger'"),
+  notes: z.string().describe("One or two sentences on what is visible, including any fork, break, chain or branch you can really see, in English"),
 });
 
 export const palmAnalysisSchema = z.object({
@@ -53,6 +53,13 @@ export const fullReadingSchema = z.object({
   sections: z.array(
     z.object({
       heading: z.string(),
+      basis: z
+        .object({
+          seen: z.string().describe("The concrete feature in the data this section rests on, under 20 words"),
+          meaning: z.string().describe("What that feature says about the reader, in one plain, direct sentence under 25 words"),
+        })
+        .nullable()
+        .describe("Null only if the data has nothing concrete for this section, e.g. the line is not visible"),
       paragraphs: z.array(z.string()),
     }),
   ),
@@ -97,12 +104,20 @@ export const compatibilitySummarySchema = z.object({
 
 const tracedLine = z.object({
   visible: z.boolean().describe("True only if this crease can actually be seen on the photo"),
+  confidence: z
+    .enum(["clear", "uncertain"])
+    .describe("clear: the crease is plainly visible along most of its path; uncertain: faint, broken, or you are unsure where it runs"),
   points: z
     .array(z.object({ x: z.number().describe("Pixels from the left edge"), y: z.number().describe("Pixels from the top edge") }))
     .describe("6 to 10 points placed exactly on the dark groove of the crease, in drawing order; empty if not visible"),
 });
 
 export const palmLineTraceSchema = z.object({
+  side: z
+    .enum(["palm", "back", "unclear"])
+    .describe(
+      "Which side of the hand faces the camera. palm: the inner side (palm creases, no fingernails visible). back: the back of the hand (knuckles, fingernails, veins, tendons, hair). unclear: you can't tell for sure, or it isn't a hand",
+    ),
   heart: tracedLine,
   head: tracedLine,
   life: tracedLine,

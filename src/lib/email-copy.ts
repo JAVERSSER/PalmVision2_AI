@@ -32,6 +32,8 @@ const COPY = {
     pdfFor: "Prepared for",
     pdfCreated: "Created",
     reflect: en.report.reflect,
+    seen: en.report.seen,
+    meaning: en.report.meaning,
     page: "Page",
   },
   km: {
@@ -58,6 +60,8 @@ const COPY = {
     pdfFor: "រៀបចំសម្រាប់",
     pdfCreated: "បង្កើតនៅ",
     reflect: km.report.reflect,
+    seen: km.report.seen,
+    meaning: km.report.meaning,
     page: "ទំព័រ",
   },
 } as const;

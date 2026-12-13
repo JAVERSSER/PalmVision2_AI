@@ -15,7 +15,7 @@ const requestSchema = z.object({
     title: text,
     intro: text,
     highlights: z.array(text).max(10),
-    sections: z.array(z.object({ heading: text, paragraphs: z.array(text).max(8) })).max(15),
+    sections: z.array(z.object({ heading: text, basis: z.object({ seen: text, meaning: text }).nullable().default(null), paragraphs: z.array(text).max(8) })).max(15),
     reflectionQuestions: z.array(text).max(10),
     closing: text,
   }),

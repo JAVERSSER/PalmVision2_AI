@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // This project is self-contained; don't let lockfiles in parent folders change the root.
   outputFileTracingRoot: process.cwd(),
+  // There's no root layout (each locale has its own), so the 404 for paths outside
+  // a locale is src/app/global-not-found.tsx, which renders its own <html>.
+  experimental: { globalNotFound: true },
 };
 
 export default withNextIntl(nextConfig);

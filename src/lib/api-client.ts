@@ -21,7 +21,7 @@ export async function callApi<T>(url: string, body: unknown | FormData): Promise
 }
 
 const KNOWN_ERRORS = new Set([
-  "generic", "invalid_input", "invalid_date", "time_required", "captcha_failed", "rate_limited",
+  "generic", "invalid_input", "invalid_date", "time_required", "rate_limited",
   "place_not_found", "image_missing", "image_type", "image_too_large", "not_a_palm", "too_blurry",
   "too_dark", "lines_not_visible", "ai_unavailable", "invalid_email",
 ]);

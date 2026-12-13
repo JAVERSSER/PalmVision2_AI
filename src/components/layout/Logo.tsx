@@ -12,10 +12,10 @@ export function Logo({ dark = false }: { dark?: boolean }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <path d="M13.5 20.5c1.5-.8 3.5-.8 5.5.3" stroke="#ff6f91" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M13.5 20.5c1.5-.8 3.5-.8 5.5.3" stroke={dark ? "#ff6f91" : "#e8b96a"} strokeWidth="1.4" strokeLinecap="round" />
       </svg>
       <span className={`font-display text-2xl leading-none ${dark ? "text-navy" : "text-white"}`} style={{ fontFamily: "var(--font-instrument), serif" }}>
-        PalmVision <span className="text-rose">AI</span>
+        PalmVision <span className={dark ? "text-rose" : "text-[#e8b96a]"}>AI</span>
       </span>
     </span>
   );
