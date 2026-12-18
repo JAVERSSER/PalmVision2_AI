@@ -20,7 +20,7 @@ enum class Confidence { CLEAR, UNCERTAIN, NONE }
 
 /**
  * Which side of the hand the server's AI saw. UNCLEAR also covers "no answer";
- * UNCHECKED means the server didn't check (sample mode).
+ * UNCHECKED means the server didn't check (sample mode, or the AI took too long).
  */
 enum class Facing { PALM, BACK, UNCLEAR, UNCHECKED }
 

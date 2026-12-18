@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import com.palmvision.app.vision.PalmCrop
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.InterruptedIOException
+import java.net.SocketTimeoutException
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -90,7 +92,8 @@ class PalmApi(private val server: () -> String) {
         val form = multipart(data).image("photo", crop.bitmap).image("photoEnhanced", enhanced)
         parseGuides(postForm(quickClient, "/api/palm/lines", form))
     } catch (e: IOException) {
-        LineGuides(Facing.UNCLEAR, reachable = false)
+        // A slow AI isn't a missing server: like the website, go on without its guidance.
+        if (ranOutOfTime(e)) LineGuides(Facing.UNCHECKED) else LineGuides(Facing.UNCLEAR, reachable = false)
     } catch (e: ApiException) {
         LineGuides(Facing.UNCLEAR)
     } catch (e: JSONException) {
@@ -279,6 +282,12 @@ class PalmApi(private val server: () -> String) {
             "wrist" to 0, "thumbBase" to 1, "thumbKnuckle" to 2, "indexKnuckle" to 5,
             "middleKnuckle" to 9, "ringKnuckle" to 13, "pinkyKnuckle" to 17,
         )
+
+        /**
+         * Whether the server was reached but took longer than the whole call may last.
+         * Failing to connect in time is a [SocketTimeoutException] instead.
+         */
+        fun ranOutOfTime(e: IOException) = e is InterruptedIOException && e !is SocketTimeoutException
 
         /** Cleans up a typed address ("192.168.1.5:3000/" → "http://192.168.1.5:3000"). Null if it isn't one. */
         fun normalizeServer(input: String): String? {

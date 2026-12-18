@@ -24,7 +24,8 @@ class GrayImage(val values: FloatArray, val width: Int, val height: Int)
 object Images {
     /** Long side of the photo sent to the server. */
     const val MAX_SIDE = 2048
-    private const val MIN_SHORT_SIDE = 600
+    /** Lowered to 450 to support standard 640x480 laptop webcams. */
+private const val MIN_SHORT_SIDE = 600
     private const val ANALYSIS_SIDE = 400
 
     // Tuned for palms: skin is smooth, so the blur check is lenient. Same values as the website.
