@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
+import com.palmvision.app.BuildConfig
 import com.palmvision.app.PalmViewModel
 import com.palmvision.app.R
 import com.palmvision.app.Screen
@@ -165,7 +166,7 @@ private fun SettingsDialog(vm: PalmViewModel, close: () -> Unit) {
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Gold, unfocusedBorderColor = Faint, focusedLabelColor = Gold, cursorColor = Gold),
                 )
-                Text(stringResource(R.string.server_hint), color = Muted, style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.server_hint, BuildConfig.DEFAULT_SERVER), color = Muted, style = MaterialTheme.typography.bodyMedium)
                 GhostButton(
                     stringResource(R.string.server_test),
                     {

@@ -9,7 +9,7 @@
     <string name="disclaimer">សម្រាប់ការពិចារណា និងការកម្សាន្ត។ មិនមែនជាដំបូន្មានហិរញ្ញវត្ថុ វេជ្ជសាស្ត្រ ឬច្បាប់ទេ។</string>
     <string name="settings">ការកំណត់</string>
     <string name="server_label">អាសយដ្ឋានម៉ាស៊ីនមេ</string>
-    <string name="server_hint">កម្មវិធីត្រាប់៖ http://10.0.2.2:3000។ ទូរស័ព្ទពិត៖ ប្រើអាសយដ្ឋាន Wi-Fi របស់កុំព្យូទ័រ ដូចជា http://192.168.1.5:3000។</string>
+    <string name="server_hint">សូមប្រើ %1$s។ ប្តូរវាតែពេលអ្នកដំណើរការគេហទំព័រលើកុំព្យូទ័ររបស់អ្នកប៉ុណ្ណោះ។</string>
     <string name="server_invalid">សូមបញ្ចូលអាសយដ្ឋានត្រឹមត្រូវ។</string>
     <string name="server_test">សាកល្បងការតភ្ជាប់</string>
     <string name="server_ok">បានតភ្ជាប់។</string>

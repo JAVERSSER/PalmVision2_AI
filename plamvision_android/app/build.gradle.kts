@@ -14,9 +14,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        // Address of the PalmVision website. 10.0.2.2 is how the emulator reaches your Mac.
+        // Address of the live PalmVision website. For `npm run dev`, the emulator uses http://10.0.2.2:3000.
         // It can also be changed inside the app (Settings).
-        buildConfigField("String", "DEFAULT_SERVER", "\"http://10.0.2.2:3000\"")
+        buildConfigField("String", "DEFAULT_SERVER", "\"https://palm-vision2-ai.vercel.app\"")
     }
 
     compileOptions {

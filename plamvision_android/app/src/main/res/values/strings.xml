@@ -9,7 +9,7 @@
     <string name="disclaimer">For reflection and entertainment. Not financial, medical or legal advice.</string>
     <string name="settings">Settings</string>
     <string name="server_label">Server address</string>
-    <string name="server_hint">Emulator: http://10.0.2.2:3000. Real phone: use your computer\'s Wi-Fi address, such as http://192.168.1.5:3000.</string>
+    <string name="server_hint">Use %1$s. Change it only if you run the website on your own computer.</string>
     <string name="server_invalid">Please enter a valid address.</string>
     <string name="server_test">Test connection</string>
     <string name="server_ok">Connected.</string>
